@@ -49,10 +49,10 @@
         "test-integration": {
             "executor": "nx:run-commands",
             "options": {
-                "command": "wp-env run tests-cli --env-cwd=wp-content/{projectRoot} vendor/bin/phpunit -c vendor/bcew-monorepo/phpunit-config/phpunit.integration.xml --testsuite integration",
+                "command": "wp-env run tests-cli --env-cwd=wp-content/{projectRoot} composer test",
                 "cwd": "{projectRoot}"
             },
-            "dependsOn": ["composer-install", "wp-env-start"]
+            "dependsOn": ["wp-env-start"]
         },
         "test-e2e": {
             "executor": "nx:run-commands",
@@ -60,7 +60,7 @@
                 "command": "wp-scripts test-playwright --project=e2e",
                 "cwd": "{projectRoot}"
             },
-            "dependsOn": ["composer-install", "build", "wp-env-start"]
+            "dependsOn": ["wp-env-start"]
         },
         "test-e2e-docker": {
             "executor": "nx:run-commands",
@@ -68,9 +68,7 @@
                 "command": "docker exec playwright sh -c \"cd {projectRoot} && npx wp-scripts test-playwright --project=e2e {args.playwrightArgs}\""
             },
             "dependsOn": [
-                "composer-install",
                 "start-playwright",
-                "build",
                 "wp-env-start"
             ]
         },
@@ -80,9 +78,7 @@
                 "command": "docker exec playwright sh -c \"cd {projectRoot} && npx wp-scripts test-playwright --project=screenshot --update-snapshots none {args.playwrightArgs}\""
             },
             "dependsOn": [
-                "composer-install",
                 "start-playwright",
-                "build",
                 "wp-env-start"
             ]
         },
@@ -93,9 +89,7 @@
             },
             "parallelism": false,
             "dependsOn": [
-                "composer-install",
                 "start-playwright",
-                "build",
                 "wp-env-start"
             ]
         },
@@ -105,19 +99,14 @@
                 "command": "wp-scripts test-playwright --project=accessibility {args.playwrightArgs}",
                 "cwd": "{projectRoot}"
             },
-            "dependsOn": ["composer-install", "build", "wp-env-start"]
+            "dependsOn": ["wp-env-start"]
         },
         "test-accessibility-docker": {
             "executor": "nx:run-commands",
             "options": {
                 "command": "docker exec playwright sh -c \"cd {projectRoot} && npx wp-scripts test-playwright --project=accessibility {args.playwrightArgs}\""
             },
-            "dependsOn": [
-                "composer-install",
-                "start-playwright",
-                "build",
-                "wp-env-start"
-            ]
+            "dependsOn": ["start-playwright","wp-env-start"]
         },
         "wp-env-start": {
             "executor": "nx:run-commands",
@@ -125,7 +114,7 @@
                 "command": "wp-env start --xdebug=coverage",
                 "cwd": "{projectRoot}"
             },
-            "dependsOn": ["composer-install"]
+            "dependsOn": ["composer-install", "build"]
         },
         "wp-env-clean": {
             "executor": "nx:run-commands",
@@ -191,7 +180,6 @@
             "tag": true
         },
         
-        
         "version": {
             "conventionalCommits": true,
             "fallbackCurrentVersionResolver": "disk",
@@ -212,19 +200,9 @@
                         "title": "Fixes"
                     }
                 },
-                "perf": {
-                    "changelog": {
-                        "title": "Performance Improvements"
-                    }
-                },
                 "revert": {
                     "changelog": {
                         "title": "Reverts"
-                    }
-                },
-                "docs": {
-                    "changelog": {
-                        "title": "Documentation"
                     }
                 },
                 "style": {
@@ -235,21 +213,6 @@
                 "refactor": {
                     "changelog": {
                         "title": "Refactor"
-                    }
-                },
-                "test": {
-                    "changelog": {
-                        "title": "Test"
-                    }
-                },
-                "build": {
-                    "changelog": {
-                        "title": "Build"
-                    }
-                },
-                "ci": {
-                    "changelog": {
-                        "title": "CI"
                     }
                 }
             }
@@ -262,7 +225,6 @@
             }
         }
     },
-    "parallel": 3,
     "analytics": true,
     "plugins": [
         {

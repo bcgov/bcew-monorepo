@@ -17,8 +17,10 @@
         "start": {},
         "start-playwright": {},
         "test-accessibility": {},
-        "test-screenshot": {},
-        "test-screenshot-generate": {},
+        "test-accessibility-docker": {},
+        "test-e2e": {},
+        "test-e2e-docker": {},
+        "test-integration": {},
         "wp-env-start": {},
         "wp-env-clean": {},
         "wp-env-stop": {}
