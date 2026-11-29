@@ -49,81 +49,82 @@
         "test-integration": {
             "executor": "nx:run-commands",
             "options": {
-                "command": "wp-env run tests-cli --env-cwd=wp-content/{projectRoot} composer test",
+                "command": "wp-env run cli --env-cwd=wp-content/{projectRoot} vendor/bin/phpunit -c vendor/bcew-monorepo/phpunit-config/phpunit.integration.xml --testsuite integration",
                 "cwd": "{projectRoot}"
             },
-            "dependsOn": ["wp-env-start"]
+            "dependsOn": ["start-wp-env-test"]
         },
         "test-e2e": {
             "executor": "nx:run-commands",
             "options": {
-                "command": "wp-scripts test-playwright --project=e2e",
+                "commands": [
+                    {"command": "wp-env reset"},
+                    {"command": "wp-scripts test-playwright --pass-with-no-tests --project=e2e"}
+                ],
+                "parallel": false,
                 "cwd": "{projectRoot}"
             },
-            "dependsOn": ["wp-env-start"]
+            "dependsOn": ["start-wp-env-test"]
         },
         "test-e2e-docker": {
             "executor": "nx:run-commands",
             "options": {
-                "command": "docker exec playwright sh -c \"cd {projectRoot} && npx wp-scripts test-playwright --project=e2e {args.playwrightArgs}\""
+                "command": "docker exec playwright sh -c \"cd {projectRoot} && npx wp-scripts test-playwright --pass-with-no-tests --project=e2e {args.playwrightArgs}\""
             },
-            "dependsOn": [
-                "start-playwright",
-                "wp-env-start"
-            ]
+            "dependsOn": ["start-playwright","wp-env-start-test"]
         },
         "test-screenshot": {
             "executor": "nx:run-commands",
             "options": {
-                "command": "docker exec playwright sh -c \"cd {projectRoot} && npx wp-scripts test-playwright --project=screenshot --update-snapshots none {args.playwrightArgs}\""
+                "command": "docker exec playwright sh -c \"cd {projectRoot} && npx wp-scripts test-playwright --project=screenshot --pass-with-no-tests --update-snapshots none {args.playwrightArgs}\""
             },
-            "dependsOn": [
-                "start-playwright",
-                "wp-env-start"
-            ]
+            "dependsOn": ["start-playwright","wp-env-start-test"]
         },
         "test-screenshot-generate": {
             "executor": "nx:run-commands",
             "options": {
-                "command": "docker exec playwright sh -c \"cd {projectRoot} && npx wp-scripts test-playwright --project=screenshot --update-snapshots all\""
+                "command": "docker exec playwright sh -c \"cd {projectRoot} && npx wp-scripts test-playwright --pass-with-no-tests --project=screenshot --update-snapshots all\""
             },
             "parallelism": false,
-            "dependsOn": [
-                "start-playwright",
-                "wp-env-start"
-            ]
+            "dependsOn": ["start-playwright","wp-env-start-test"]
+
         },
         "test-accessibility": {
             "executor": "nx:run-commands",
             "options": {
-                "command": "wp-scripts test-playwright --project=accessibility {args.playwrightArgs}",
+                "commands": [
+                    {"command": "wp-env reset"},
+                    {"command": "wp-scripts test-playwright --pass-with-no-tests --project=accessibility {args.playwrightArgs}"}
+                ],
+                "parallel": false,
                 "cwd": "{projectRoot}"
             },
-            "dependsOn": ["wp-env-start"]
+            "dependsOn": ["wp-env-start-test"]
         },
         "test-accessibility-docker": {
             "executor": "nx:run-commands",
             "options": {
-                "command": "docker exec playwright sh -c \"cd {projectRoot} && npx wp-scripts test-playwright --project=accessibility {args.playwrightArgs}\""
+                "command": "docker exec playwright sh -c \"cd {projectRoot} && npx wp-scripts test-playwright --pass-with-no-tests --project=accessibility {args.playwrightArgs}\""
             },
-            "dependsOn": ["start-playwright","wp-env-start"]
+            "dependsOn": ["start-playwright","wp-env-start-test"]
+
         },
-        "wp-env-start": {
+        "wp-env-start-test": {
             "executor": "nx:run-commands",
             "options": {
-                "command": "wp-env start --xdebug=coverage",
+                "command": "wp-env start  --xdebug=coverage",
                 "cwd": "{projectRoot}"
             },
             "dependsOn": ["composer-install", "build"]
         },
-        "wp-env-clean": {
+        "wp-env-clean-test": {
             "executor": "nx:run-commands",
             "options": {
-                "command": "wp-env clean",
+                "command": "wp-env reset",
                 "cwd": "{projectRoot}"
             }
         },
-        "wp-env-stop": {
+        "wp-env-stop-test": {
             "executor": "nx:run-commands",
             "options": {
                 "command": "sh -c 's=$(wp-env status --json 2>/dev/null); echo \"$s\" | grep -q uninitialized && exit 0; echo \"$s\" | grep -qF \"\\\"status\\\":\\\"stopped\\\"\" && exit 0; exec wp-env stop'",

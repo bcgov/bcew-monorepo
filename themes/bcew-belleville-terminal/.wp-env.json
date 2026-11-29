@@ -2,12 +2,7 @@
     "core": "WordPress/WordPress#6.7.2",
     "phpVersion": "7.4",
     "themes": [".", "../../themes/bcew-theme"],
-    "config": {
-        "WP_AUTO_UPDATE_CORE": false
-    },
-    "port": 9002,
-    "testsPort": 9003,
-    "lifecycleScripts": {
-        "afterStart": "wp-env run cli wp theme activate bcew-belleville-terminal && wp-env run tests-cli wp theme activate bcew-belleville-terminal"
-    }
+    "config": {"WP_AUTO_UPDATE_CORE": false},
+    "testsEnvironment": false,
+    "port": 9020
 }

@@ -16,19 +16,14 @@
         "build": {},
         "start": {},
         "start-playwright": {},
-        "test-accessibility": {},
+        "wp-env-start-test": {},
+        "test-integration": {},
         "test-e2e": {},
-        "test-e2e-docker": {},
+        "test-accessibility": {},
         "test-screenshot": {},
         "test-screenshot-generate": {},
-        "test-integration": {
-            "options": {
-                "command": "wp-env run tests-cli --env-cwd=wp-content/plugins/bcew-chefs-embed composer test"
-            }
-        },
-        "wp-env-start": {},
-        "wp-env-clean": {},
-        "wp-env-stop": {}
+        "test-e2e-docker": {},
+        "test-accessibility-docker": {}
     },
     "implicitDependencies": ["packages/phpunit-config/"],
     "tags": ["type:wp-plugin"]
