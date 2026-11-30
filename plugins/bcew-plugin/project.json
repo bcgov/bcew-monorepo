@@ -19,12 +19,10 @@
         "wp-env-status-test": {},
         "wp-env-stop-test": {},
         "start-playwright": {},
-
         "test-e2e": {},
         "test-e2e-docker": {},
         "test-accessibility": {},
         "test-accessibility-docker": {},
-        "test-screenshot": {},
         "test-screenshot-generate": {}
     },
     "implicitDependencies": ["packages/phpunit-config/"],
