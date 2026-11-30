@@ -20,8 +20,6 @@
         "wp-env-stop-test": {},
         "wp-env-clean-test": {},
         "start-playwright": {},
-        "test-e2e": {},
-        "test-e2e-docker": {},
         "test-screenshot-generate": {}
     },
     "implicitDependencies": [

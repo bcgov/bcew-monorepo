@@ -20,9 +20,6 @@
         "wp-env-clean-test": {},
         "wp-env-stop-test": {},
         "start-playwright": {},
-        "test-integration": {},
-        "test-e2e": {},
-        "test-e2e-docker": {},
         "test-screenshot-generate": {}
     },
     "implicitDependencies": ["packages/phpunit-config/"],
