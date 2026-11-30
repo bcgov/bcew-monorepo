@@ -30,9 +30,13 @@ pnpm composer-install
 ```bash
 # if nx is not installed globally all nx commands to to be `pnpm nx` otherwise just nx
 cd bcew-monorepo
+
 pnpm build # builds all plugins and themes
 pnpm lint-php # lints all php files in monorepo
-pnpm wp-env-stop # stops all docker contains
+
+pnpm -w wp-env-start # starts the multi-site development container at localhost:8888
+pnpm -w nx wp-env-stop-test # stops all docker test containers, if your site is running slow
+
 
 # using generators `nx generate monorepo:{plugin|theme|block}`
 nx generate monorepo:plugin
@@ -40,12 +44,11 @@ nx generate monorepo:plugin
 cd plugins/my-plugin
 
 # Common commands used for development
-# runs the wordpress env, there should be a link with a port number, one for dev, and one for testing
-# this automatically does a build
-nx wp-env-start
+
 # same and npm run start
 nx start
 nx build
+nx composer-install
 
 # testing
 nx test-e2e
@@ -54,20 +57,16 @@ nx test-integration
 nx test-screenshot
 nx test-screenshot-generate
 
-# stops the docker containers
-nx wp-env-stop
-
-# back to the root, as these commands can only be run globally
-cd ../../ 
-pnpm fix-js
-pnpm lint-js
-pnpm fix-js
-pnpm lint-php
-pnpm fix-html
-pnpm lint-pkg-json
+# Use the -w flag to run at root, this is useful when in a plugin or theme folder, and need to run pnpm commands.
+pnpm -w fix-js
+pnpm -w lint-js
+pnpm -w fix-js
+pnpm -w lint-php
+pnpm -w fix-html
+pnpm -w lint-pkg-json
 
 # does lint of js, css, md, package.json, lint-template
-pnpm lint
+pnpm -w lint
 
 ```
 
