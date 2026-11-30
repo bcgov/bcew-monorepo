@@ -117,24 +117,13 @@
                 ],
                 "parallel": false,
                 "cwd": "{projectRoot}"
-<<<<<<< HEAD
+
             }, "dependsOn": ["composer-install", "build"]
-=======
-            }
-        },
-        "wp-env-clean-test": {
-            "executor": "nx:run-commands",
-            "options": {
-                "command": "wp-env cleanup",
-                "cwd": "{projectRoot}"
-            }
->>>>>>> 350a0841 (ci: updated project.json, compoer.json, plugin and theme generator files for consistency)
         },
         "wp-env-stop-test": {
             "executor": "nx:run-commands",
             "options": {
                 "command": "status=$(wp-env status --json | jq -r '.status'); [ \"$status\" = \"uninitialized\" ] || wp-env cleanup --force",
-<<<<<<< HEAD
                 "cwd": "{projectRoot}"
             },
             "parallelism": true
@@ -143,8 +132,6 @@
             "executor": "nx:run-commands",
             "options": {
                 "command": "wp-env cleanup",
-=======
->>>>>>> 350a0841 (ci: updated project.json, compoer.json, plugin and theme generator files for consistency)
                 "cwd": "{projectRoot}"
             },
             "parallelism": true
