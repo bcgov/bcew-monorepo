@@ -18,6 +18,7 @@
         "start": {},
         "wp-env-start-test": {},
         "wp-env-stop-test": {},
+        "w-env-clean-test": {},
         "start-playwright": {},
         "test-screenshot-generate": {}
     },
