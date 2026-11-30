@@ -6,6 +6,13 @@
         "composer-install": {
             "executor": "nx:run-commands",
             "options": {
+                "command": "composer install",
+                "cwd": "{projectRoot}"
+            }
+        },
+        "composer-update": {
+            "executor": "nx:run-commands",
+            "options": {
                 "command": "composer update",
                 "cwd": "{projectRoot}"
             }
@@ -57,7 +64,7 @@
         "test-e2e": {
             "executor": "nx:run-commands",
             "options": {
-                "command": "wp-scripts test-playwright --pass-with-no-tests --project=e2e",
+                "command": "wp-scripts test-playwright --project=e2e",
                 "cwd": "{projectRoot}"
             },
             "dependsOn": ["wp-env-start-test"]
@@ -65,14 +72,14 @@
         "test-e2e-docker": {
             "executor": "nx:run-commands",
             "options": {
-                "command": "docker exec playwright sh -c \"cd {projectRoot} && npx wp-scripts test-playwright --pass-with-no-tests --project=e2e {args.playwrightArgs}\""
+                "command": "docker exec playwright sh -c \"cd {projectRoot} && npx wp-scripts test-playwright --project=e2e {args.playwrightArgs}\""
             },
             "dependsOn": ["start-playwright","wp-env-start-test"]
         },
         "test-screenshot": {
             "executor": "nx:run-commands",
             "options": {
-                "command": "docker exec playwright sh -c \"cd {projectRoot} && npx wp-scripts test-playwright --project=screenshot --pass-with-no-tests --update-snapshots none {args.playwrightArgs}\""
+                "command": "docker exec playwright sh -c \"cd {projectRoot} && npx wp-scripts test-playwright --project=screenshot --update-snapshots none {args.playwrightArgs}\""
             },
             "dependsOn": ["start-playwright","wp-env-start-test"]
         },
@@ -88,7 +95,7 @@
         "test-accessibility": {
             "executor": "nx:run-commands",
             "options": {
-                "command": "wp-scripts test-playwright --pass-with-no-tests --project=accessibility {args.playwrightArgs}",
+                "command": "wp-scripts test-playwright --project=accessibility {args.playwrightArgs}",
                 "cwd": "{projectRoot}"
             },
             "dependsOn": ["wp-env-start-test"]
@@ -96,7 +103,7 @@
         "test-accessibility-docker": {
             "executor": "nx:run-commands",
             "options": {
-                "command": "docker exec playwright sh -c \"cd {projectRoot} && npx wp-scripts test-playwright --pass-with-no-tests --project=accessibility {args.playwrightArgs}\""
+                "command": "docker exec playwright sh -c \"cd {projectRoot} && npx wp-scripts test-playwright --project=accessibility {args.playwrightArgs}\""
             },
             "dependsOn": ["start-playwright","wp-env-start-test"]
 
@@ -104,20 +111,9 @@
         "wp-env-start-test": {
             "executor": "nx:run-commands",
             "options": {
-                "commands": [
-                    {"command": "status=$(wp-env status --json | jq -r '.status'); [ \"$status\" = \"uninitialized\" ] || wp-env cleanup --force"},
-                    {"command": "wp-env start  --xdebug=coverage"}
-                ],
-                "parallel": false,
+                "commands": "wp-env start --xdebug=coverage",
                 "cwd": "{projectRoot}"
             }, "dependsOn": ["composer-install", "build"]
-        },
-        "wp-env-clean-test": {
-            "executor": "nx:run-commands",
-            "options": {
-                "command": "wp-env cleanup",
-                "cwd": "{projectRoot}"
-            }
         },
         "wp-env-stop-test": {
             "executor": "nx:run-commands",
@@ -127,13 +123,12 @@
             },
             "parallelism": true
         },
-        "wp-env-status-test": {
+        "wp-env-clean-test": {
             "executor": "nx:run-commands",
             "options": {
-                "command": "wp-env status --json | jq -r '.status'",
+                "command": "wp-env cleanup",
                 "cwd": "{projectRoot}"
-            },
-            "parallelism": true
+            }
         },
         "lint-template-parts": {
             "executor": "nx:run-commands",

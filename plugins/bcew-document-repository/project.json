@@ -12,6 +12,7 @@
     },
     "targets": {
         "composer-install": {},
+        "composer-update": {},
         "prepare-release": {},
         "build": {
             "options": {
@@ -26,7 +27,7 @@
             }
         },
         "wp-env-start-test": {},
-        "wp-env-status-test": {},
+        "wp-env-clean-test": {},
         "wp-env-stop-test": {},
         "start-playwright": {},
         "test-integration": {}
