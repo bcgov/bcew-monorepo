@@ -8,7 +8,10 @@
             "type": "path",
             "url": "../../packages/phpunit-config",
             "options": {
-                "symlink": false
+                "symlink": false,
+                "versions": {
+                    "bcew-monorepo/phpunit-config": "dev-main"
+                }
             }
         }
     ],
@@ -22,11 +25,6 @@
             "Bcew\\<%= phpNamespace %>\\": "src/",
             "Bcew\\<%= phpNamespace %>\\Test\\": "tests/php/"
         }
-    },
-    "scripts": {
-        "test": [
-            "./vendor/bin/phpunit -c vendor/bcew-monorepo/phpunit-config/phpunit.integration.xml"
-        ]
     },
     "config": {
         "platform": {

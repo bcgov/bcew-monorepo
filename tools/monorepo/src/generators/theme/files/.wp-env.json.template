@@ -9,12 +9,7 @@
         "."
         <% } %>
     ],
-    "config": {
-        "WP_AUTO_UPDATE_CORE": false
-    },
-    "port": <%= wpEnvPort %>,
-    "testsPort": <%= wpEnvPort + 1 %>,
-    "lifecycleScripts": {
-        "afterStart": "wp-env run cli wp theme activate <%= slug %> && wp-env run tests-cli wp theme activate <%= slug %>"
-    }
+    "config": {"WP_AUTO_UPDATE_CORE": false},
+    "testsEnvironment": false,
+    "port": <%= wpEnvPort %>
 }

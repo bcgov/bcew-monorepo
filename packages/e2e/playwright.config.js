@@ -5,14 +5,13 @@ import baseConfig from '@wordpress/scripts/config/playwright.config.js';
 
 const chromiumProject = baseConfig.projects[ 0 ];
 const configFile = '.wp-env.json';
-const configPath = path.resolve(process.cwd(), configFile);
-if (fs.existsSync(configPath)) {
-    const wpEnv = JSON.parse( fs.readFileSync(configPath));
-    const port = wpEnv.port  || 8889;
-    process.env.WP_BASE_URL = `http://localhost:${port}`;
+const configPath = path.resolve( process.cwd(), configFile );
+if ( fs.existsSync( configPath ) ) {
+    const wpEnv = JSON.parse( fs.readFileSync( configPath ) );
+    const port = wpEnv.port || 8889;
+    process.env.WP_BASE_URL = `http://localhost:${ port }`;
     process.env.WP_BASE_PORT = port;
 }
-
 
 const config = defineConfig( {
     ...baseConfig,

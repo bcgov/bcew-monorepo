@@ -2,5 +2,93 @@
     "$schema": "https://schemas.wp.org/trunk/theme.json",
     "version": 3,
     "title": "<%= name %>",
-    "settings": {}
+    "customTemplates": [],
+    "templateParts": [],
+    "settings": {
+        "appearanceTools": false,
+        "color": {
+            "defaultPalette": true,
+            "palette": []
+        },
+        "layout": {
+            "contentSize": "75rem",
+            "wideSize": "80rem"
+        },
+        "blocks": {
+        },
+        "typography": {
+            "defaultFontSizes": false,
+            "lineHeight": false,
+            "customFontSize": false,
+            "letterSpacing": false,
+            "textTransform": false,
+            "fontWeight": false,
+            "fontStyle": false
+        },
+        "background": {
+            "backgroundImage": false
+        },
+        "shadow":{
+            "defaultPresets": false,
+            "presets": []
+        },
+        "spacing": {
+            "padding": false,
+            "blockGap": false,
+            "defaultSpacingSizes": false,
+            "customSpacingSize": false,
+        }
+    },
+    "styles": {
+        "color": {
+            "text": ""
+        },
+        
+        "typography": {
+            "fontFamily": "",
+            "fontSize": "",
+            "fontWeight": "",
+            "lineHeight": ""
+        },
+        "elements": {
+            "link": {
+                "color": {
+                    "text": ""
+                }
+            },
+            "button": {
+                ":hover": {
+                    "color": {
+                        "background": ""
+                    }
+                },
+                "color": {
+                    "text": "",
+                    "background": ""
+                },
+                "spacing": {
+                    "padding": {
+                        "top": "var:preset|spacing|40",
+                        "right": "var:preset|spacing|50",
+                        "bottom": "var:preset|spacing|40",
+                        "left": "var:preset|spacing|50"
+                    }
+                }
+            },
+        },
+        "blocks": {
+            "core/navigation": {},
+            "core/button": {},
+            "core/list": {},
+            "core/query-pagination": {},
+            "core/query-pagination-numbers": {},
+            "core/post-template": {},
+            "core/group": {},
+            "core/post-title": {},
+            "core/separator": {},
+            "design-system-wordpress-plugin/breadcrumb": {}
+        }
+    }
 }
+
+

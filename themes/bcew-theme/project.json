@@ -15,25 +15,15 @@
         "prepare-release": {},
         "build": {},
         "start": {},
+        "wp-env-start-test": {},
+        "wp-env-status-test": {},
+        "wp-env-stop-test": {},
         "start-playwright": {},
-        "test-accessibility": {},
+        "test-integration": {},
         "test-e2e": {},
         "test-e2e-docker": {},
-        "test-integration": {},
-        "test-unit-js": {},
         "test-screenshot": {},
-        "test-screenshot-generate": {},
-        "lint-template-parts": {},
-        "wp-env-start": {
-            "dependsOn": [
-                "composer-install",
-                "build",
-                "^composer-install",
-                "^build"
-            ]
-        },
-        "wp-env-clean": {},
-        "wp-env-stop": {}
+        "test-screenshot-generate": {}
     },
     "implicitDependencies": ["bcew-plugin", "packages/phpunit-config/"],
     "tags": ["type:wp-theme"]

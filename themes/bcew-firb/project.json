@@ -13,25 +13,16 @@
     "targets": {
         "composer-install": {},
         "prepare-release": {},
-        "build": {
-            "dependsOn": ["bcew-theme:build", "bcew-plugin:build"]
-        },
+        "build": {},
         "start": {},
+        "wp-env-start-test": {},
+        "wp-env-status-test": {},
+        "wp-env-stop-test": {},
         "start-playwright": {},
-        "test-accessibility": {},
+        "test-e2e": {},
+        "test-e2e-docker": {},
         "test-screenshot": {},
-        "test-screenshot-generate": {},
-        "wp-env-start": {
-            "dependsOn": [
-                "composer-install",
-                "bcew-theme:build",
-                "bcew-plugin:composer-install",
-                "bcew-plugin:build",
-                "bcew-theme:composer-install"
-            ]
-        },
-        "wp-env-clean": {},
-        "wp-env-stop": {}
+        "test-screenshot-generate": {}
     },
     "implicitDependencies": [
         "packages/phpunit-config/",

@@ -13,27 +13,17 @@
     "targets": {
         "composer-install": {},
         "prepare-release": {},
-        "test-screenshot-generate": {},
         "build": {},
         "start": {},
+        "wp-env-start-test": {},
+        "wp-env-status-test": {},
+        "wp-env-stop-test": {},
         "start-playwright": {},
-        "test-accessibility": {},
+        "test-integration": {},
+        "test-e2e": {},
+        "test-e2e-docker": {},
         "test-screenshot": {},
-        "lint-template-parts": {},
-        "wp-env-start": {
-            "dependsOn": [
-                "composer-install",
-                "build"
-            ]
-        },
-        "test-integration": {
-            "options": {
-                "command": "wp-env run tests-cli --env-cwd=wp-content/themes/bcew-starter-theme composer test"
-            },
-            "dependsOn": ["composer-install", "build", "wp-env-start"]
-        },
-        "wp-env-clean": {},
-        "wp-env-stop": {}
+        "test-screenshot-generate": {}
     },
     "implicitDependencies": ["packages/phpunit-config/"],
     "tags": ["type:wp-theme"]
