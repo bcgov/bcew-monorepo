@@ -110,7 +110,7 @@
                 ],
                 "parallel": false,
                 "cwd": "{projectRoot}"
-            }
+            }, "dependsOn": ["composer-install", "build"]
         },
         "wp-env-clean-test": {
             "executor": "nx:run-commands",
