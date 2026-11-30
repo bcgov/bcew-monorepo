@@ -83,7 +83,6 @@
     "wp": "wp-env --config=./.wp-env.json run cli wp",
     "wp-env-clean-test": "npx nx run-many -t wp-env-clean-test",
     "wp-env-stop-test": "npx nx run-many -t wp-env-stop-test",
-    "wp-env-status-test": "npx nx run-many -t wp-env-status-test --outputStyle=static",
     "wp-env-start": "wp-env --config=./.wp-env.json start --xdebug=coverage",
     "wp-env-stop": "wp-env --config=./.wp-env.json stop",
     "wp-env-logs": "wp-env --config=./.wp-env.json run cli tail -f /var/www/html/wp-content/debug.log",
