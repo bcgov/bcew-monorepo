@@ -8,24 +8,23 @@
             "type": "path",
             "url": "../../packages/phpunit-config",
             "options": {
-                "symlink": false
+                "symlink": false,
+                "versions": {
+                    "bcew-monorepo/phpunit-config": "dev-main"
+                }
             }
         }
     ],
     "require-dev": {
         "bcew-monorepo/phpunit-config": "@dev",
-        "phpunit/phpunit": "^9.5"
+        "phpunit/phpunit": "^9.5",
+        "yoast/phpunit-polyfills": "^4.0"
     },
     "autoload": {
         "psr-4": {
-            "Bcgov\\<%= phpNamespace %>\\": "src/",
-            "Bcgov\\<%= phpNamespace %>\\Test\\": "tests/php/"
+            "Bcew\\<%= phpNamespace %>\\": "src/",
+            "Bcew\\<%= phpNamespace %>\\Test\\": "tests/php/"
         }
-    },
-    "scripts": {
-        "test": [
-            "./vendor/bin/phpunit"
-        ]
     },
     "config": {
         "platform": {

@@ -12,28 +12,17 @@
     },
     "targets": {
         "composer-install": {},
+        "composer-update": {},
         "prepare-release": {},
         "build": {},
         "start": {},
+        "wp-env-start-test": {},
+        "wp-env-clean-test": {},
+        "wp-env-stop-test": {},
         "start-playwright": {},
-        "test-accessibility": {},
-        "test-e2e": {},
-        "test-e2e-docker": {},
         "test-integration": {},
-        "test-unit-js": {},
-        "test-screenshot": {},
-        "test-screenshot-generate": {},
-        "lint-template-parts": {},
-        "wp-env-start": {
-            "dependsOn": [
-                "composer-install",
-                "build",
-                "^composer-install",
-                "^build"
-            ]
-        },
-        "wp-env-clean": {},
-        "wp-env-stop": {}
+        "test-e2e": {},
+        "test-screenshot-generate": {}
     },
     "implicitDependencies": ["bcew-plugin", "packages/phpunit-config/"],
     "tags": ["type:wp-theme"]

@@ -12,16 +12,21 @@
     },
     "targets": {
         "composer-install": {},
+        "composer-update": {},
         "prepare-release": {},
         "build": {},
         "start": {},
+        "wp-env-start-test": {},
+        "wp-env-clean-test": {},
+        "wp-env-stop-test": {},
         "start-playwright": {},
+        "test-integration": {},
+        "test-e2e": {},
+        "test-e2e-docker": {},
         "test-accessibility": {},
+        "test-accessibility-docker": {},
         "test-screenshot": {},
-        "test-screenshot-generate": {},
-        "wp-env-start": {},
-        "wp-env-clean": {},
-        "wp-env-stop": {}
+        "test-screenshot-generate": {}
     },
     "implicitDependencies": ["packages/phpunit-config/"],
     "tags": ["type:wp-theme"]

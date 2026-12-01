@@ -11,17 +11,6 @@
         }
     },
     "targets": {
-        "composer-install": {},
-        "prepare-release": {},
-        "build": {},
-        "start": {},
-        "start-playwright": {},
-        "test-accessibility": {},
-        "test-screenshot": {},
-        "test-screenshot-generate": {},
-        "wp-env-start": {},
-        "wp-env-clean": {},
-        "wp-env-stop": {}
     },
     "implicitDependencies": ["packages/phpunit-config/"],
     "tags": ["type:wp-theme"]

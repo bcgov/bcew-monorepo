@@ -12,22 +12,21 @@
     },
     "targets": {
         "composer-install": {},
+        "composer-update": {},
+        "prepare-release": {},
         "build": {},
         "start": {},
+        "wp-env-start-test": {},
+        "wp-env-clean-test": {},
+        "wp-env-stop-test": {},
         "start-playwright": {},
-        "test-accessibility": {},
+        "test-integration": {},
         "test-e2e": {},
         "test-e2e-docker": {},
+        "test-accessibility": {},
+        "test-accessibility-docker": {},
         "test-screenshot": {},
-        "test-screenshot-generate": {},
-        "test-integration": {
-            "options": {
-                "command": "wp-env run tests-cli --env-cwd=wp-content/plugins/<%= slug %> composer test ./",
-            }
-        },
-        "wp-env-start": {},
-        "wp-env-clean": {},
-        "wp-env-stop": {}
+        "test-screenshot-generate": {}
     },
     "implicitDependencies": ["packages/phpunit-config/"],
     "tags": ["type:wp-plugin"]

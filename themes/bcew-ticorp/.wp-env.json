@@ -1,16 +1,8 @@
 {
     "core": "WordPress/WordPress#6.7.2",
     "phpVersion": "7.4",
-    "themes": [
-        ".",
-        "../../themes/bcew-theme"
-    ],
-    "config": {
-        "WP_AUTO_UPDATE_CORE": false
-    },
-    "port": 9004,
-    "testsPort": 9005,
-    "lifecycleScripts": {
-        "afterStart": "wp-env run cli wp theme activate bcew-ticorp && wp-env run tests-cli wp theme activate bcew-ticorp"
-    }
+    "themes": [".","../../themes/bcew-theme"],
+    "config": {"WP_AUTO_UPDATE_CORE": false},
+    "testsEnvironment": false,
+    "port": 9026
 }

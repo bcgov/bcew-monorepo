@@ -12,6 +12,7 @@
     },
     "targets": {
         "composer-install": {},
+        "composer-update": {},
         "prepare-release": {},
         "build": {
             "options": {
@@ -25,14 +26,11 @@
                 "command": "webpack --config webpack.config.js --watch"
             }
         },
+        "wp-env-start-test": {},
+        "wp-env-clean-test": {},
+        "wp-env-stop-test": {},
         "start-playwright": {},
-        "test-accessibility": {},
-        "test-e2e": {},
-        "test-e2e-docker": {},
-        "test-integration": {},
-        "wp-env-start": {},
-        "wp-env-clean": {},
-        "wp-env-stop": {}
+        "test-integration": {}
     },
     "implicitDependencies": ["packages/phpunit-config/"],
     "tags": ["type:wp-plugin"]

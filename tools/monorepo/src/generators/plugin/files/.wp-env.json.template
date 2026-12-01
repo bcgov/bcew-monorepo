@@ -1,15 +1,8 @@
 {
 	"core": "WordPress/WordPress#6.7.2",
 	"phpVersion": "7.4",
-	"plugins": [
-		"."
-	],
-	"config": {
-		"WP_AUTO_UPDATE_CORE": false
-	},
-	"port": <%= wpEnvPort %>,
-	"testsPort": <%= wpEnvPort + 1 %>,
-	"lifecycleScripts": {
-		"afterStart": "wp-env run tests-cli bash -c 'wp theme activate twentytwentyfive && wp plugin activate <%= slug %>'"
-	}
+	"plugins": ["."],
+	"config": {"WP_AUTO_UPDATE_CORE": false},
+	"testsEnvironment": false,
+	"port": <%= wpEnvPort %>
 }

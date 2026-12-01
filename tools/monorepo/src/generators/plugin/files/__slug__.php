@@ -27,28 +27,9 @@ if ( file_exists( $autoloader_path ) ) {
     require_once $autoloader_path;
 }
 
-/**
- * Registers the block(s) metadata from the `blocks-manifest.php` and registers the block type(s)
- * based on the registered block metadata. Behind the scenes, it registers also all assets so they can be enqueued
- * through the block editor in the corresponding context.
- *
- * @see https://make.wordpress.org/core/2025/03/13/more-efficient-block-type-registration-in-6-8/
- * @see https://make.wordpress.org/core/2024/10/17/new-block-type-registration-apis-to-improve-performance-in-wordpress-6-7/
- */
-function <%= phpSafeSlug %>_init() {
-    if ( function_exists( 'wp_register_block_types_from_metadata_collection' ) ) {
-        wp_register_block_types_from_metadata_collection( __DIR__ . '/dist', __DIR__ . '/dist/blocks-manifest.php' );
-    } else {
-        // Define the path to the build directory.
-        $build_dir = plugin_dir_path( __FILE__ ) . 'dist/';
-
-        // Use glob to find all block.json files in the subdirectories of the build folder.
-        $block_files = glob( $build_dir . '*/block.json' );
-        // Loop through each block.json file.
-        foreach ( $block_files as $block_file ) {
-            // Register the block type from the metadata in block.json.
-            register_block_type_from_metadata( $block_file );
-        }
-    }
+if ( ! class_exists( 'Bcew\\<%= phpNamespace %>\\Setup' ) ) {
+    wp_die( "Class Bcew\\<%= phpNamespace %>\\Setup doesn't exists" );
 }
-add_action( 'init', '<%= phpSafeSlug %>_init' );
+use Bcew\<%= phpNamespace %>\Setup;
+$setup = new Setup();
+$setup->init();

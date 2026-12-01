@@ -12,25 +12,15 @@
     },
     "targets": {
         "composer-install": {},
+        "composer-update": {},
         "prepare-release": {},
-        "build": {
-            "dependsOn": ["bcew-theme:build"]
-        },
+        "build": {},
         "start": {},
+        "wp-env-start-test": {},
+        "wp-env-clean-test": {},
+        "wp-env-stop-test": {},
         "start-playwright": {},
-        "test-accessibility": {},
-        "test-screenshot": {},
-        "test-screenshot-generate": {},
-        "wp-env-start": {
-            "dependsOn": [
-                "composer-install",
-                "bcew-theme:build",
-                "bcew-plugin:composer-install",
-                "bcew-plugin:build"
-            ]
-        },
-        "wp-env-clean": {},
-        "wp-env-stop": {}
+        "test-screenshot-generate": {}
     },
     "implicitDependencies": [
         "packages/phpunit-config/",

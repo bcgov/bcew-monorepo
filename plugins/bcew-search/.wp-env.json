@@ -1,18 +1,9 @@
 {
-	"core": "WordPress/WordPress#6.8",
+	"core": "WordPress/WordPress#6.7.2",
 	"phpVersion": "7.4",
-	"plugins": [
-		"."
-	],
-	"themes": [
-		"WordPress/twentytwentyfour"
-	],
-	"config": {
-		"WP_AUTO_UPDATE_CORE": false
-	},
-	"port": 9022,
-	"testsPort": 9023,
-	"lifecycleScripts": {
-		"afterStart": "wp-env run tests-cli bash -c 'wp theme activate twentytwentyfour && wp plugin activate bcew-search'"
-	}
+	"plugins": ["."],
+	"themes": ["WordPress/twentytwentyfour"],
+	"config": {"WP_AUTO_UPDATE_CORE": false},
+	"testsEnvironment": false,
+	"port": 9008
 }
