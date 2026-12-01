@@ -5,5 +5,8 @@
     "plugins": ["../../plugins/bcew-plugin"],
     "config": {"WP_AUTO_UPDATE_CORE": false},
     "testsEnvironment": false,
-    "port": 9022
+    "port": 9022,
+    "lifecycleScripts": {
+		"afterStart": "wp-env run cli -- wp theme activate bcew-hporoo"
+	}
 }

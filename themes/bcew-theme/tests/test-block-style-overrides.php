@@ -13,7 +13,6 @@ class BlockStyleRegistrationTest extends \WP_UnitTestCase {
      * This test case checks if the 'navigation-separator' style is registered for the 'core/navigation' block.
      */
     public function test_navigation_register() {
-
         $block_name       = 'core/navigation';
         $block_style_name = 'navigation-separator';
 

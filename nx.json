@@ -111,8 +111,9 @@
         "wp-env-start-test": {
             "executor": "nx:run-commands",
             "options": {
-                "command": "wp-env start --xdebug=coverage",
+                "command":"wp-env start --xdebug=coverage",
                 "cwd": "{projectRoot}"
+
             }, "dependsOn": ["composer-install", "build"]
         },
         "wp-env-stop-test": {
@@ -124,6 +125,14 @@
             "parallelism": true
         },
         "wp-env-clean-test": {
+            "executor": "nx:run-commands",
+            "options": {
+                "command": "wp-env cleanup",
+                "cwd": "{projectRoot}"
+            },
+            "parallelism": true
+        },
+        "wp-env-status-test": {
             "executor": "nx:run-commands",
             "options": {
                 "command": "wp-env cleanup",

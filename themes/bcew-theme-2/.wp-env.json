@@ -4,5 +4,8 @@
     "themes": ["."],
     "config": {"WP_AUTO_UPDATE_CORE": false},
     "testsEnvironment": false,
-    "port": 9025
+    "port": 9025,
+    "lifecycleScripts": {
+		"afterStart": "wp-env run cli -- wp theme activate bcew-theme-2"
+	}
 }
