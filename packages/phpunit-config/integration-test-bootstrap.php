@@ -99,7 +99,7 @@ function _wordpressutils_find_entrypoint_file() {
  */
 function _register_theme() {
 
-    $theme_dir = dirname( __DIR__ );
+    $theme_dir = dirname( __DIR__, 3 );
 
     for ( $i = 0; $i < 5; $i++ ) {
         if ( file_exists( $theme_dir . '/functions.php' ) ) {

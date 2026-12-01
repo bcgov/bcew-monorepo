@@ -111,7 +111,11 @@
         "wp-env-start-test": {
             "executor": "nx:run-commands",
             "options": {
-                "command": "wp-env start --xdebug=coverage",
+                "commands": [
+                    "wp-env start --xdebug=coverage",
+                    "if [ -f functions.php ]; then wp-env run cli -- wp theme activate {projectName}; fi"
+                ],
+                "parallel": false,
                 "cwd": "{projectRoot}"
 
             }, "dependsOn": ["composer-install", "build"]
