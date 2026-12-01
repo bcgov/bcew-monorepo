@@ -23,8 +23,6 @@
         "test-integration": {},
         "test-e2e": {},
         "test-e2e-docker": {},
-        "test-accessibility": {},
-        "test-accessibility-docker": {},
         "test-screenshot-generate": {}
     },
     "implicitDependencies": ["packages/phpunit-config/"],

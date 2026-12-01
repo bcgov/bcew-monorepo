@@ -25,9 +25,9 @@ test( 'copyright template part renders current year on frontend', async ( {
      * "Welcome to the block editor" dialog can still be open while
      * preferences load. Close it so Preview clicks hit the editor, not the overlay.
      */
-    const welcomeGuide = editor.page.getByLabel( 'Welcome' );
+    const welcomeGuide = editor.page.getByRole( 'dialog' );
     if ( await welcomeGuide.isVisible().catch( () => false ) ) {
-        await editor.page.getByRole( 'button', { name: 'Close' } ).click();
+        await welcomeGuide.getByRole( 'button', { name: 'Close' } ).click();
         await welcomeGuide.waitFor( { state: 'hidden' } );
     }
 
@@ -55,5 +55,4 @@ test( 'copyright template part renders current year on frontend', async ( {
         `© ${ currentYear } Government of British Columbia.`
     );
 
-    await previewPage.close();
 } );
