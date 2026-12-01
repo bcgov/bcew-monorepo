@@ -11,5 +11,8 @@
     ],
     "config": {"WP_AUTO_UPDATE_CORE": false},
     "testsEnvironment": false,
-    "port": <%= wpEnvPort %>
+    "port": <%= wpEnvPort %>,
+    "lifecycleScripts": {
+		"afterStart": "wp-env run cli -- wp theme activate <%= slug %>"
+	}
 }
