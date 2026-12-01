@@ -54,5 +54,4 @@ test( 'copyright template part renders current year on frontend', async ( {
     await expect( previewPage.locator( 'body' ) ).toContainText(
         `© ${ currentYear } Government of British Columbia.`
     );
-
 } );
