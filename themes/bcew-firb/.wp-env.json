@@ -7,6 +7,6 @@
     "testsEnvironment": false,
 	"port": 9021,
 	"lifecycleScripts": {
-		"afterStart": "wp-env run cli -- wp theme activate bcew-firb"
+		"afterStart": "wp-env reset && wp-env run cli -- wp theme activate bcew-firb"
 	}
 }

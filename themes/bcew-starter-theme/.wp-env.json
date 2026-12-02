@@ -2,10 +2,11 @@
     "core": "WordPress/WordPress#6.7.2",
     "phpVersion": "7.4",
     "themes": ["."],
+    "plugins" : ["../../plugins/bcew-plugin"],
     "config": {"WP_AUTO_UPDATE_CORE": false},
     "testsEnvironment": false,
     "port": 9023,
     "lifecycleScripts": {
-		"afterStart": "wp-env run cli -- wp theme activate bcew-starter-theme"
+		"afterStart": "wp-env reset && wp-env run cli -- sh -c 'wp theme activate bcew-starter-theme && wp plugin activate bcew-plugin'"
 	}
 }

@@ -25,9 +25,6 @@ class BreadCrumbTest extends \WP_UnitTestCase {
 	 */
 	public function set_up() {
 		parent::set_up();
-		\WP_Block_Type_Registry::get_instance()->get_registered(
-			'design-system-wordpress-plugin/breadcrumb'
-		);
 	}
 
 	/**
