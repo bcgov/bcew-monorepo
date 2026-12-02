@@ -13,6 +13,6 @@
     "testsEnvironment": false,
     "port": <%= wpEnvPort %>,
     "lifecycleScripts": {
-		"afterStart": "wp-env run cli -- wp theme activate <%= slug %>"
+		"afterStart": "wp-env reset && wp-env run cli wp theme activate <%= slug %>"
 	}
 }

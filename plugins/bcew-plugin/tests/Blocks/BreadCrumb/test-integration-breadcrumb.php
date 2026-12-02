@@ -21,16 +21,6 @@ namespace Bcew\Plugin\Tests\Blocks\BreadCrumb;
 class BreadCrumbTest extends \WP_UnitTestCase {
 
 	/**
-	 * Set up test environment.
-	 */
-	public function set_up() {
-		parent::set_up();
-		\WP_Block_Type_Registry::get_instance()->get_registered(
-			'design-system-wordpress-plugin/breadcrumb'
-		);
-	}
-
-	/**
 	 * Test: Single page breadcrumb renders correct HTML structure.
 	 *
 	 * What this tests:
