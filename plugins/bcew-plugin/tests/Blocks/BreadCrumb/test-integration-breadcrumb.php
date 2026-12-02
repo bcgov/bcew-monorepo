@@ -21,19 +21,17 @@ namespace Bcew\Plugin\Tests\Blocks\BreadCrumb;
 class BreadCrumbTest extends \WP_UnitTestCase {
 
 	/**
-	 * Set up test environment
+	 * Set up test environment.
 	 */
 	public function set_up() {
 		parent::set_up();
-
-		// Register the breadcrumb block.
-		$plugin_root = dirname( __DIR__, 3 );
-		require_once $plugin_root . '/bcew-plugin.php';
+		\WP_Block_Type_Registry::get_instance()->get_registered(
+			'design-system-wordpress-plugin/breadcrumb'
+		);
 	}
 
-
 	/**
-	 * Test: Single page breadcrumb renders correct HTML structure
+	 * Test: Single page breadcrumb renders correct HTML structure.
 	 *
 	 * What this tests:
 	 * - Main container div with correct class
@@ -55,10 +53,7 @@ class BreadCrumbTest extends \WP_UnitTestCase {
 		// Set main query to this page so is_singular() and get_the_ID() are correct.
 		$this->go_to( get_permalink( $page_id ) );
 
-		// Capture output.
-		ob_start();
-		$this->render_breadcrumb_block( array() );
-		$output = ob_get_clean();
+		$output = $this->render_breadcrumb_block();
 
 		// Verify main container structure.
 		$this->assertStringContainsString( '<div class="dswp-block-breadcrumb__container is-loaded">', $output, 'Should contain container with is-loaded class' );
@@ -104,10 +99,7 @@ class BreadCrumbTest extends \WP_UnitTestCase {
 		// Set main query to child page so breadcrumb sees singular page with hierarchy.
 		$this->go_to( get_permalink( $child_id ) );
 
-		// Capture output.
-		ob_start();
-		$this->render_breadcrumb_block( array() );
-		$output = ob_get_clean();
+		$output = $this->render_breadcrumb_block();
 
 		// Verify structure.
 		$this->assertStringContainsString( '<div class="dswp-block-breadcrumb__container is-loaded">', $output, 'Should contain container with is-loaded class' );
@@ -161,10 +153,7 @@ class BreadCrumbTest extends \WP_UnitTestCase {
 		// Set main query to child page so breadcrumb shows parent link.
 		$this->go_to( get_permalink( $child_id ) );
 
-		// Capture output.
-		ob_start();
-		$this->render_breadcrumb_block( array() );
-		$output = ob_get_clean();
+		$output = $this->render_breadcrumb_block();
 
 		// Get the parent page URL.
 		$parent_url = get_permalink( $page_id );
@@ -206,10 +195,7 @@ class BreadCrumbTest extends \WP_UnitTestCase {
 		// Set main query to this page so breadcrumb uses its title.
 		$this->go_to( get_permalink( $page_id ) );
 
-		// Capture output.
-		ob_start();
-		$this->render_breadcrumb_block( array() );
-		$output = ob_get_clean();
+		$output = $this->render_breadcrumb_block();
 
 		// Verify content is properly escaped.
 		$escaped_title = esc_html( get_the_title( $page_id ) );
@@ -259,10 +245,7 @@ class BreadCrumbTest extends \WP_UnitTestCase {
 		// Set main query to child page so breadcrumb shows parent in hierarchy.
 		$this->go_to( get_permalink( $child_id ) );
 
-		// Capture output.
-		ob_start();
-		$this->render_breadcrumb_block( array() );
-		$output = ob_get_clean();
+		$output = $this->render_breadcrumb_block();
 
 		// Verify parent title is properly escaped in link.
 		$escaped_title = esc_html( get_the_title( $parent_id ) );
@@ -301,10 +284,7 @@ class BreadCrumbTest extends \WP_UnitTestCase {
 		// Set main query to this page.
 		$this->go_to( get_permalink( $page_id ) );
 
-		// Capture output.
-		ob_start();
-		$this->render_breadcrumb_block( array() );
-		$output = ob_get_clean();
+		$output = $this->render_breadcrumb_block();
 
 		// Verify Home is link and current page is span (not link).
 		$this->assertStringContainsString( '<span class="current-page">', $output, 'Should render current page as span' );
@@ -346,10 +326,7 @@ class BreadCrumbTest extends \WP_UnitTestCase {
 		// Set main query to child page so breadcrumb has Home + Parent (links) and Child (span).
 		$this->go_to( get_permalink( $child_id ) );
 
-		// Capture output.
-		ob_start();
-		$this->render_breadcrumb_block( array() );
-		$output = ob_get_clean();
+		$output = $this->render_breadcrumb_block();
 
 		// Verify Home and parent are links, child is span.
 		$this->assertStringContainsString( '<a href', $output, 'Home and parent should be links' );
@@ -397,10 +374,7 @@ class BreadCrumbTest extends \WP_UnitTestCase {
 		// Set main query to child page.
 		$this->go_to( get_permalink( $child_id ) );
 
-		// Capture output.
-		ob_start();
-		$this->render_breadcrumb_block( array() );
-		$output = ob_get_clean();
+		$output = $this->render_breadcrumb_block();
 
 		// Verify separator is present.
 		$this->assertStringContainsString( '<span class="dswp-breadcrumb-separator">', $output, 'Should contain separator element' );
@@ -461,10 +435,7 @@ class BreadCrumbTest extends \WP_UnitTestCase {
 		// Set main query to child page so breadcrumb shows full hierarchy.
 		$this->go_to( get_permalink( $child_id ) );
 
-		// Capture output.
-		ob_start();
-		$this->render_breadcrumb_block( array() );
-		$output = ob_get_clean();
+		$output = $this->render_breadcrumb_block();
 
 		// Verify all ancestors are present.
 		$this->assertStringContainsString( 'Grandparent Page', $output, 'Should contain grandparent page title' );
@@ -489,26 +460,17 @@ class BreadCrumbTest extends \WP_UnitTestCase {
 		wp_delete_post( $grandparent_id, true );
 	}
 
+
+
 	/**
-	 * Helper method to render the breadcrumb block
+	 * Helper function to return rendered block.
 	 *
-	 * @param array $attributes Block attributes.
+	 * @return string
 	 */
-	private function render_breadcrumb_block( $attributes = array() ) {
-		// Set up attributes for the render template.
-		$attributes = wp_parse_args( $attributes, array() );
-
-		// Get plugin root directory.
-		$plugin_root = dirname( __DIR__, 3 );
-
-		// Use the monorepo source layout.
-		$render_path = $plugin_root . '/src/BreadCrumb/render.php';
-
-		if ( file_exists( $render_path ) ) {
-			// The render template expects $attributes to be in scope.
-			include $render_path;
-		} else {
-			$this->fail( 'Breadcrumb render template not found at: ' . $render_path );
-		}
+	private function render_breadcrumb_block(): string {
+		$block = sprintf(
+			'<!-- wp:design-system-wordpress-plugin/breadcrumb  /-->',
+		);
+		return do_blocks( $block );
 	}
 }
