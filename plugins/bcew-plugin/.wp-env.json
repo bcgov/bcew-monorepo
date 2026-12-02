@@ -6,6 +6,6 @@
     "testsEnvironment": false,
     "port": 9007,
     "lifecycleScripts": {
-		"afterStart": "wp-env reset && wp-env run cli wp theme activate twentytwentyfive"
+		"afterStart": "wp-env run cli wp theme activate twentytwentyfive"
 	}
 }
