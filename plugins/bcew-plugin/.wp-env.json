@@ -2,10 +2,11 @@
     "core": "WordPress/WordPress#6.7.2",
     "phpVersion": "7.4",
     "plugins": ["."],
+    "themes": ["WordPress/twentytwentyfive"],
     "config": { "WP_AUTO_UPDATE_CORE": false },
     "testsEnvironment": false,
     "port": 9007,
     "lifecycleScripts": {
-		"afterStart": "wp-env run cli wp theme activate twentytwentyfive"
-	}
+      "afterStart": "wp-env reset && wp-env run cli wp theme activate twentytwentyfive"
+    }
 }
