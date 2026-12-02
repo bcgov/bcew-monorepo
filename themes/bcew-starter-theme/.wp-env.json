@@ -7,6 +7,6 @@
     "testsEnvironment": false,
     "port": 9023,
     "lifecycleScripts": {
-      "afterStart": "wp-env reset && wp-env run cli -- sh -c 'wp theme activate bcew-starter-theme && wp plugin activate bcew-plugin'"
+      "afterStart": "wp-env reset && wp-env run cli wp theme activate bcew-starter-theme && wp-env run cli wp plugin activate bcew-plugin'"
     }
 }
