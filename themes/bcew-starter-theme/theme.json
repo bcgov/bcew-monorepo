@@ -230,32 +230,28 @@
             }
         },
         "blocks": {
-            "core/navigation": {
-                "css": "& > div:not(.has-modal-open) ul { max-width: var(--wp--style--global--content-size); margin: 0 auto !important; !important; }",
-                "spacing": {
-                    "blockGap": "var:preset|spacing|50",
-                    "padding": {
-                        "left":"var:preset|spacing|40",
-                        "right":"var:preset|spacing|40"
-                    },
-                    "margin": {
-                        "top": "0.5rem",
-                        "bottom": "0.5rem"
-                    }
-                },
+            "core/navigation-link": {
                 "elements": {
-                    "link": {
-                        "spacing": {
-                            "padding": {
-                                "right": "var:preset|spacing|40",
-                                "left": "var:preset|spacing|40"
-                            }
-                        },
+                    "link":{
                         ":hover": {
                             "typography": {
                                 "textDecoration": "underline"
                             }
                         }
+                    }
+                }
+            },
+            "core/navigation": {
+                "css": "& > div:not(.has-modal-open) ul { max-width: var(--wp--style--global--content-size); margin: 0 auto !important; !important; } & .wp-block-navigation__responsive-container-content  { gap: 1rem; padding: 1.5rem; }",
+                "spacing": {
+                    "blockGap": "var:preset|spacing|50",
+                    "padding": {
+                        "right": "var:preset|spacing|40",
+                        "left": "var:preset|spacing|40"
+                    },
+                    "margin": {
+                        "top": "0.5rem",
+                        "bottom": "0.5rem"
                     }
                 }
             },
@@ -295,10 +291,13 @@
                     }
                 }
             },
-            "core/post-content": {
-                "spacing": {
-                    
-                }
+            "core/table": {
+                "border": {
+                    "color": "var(--bcds-surface-color-border-default)",
+                    "style": "solid",
+                    "width": "1px"
+                },
+                "css": "& { border-collapse: collapse; } & th,  td, thead, { border-width: 1px; border-style: solid; border-color: var(--bcds-surface-color-border-default) !important; }"
             },
             "core/post-template": {
                 "elements": {
@@ -395,6 +394,9 @@
                         "bottom": "var:preset|spacing|50"
                     }
                 }
+            },
+            "core/cover":{
+                "css": "& .bcew-home-page-cover-block { opacity: 0.95 }"
             },
             "design-system-wordpress-plugin/breadcrumb": {
                 "css": "width: inherit; & .dswp-block-breadcrumb__container { max-width: var(--wp--style--global--content-size); margin: 0 auto !important; !important; }",
