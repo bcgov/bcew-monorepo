@@ -3,10 +3,13 @@
     "phpVersion": "7.4",
     "themes": ["."],
     "plugins" : ["../../plugins/bcew-plugin"],
-    "config": {"WP_AUTO_UPDATE_CORE": false},
+    "config": {
+      "WP_AUTO_UPDATE_CORE": false,
+      "WP_DEFAULT_THEME": "bcew-starter-theme"
+    },
     "testsEnvironment": false,
     "port": 9023,
     "lifecycleScripts": {
-      "afterStart": "wp-env reset &&  wp-env run cli wp theme activate bcew-starter-theme && wp-env run cli wp plugin activate bcew-plugin'"
+      "afterStart": "wp-env reset &&  wp-env run cli wp theme activate bcew-starter-theme && wp-env run cli wp plugin activate bcew-plugin"
     }
 }
