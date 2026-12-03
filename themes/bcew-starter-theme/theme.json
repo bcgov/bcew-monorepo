@@ -237,17 +237,22 @@
                             "typography": {
                                 "textDecoration": "underline"
                             }
+                        },
+                        "spacing": {
+                            "padding": {
+                                "right": "var:preset|spacing|60"
+                            }
                         }
                     }
                 }
             },
             "core/navigation": {
-                "css": "& > div:not(.has-modal-open) ul { max-width: var(--wp--style--global--content-size); margin: 0 auto !important; !important; } & .wp-block-navigation__responsive-container-content  { gap: 1rem; padding: 1.5rem; }",
+                "css": "& > div:not(.has-modal-open) ul { max-width: var(--wp--style--global--content-size); margin: 0 auto !important; !important; } & .has-modal-open { gap: 1rem; padding: 1.5rem !important; }",
                 "spacing": {
                     "blockGap": "var:preset|spacing|50",
                     "padding": {
-                        "right": "var:preset|spacing|40",
-                        "left": "var:preset|spacing|40"
+                        "right": "var:preset|spacing|50",
+                        "left": "var:preset|spacing|50"
                     },
                     "margin": {
                         "top": "0.5rem",
