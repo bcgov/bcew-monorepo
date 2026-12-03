@@ -6,6 +6,8 @@
  * Block Types: core/post-content
  * Post Types: post, page
  * Inserter: yes
+ *
+ * @package Bcew\StarterTheme
  */
 ?>
 
