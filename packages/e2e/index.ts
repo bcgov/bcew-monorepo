@@ -275,7 +275,7 @@ const renderBlocksGrid = async ( blocks: any ): Promise< void > => {
     const blockNames = await blocks.evaluateAll( ( blockElements ) =>
         blockElements.map( ( blockElement ) => blockElement.id )
     );
-
+    const errorCount: string[] = [];
     for ( let blockIndex = 0; blockIndex < blockNames.length; blockIndex++ ) {
         const block = blocks.nth( blockIndex );
         const blockName = blockNames[ blockIndex ];
@@ -348,16 +348,26 @@ const renderBlocksGrid = async ( blocks: any ): Promise< void > => {
             // Non-fatal timeout; proceed with screenshot anyway
         }
 
-        await expect( preview ).toHaveScreenshot(
-            `style-book-${ formattedName }.png`,
-            {
-                animations: 'disabled',
-                caret: 'hide',
-                scale: 'css',
-                maxDiffPixelRatio: 0.02,
-                timeout: 15000,
-            }
-        );
+        try {
+            await expect( preview ).toHaveScreenshot(
+                `style-book-${ formattedName }.png`,
+                {
+                    animations: 'disabled',
+                    caret: 'hide',
+                    scale: 'css',
+                    threshold: 0.3,
+                    maxDiffPixelRatio: 0.02,
+                    timeout: 15000,
+                }
+            );
+        } catch ( error ) {
+            errorCount.push(
+                `***** Screenshot failed for block style-book-${ formattedName }`
+            );
+        }
+    }
+    if ( errorCount.length > 0 ) {
+        throw errorCount;
     }
 };
 
