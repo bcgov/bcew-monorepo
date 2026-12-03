@@ -12,22 +12,12 @@ class Setup {
      * @return void
      */
     public function init(): void {
-        add_action( 'init', [ $this, 'disable_default_block_patterns' ] );
         add_action( 'init', [ $this, 'heading_block_style_variations' ] );
         add_action( 'init', [ $this, 'register_blocks' ] );
-
         add_action( 'enqueue_block_assets', [ $this, 'enqueue_global_styles' ] );
         add_action( 'admin_enqueue_scripts', [ $this, 'enqueue_global_styles' ] );
     }
 
-    /**
-     * Disables core block patterns.
-     *
-     * @return void
-     */
-    public function disable_default_block_patterns(): void {
-        remove_theme_support( 'core-block-patterns' );
-    }
 
     /**
      * Enqueues BCEW global styles (BC Sans fonts and design tokens) on the frontend and in the editor.

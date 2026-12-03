@@ -26,7 +26,7 @@
         
     ],
     "settings": {
-        "appearanceTools": false,
+        "appearanceTools": true,
         "color": {
             "defaultPalette": true,
             "palette": [
@@ -39,6 +39,32 @@
                     "name": "Typography Primary Invert",
                     "slug": "typography-primary-invert",
                     "color": "var(--bcds-typography-color-primary-invert)"
+                },
+                {
+                    "name": "Surface Primary Button Default",
+                    "slug": "surface-primary-button-default",
+                    "color": "var(--bcds-surface-color-primary-button-default)"
+                },
+                {
+                    "name": "Surface Primary Button Hover",
+                    "slug": "surface-primary-button-hover",
+                    "color": "var(--bcds-surface-color-primary-button-hover)"
+                },
+                {
+                    "name": "Typography Primary Button",
+                    "slug": "typography-primary-button",
+                    "color": "#ffffff"
+                },
+            
+                {
+                    "name": "Link Color",
+                    "slug": "link-color",
+                    "color": "var(--bcds-typography-color-link)"
+                },
+                {
+                    "name": "Link Color Hover",
+                    "slug": "link-color-hover",
+                    "color": "var(--bcds-typography-color-link)"
                 }
                 
             ]
@@ -151,18 +177,23 @@
         "elements": {
             "link": {
                 "color": {
-                    "text": "var(--bcds-typography-color-link)"
+                    "text": "var:preset|color|link-color"
+                },
+                ":hover": {
+                    "color":  {
+                        "text": "var:preset|color|link-color-hover"
+                    }
                 }
             },
             "button": {
                 ":hover": {
                     "color": {
-                        "background": "color-mix(in srgb, var(--wp--preset--color--surface-primary) 80%, white 20%);"
+                        "background": "var:preset|color|surface-primary-button-hover"
                     }
                 },
                 "color": {
-                    "text": "var:preset|color|typography-primary-invert",
-                    "background": "var:preset|color|surface-primary"
+                    "text": "var:preset|color|typography-primary-button",
+                    "background": "var:preset|color|surface-primary-button-default"
                 },
                 "border": {
                     "radius": "var(--bcds-layout-border-radius-medium)",
@@ -200,7 +231,6 @@
         },
         "blocks": {
             "core/navigation": {
-            
                 "css": "& > div:not(.has-modal-open) ul { max-width: var(--wp--style--global--content-size); margin: 0 auto !important; !important; }",
                 "spacing": {
                     "blockGap": "var:preset|spacing|50",
@@ -212,15 +242,8 @@
                         "top": "0.5rem",
                         "bottom": "0.5rem"
                     }
-                  
-                    
                 },
                 "elements": {
-                    "button":{
-                        "color": {
-                            "text": "cyan"
-                        }
-                    },
                     "link": {
                         "spacing": {
                             "padding": {
@@ -272,6 +295,24 @@
                     }
                 }
             },
+            "core/post-content": {
+                "spacing": {
+                    
+                }
+            },
+            "core/post-template": {
+                "elements": {
+                    "heading": {
+                        "border": {
+                            "top": {
+                                "width": "1px",
+                                "style": "solid",
+                                "color": "var(--bcds-surface-color-border-default)"
+                            }
+                        }
+                    }
+                }
+            },
             "core/query-pagination": {
                 "spacing": {
                     "margin": {
@@ -305,21 +346,6 @@
                     }
                 }
             },
-            
-            "core/post-template": {
-                "elements": {
-                    "heading": {
-                        "border": {
-                            "top": {
-                                "style": "solid",
-                                "width": "1px",
-                                "color": "var(--bcds-surface-color-border-default)"
-                            }
-                        }
-                    }
-        
-                }
-            },
             "core/group": {
                 "spacing": {
                     "padding": {
@@ -327,22 +353,14 @@
                         "right": "var:preset|spacing|50"
                     },
                     "margin": {
-                        "bottom": "var:preset|spacing|30"
+                        "bottom": "var:preset|spacing|70"
                     }
                 }
             },
             "core/post-title": {
                 "spacing": {
                     "padding": {
-                        "top": "var:preset|spacing|30",
-                        "bottom": "var:preset|spacing|60"
-                    }
-                },
-                "border": {
-                    "bottom": {
-                        "color": "var(--bcds-surface-color-border-default)",
-                        "style": "solid",
-                        "width": "1px"
+                        "top": "var:preset|spacing|30"
                     }
                 }
             },
@@ -356,6 +374,25 @@
                 "spacing": {
                     "margin": {
                         "bottom": "0"
+                    }
+                }
+            },
+            "core/media-text": {
+                "border": {
+                    "color": "var(--bcds-surface-color-border-default)"
+                }
+            },
+            "core/details" :{
+                "border": {
+                    "color": "var(--bcds-surface-color-border-default)",
+                    "bottom": {
+                        "style": "solid",
+                        "width": "1px"
+                    }
+                },
+                "spacing": {
+                    "padding": {
+                        "bottom": "var:preset|spacing|50"
                     }
                 }
             },
