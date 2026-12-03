@@ -20,6 +20,7 @@
         "wp-env-clean-test": {},
         "wp-env-stop-test": {},
         "start-playwright": {},
+        "test-screenshot": {},
         "test-screenshot-generate": {}
     },
     "implicitDependencies": ["packages/phpunit-config/"],
