@@ -1,12 +1,13 @@
 {
+    "$schema": "https://schemas.wp.org/trunk/wp-env.json",
     "core": "WordPress/WordPress#6.7.2",
     "phpVersion": "7.4",
     "multisite": true,
-    "plugins": ["https://downloads.wordpress.org/plugin/custom-post-type-ui.latest-stable.zip"],
     "testsEnvironment": false,
     "port": 8888,
     "config": {
         "WP_AUTO_UPDATE_CORE": false,
+        "WP_DEFAULT_THEME": "bcew-starter-theme",
         "WP_DEBUG": true,
         "WP_DEBUG_LOG": true,
         "WP_DEBUG_DISPLAY": true,
