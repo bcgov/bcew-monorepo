@@ -25,19 +25,8 @@ class Setup {
         add_filter( 'post_type_link', [ $this, 'override_permalink' ], 10, 2 );
         add_filter( 'the_title', [ $this, 'append_file_info' ], 10, 2 );
         add_action( 'wp_insert_post', [ $this, 'force_publish_after_untrash' ], 10, 3 );
-        add_action( 'init', [ $this, 'plugin_init' ] );
-    }
-
-    /**
-     * Initiate all the classes, and startup code.
-     *
-     * @return void
-     */
-    public function plugin_init(): void {
-        // Initialize services.
         $document_repository = new DocumentRepository();
         $document_repository->init();
-        // Document revisions.
         $revision_manager = new DocumentRevisionManager();
         $revision_manager->init();
     }

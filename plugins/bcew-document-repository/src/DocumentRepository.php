@@ -97,39 +97,22 @@ class DocumentRepository {
         add_action( 'init', [ $this, 'register_post_types' ] );
         add_action( 'init', [ $this, 'register_metadata_taxonomies' ], 15 );
         // Only initialize plugin features if NOT in site editor.
-        if ( ! $this->is_site_editor() ) {
-            // Admin features.
-            if ( is_admin() ) {
-                add_action( 'admin_menu', [ $this, 'register_admin_menus' ] );
-                add_action( 'admin_init', [ $this, 'init_admin_without_menus' ] );
-                $document_repository_settings = new Settings();
-                $document_repository_settings->init();
-            }
-
-            // Frontend features.
-            if ( ! is_admin() ) {
-                $this->init_frontend();
-            }
-        }
-    }
-
-    /**
-     * Initialize frontend-specific functionality.
-     * This method is called when the plugin runs on the frontend (not admin).
-     *
-     * @return void
-     */
-    public function init_frontend(): void {
+       
+        add_action( 'admin_menu', [ $this, 'register_admin_menus' ] );
+        add_action( 'admin_init', [ $this, 'init_admin_without_menus' ] );
+        add_action( 'admin_init', [ $this, 'migrate_existing_files' ] );
+        add_action( 'admin_enqueue_scripts', [ $this->get_admin_ui_manager_instance(), 'enqueue_admin_scripts' ] );
+             
+            
         // Note: Post types and taxonomies are registered in the main plugin file.
         // to avoid duplicate registrations between admin and frontend.
 
         // Register REST routes for frontend access if needed.
         add_action( 'rest_api_init', [ $this, 'register_rest_routes' ], 10 );
-
-        // Hook to re-register metadata fields when they are updated (frontend).
-        add_action( 'bcgov_document_repository_metadata_fields_updated', [ $this->get_document_post_type_instance(), 'register_metadata_fields' ] );
-        add_action( 'bcgov_document_repository_metadata_fields_updated', [ $this, 'register_metadata_taxonomies' ] );
+        
     }
+
+
 
 
     /**
@@ -138,24 +121,9 @@ class DocumentRepository {
      * @return void
      */
     public function init_admin_without_menus(): void {
-        // Note: Post types and taxonomies are registered in the main plugin file.
-        // to avoid duplicate registrations between admin and frontend.
+        $document_repository_settings = new Settings();
+        $document_repository_settings->init();
 
-        add_action( 'rest_api_init', [ $this, 'register_rest_routes' ], 10 );
-        add_action( 'admin_enqueue_scripts', [ $this->get_admin_ui_manager_instance(), 'enqueue_admin_scripts' ] );
-
-        // Event listeners.
-        add_action(
-            'bcgov_document_repository_document_uploaded',
-            [ $this->get_metadata_manager_instance(), 'clear_cache' ]
-        );
-
-        // Hook to re-register metadata fields when they are updated.
-        add_action( 'bcgov_document_repository_metadata_fields_updated', [ $this->get_document_post_type_instance(), 'register_metadata_fields' ] );
-        add_action( 'bcgov_document_repository_metadata_fields_updated', [ $this, 'register_metadata_taxonomies' ] );
-
-        // Migrate existing files to the new direct path structure.
-        add_action( 'admin_init', [ $this, 'migrate_existing_files' ] );
     }
 
     /**
