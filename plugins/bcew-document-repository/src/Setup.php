@@ -26,6 +26,7 @@ class Setup {
         add_filter( 'the_title', [ $this, 'append_file_info' ], 10, 2 );
         add_action( 'wp_insert_post', [ $this, 'force_publish_after_untrash' ], 10, 3 );
         add_filter( 'wp_sitemaps_taxonomies', [ $this, 'remove_taxonomies_from_sitemap' ] );
+        add_action( 'template_redirect', [ $this, 'redirect_to_document' ] );
         $document_repository = new DocumentRepository();
         $document_repository->init();
         $revision_manager = new DocumentRevisionManager();
@@ -146,5 +147,21 @@ class Setup {
             }
         }
         return $taxonomies;
+    }
+
+    /**
+     * Hook template_redirect which redirects document cpt to the document_file_url meta.
+     *
+     * @return void
+     */
+    public function redirect_to_document(): void {
+        if ( ! is_singular( 'document' ) ) {
+            return;
+        }
+        $post_id      = get_queried_object_id();
+        $document_url = get_post_meta( $post_id, 'document_file_url', true );
+        if ( $document_url && wp_safe_redirect( $document_url, 302 ) ) {
+            exit;
+        }
     }
 }
