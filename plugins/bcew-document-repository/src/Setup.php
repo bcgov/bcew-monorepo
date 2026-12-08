@@ -25,6 +25,7 @@ class Setup {
         add_filter( 'post_type_link', [ $this, 'override_permalink' ], 10, 2 );
         add_filter( 'the_title', [ $this, 'append_file_info' ], 10, 2 );
         add_action( 'wp_insert_post', [ $this, 'force_publish_after_untrash' ], 10, 3 );
+        add_filter( 'wp_sitemaps_taxonomies', [ $this, 'remove_taxonomies_from_sitemap' ] );
         $document_repository = new DocumentRepository();
         $document_repository->init();
         $revision_manager = new DocumentRevisionManager();
@@ -130,5 +131,20 @@ class Setup {
                 );
             }
         }
+    }
+
+    /**
+     * Removes taxonomies that are associated with the document repository.
+     *
+     * @param array $taxonomies The taxonomies associated with document cpt.
+     * @return array
+     */
+    public function remove_taxonomies_from_sitemap( array $taxonomies ): array {
+        foreach ( $taxonomies as $name => $taxonomy ) {
+            if ( in_array( 'document', $taxonomy->object_type, true ) ) {
+                unset( $taxonomies[ $name ] );
+            }
+        }
+        return $taxonomies;
     }
 }

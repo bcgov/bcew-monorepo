@@ -97,19 +97,17 @@ class DocumentRepository {
         add_action( 'init', [ $this, 'register_post_types' ] );
         add_action( 'init', [ $this, 'register_metadata_taxonomies' ], 15 );
         // Only initialize plugin features if NOT in site editor.
-       
+
         add_action( 'admin_menu', [ $this, 'register_admin_menus' ] );
         add_action( 'admin_init', [ $this, 'init_admin_without_menus' ] );
         add_action( 'admin_init', [ $this, 'migrate_existing_files' ] );
         add_action( 'admin_enqueue_scripts', [ $this->get_admin_ui_manager_instance(), 'enqueue_admin_scripts' ] );
-             
-            
+
         // Note: Post types and taxonomies are registered in the main plugin file.
         // to avoid duplicate registrations between admin and frontend.
 
         // Register REST routes for frontend access if needed.
         add_action( 'rest_api_init', [ $this, 'register_rest_routes' ], 10 );
-        
     }
 
 
@@ -123,7 +121,6 @@ class DocumentRepository {
     public function init_admin_without_menus(): void {
         $document_repository_settings = new Settings();
         $document_repository_settings->init();
-
     }
 
     /**
