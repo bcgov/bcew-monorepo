@@ -330,10 +330,10 @@
                 },
                 "version": "1.0.0",
                 "dist": {
-                    "url": "https://github.com/bcgov/bcew-monorepo/releases/download/bcew-starter-theme/v1.0.0/bcew-starter-theme-305c5d420a1cdc6faf9eb6aa9c07a7e0d0105c2d.zip",
+                    "url": "https://github.com/bcgov/bcew-monorepo/releases/download/bcew-starter-theme/v1.0.0/bcew-starter-theme-9fc6980ff28af8f9ece4006b87ca50f424c10c4b.zip",
                     "type": "zip",
-                    "reference": "305c5d420a1cdc6faf9eb6aa9c07a7e0d0105c2d",
-                    "shasum": "77fc6563bf277a808ef48860ee170a13bfc21626"
+                    "reference": "9fc6980ff28af8f9ece4006b87ca50f424c10c4b",
+                    "shasum": "e02780f4b2b9bf4d974881adf1be5c3f99db9082"
                 }
             }
         }
