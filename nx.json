@@ -79,7 +79,7 @@
         "test-screenshot": {
             "executor": "nx:run-commands",
             "options": {
-                "command": "docker exec playwright sh -c \"cd {projectRoot} && npx wp-scripts test-playwright --project=screenshot --update-snapshots missing {args.playwrightArgs}\""
+                "command": "docker exec playwright sh -c \"cd {projectRoot} && npx wp-scripts test-playwright --project=screenshot --update-snapshots none {args.playwrightArgs}\""
             },
             "dependsOn": ["wp-env-start-test"]
         },
@@ -114,7 +114,7 @@
                 "command":"wp-env start --xdebug=coverage",
                 "cwd": "{projectRoot}"
 
-            }, "dependsOn": ["composer-install", "build"]
+            }, "dependsOn": ["composer-install", "build", "^build", "^composer-install"]
         },
         "wp-env-stop-test": {
             "executor": "nx:run-commands",
