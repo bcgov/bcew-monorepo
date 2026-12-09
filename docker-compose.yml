@@ -25,6 +25,7 @@ services:
     command: >
       sh -c "
         npm i -g pnpm
+        npm i -g wp-env
         pnpm install --frozen-lockfile --yes
         touch /tmp/playwright-ready
         tail -f /dev/null
