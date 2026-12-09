@@ -201,7 +201,7 @@
             "types": {
                 "chore": {
                     "changelog": {
-                        "title": "Features"
+                        "title": "Chore"
                     }
                 },
                 "feat": {
