@@ -24,6 +24,7 @@
   "main": "src/index.js",
   "devDependencies": {
     "@bcew-monorepo/e2e": "workspace:*",
-    "@playwright/test": "catalog:"
+    "@playwright/test": "catalog:",
+    "@wordpress/e2e-test-utils-playwright": "catalog:"
   }
 }
