@@ -199,6 +199,11 @@
         "conventionalCommits": {
             "useCommitScope": false,
             "types": {
+                "chore": {
+                    "changelog": {
+                        "title": "Chore"
+                    }
+                },
                 "feat": {
                     "changelog": {
                         "title": "Features"
