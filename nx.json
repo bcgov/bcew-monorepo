@@ -89,7 +89,7 @@
                 "command": "docker exec playwright sh -c \"cd {projectRoot} && npx wp-scripts test-playwright --pass-with-no-tests --project=screenshot --update-snapshots all\""
             },
             "parallelism": false,
-            "dependsOn": ["wp-env-start-test"]
+            "dependsOn": ["start-playwright", "wp-env-start-test"]
 
         },
         "test-accessibility": {
