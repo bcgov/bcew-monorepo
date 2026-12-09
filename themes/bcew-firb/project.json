@@ -20,6 +20,7 @@
         "wp-env-stop-test": {},
         "wp-env-clean-test": {},
         "start-playwright": {},
+        "test-screenshot": {},
         "test-screenshot-generate": {}
     },
     "implicitDependencies": [
