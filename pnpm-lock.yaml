@@ -464,12 +464,6 @@ importers:
       '@playwright/test':
         specifier: 'catalog:'
         version: 1.61.1
-      '@wordpress/base-styles':
-        specifier: 'catalog:'
-        version: 5.8.3
-      '@wordpress/e2e-test-utils-playwright':
-        specifier: 'catalog:'
-        version: 1.8.1(@playwright/test@1.61.1)(bare-buffer@3.7.3)(encoding@0.1.13)(supports-color@10.2.2)(typescript@5.3.3)
 
   themes/bcew-hporoo:
     devDependencies:
@@ -479,12 +473,6 @@ importers:
       '@playwright/test':
         specifier: 'catalog:'
         version: 1.61.1
-      '@wordpress/base-styles':
-        specifier: 'catalog:'
-        version: 5.8.3
-      '@wordpress/e2e-test-utils-playwright':
-        specifier: 'catalog:'
-        version: 1.8.1(@playwright/test@1.61.1)(bare-buffer@3.7.3)(encoding@0.1.13)(supports-color@10.2.2)(typescript@5.3.3)
 
   themes/bcew-starter-theme:
     dependencies:
@@ -566,15 +554,6 @@ importers:
       '@playwright/test':
         specifier: 'catalog:'
         version: 1.61.1
-      '@wordpress/base-styles':
-        specifier: 'catalog:'
-        version: 5.8.3
-      '@wordpress/e2e-test-utils-playwright':
-        specifier: 'catalog:'
-        version: 1.8.1(@playwright/test@1.61.1)(bare-buffer@3.7.3)(encoding@0.1.13)(supports-color@10.2.2)(typescript@5.3.3)
-      '@wordpress/scripts':
-        specifier: 'catalog:'
-        version: 31.8.0(@playwright/test@1.61.1)(@swc/core@1.15.47(@swc/helpers@0.5.24))(@types/node@20.19.9)(@types/react-dom@18.3.7(@types/react@18.3.31))(@types/react@18.3.31)(@types/webpack@4.41.40)(@wordpress/env@11.17.0(@types/node@20.19.9)(supports-color@10.2.2))(babel-plugin-macros@3.1.0)(bare-buffer@3.7.3)(csso@5.0.5)(debug@4.4.3(supports-color@10.2.2))(esbuild@0.27.7)(lightningcss@1.33.0)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(stylelint-scss@6.14.0(stylelint@16.26.1(supports-color@10.2.2)(typescript@5.3.3)))(supports-color@10.2.2)(svgo@3.3.5)(type-fest@4.41.0)(typescript@5.3.3)(vite@8.3.8(@types/node@20.19.9)(esbuild@0.27.7)(sass@1.108.2)(terser@5.51.4)(yaml@2.9.1))
 
   tools/monorepo:
     dependencies:

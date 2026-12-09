@@ -22,7 +22,6 @@ const config = defineConfig( {
     webServer: {
         ...baseConfig.webServer,
         port: process.env.WP_BASE_PORT,
-
     },
     testDir: './tests/e2e',
     snapshotPathTemplate:

@@ -20,7 +20,7 @@
         "wp-env-stop-test": {},
         "start-playwright": {},
         "test-screenshot": {
-            "dependsOn": [ "bcew-theme:build" ]
+            "dependsOn": [ "bcew-theme:build", "wp-env-start-test" ]
         },
         "test-screenshot-generate": {}
     },
