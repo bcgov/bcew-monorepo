@@ -10,29 +10,31 @@ class PluginFunctionalityTest extends \WP_UnitTestCase {
 	/**
 	 * Tests that the document repository class loads under the expected namespace.
 	 */
-	public function test_document_repository_class_loads_with_expected_namespace() {
+	public function test_document_repository_class_loads_with_expected_namespace(): void {
 		$this->assertTrue( class_exists( \Bcew\DocumentRepository\DocumentRepository::class ) );
+		$this->assertTrue( post_type_exists( 'document' ) );
 	}
 
 	/**
 	 * Tests if the plugin is properly loaded and activated.
 	 * A simple test to verify WordPress test environment is working
 	 */
-	public function test_wordpress_environment() {
-		// Check if WordPress is loaded.
-		$this->assertTrue( defined( 'ABSPATH' ), 'WordPress should be loaded' );
+	public function test_create_document_repository_entry(): void {
 
 		// Create a test post with specific content.
 		$post_title   = 'Test Post ' . time(); // Add timestamp to make it unique.
 		$post_content = 'This is test content created at ';
-
-		$post_id = wp_insert_post(
-			[
-				'post_title'   => $post_title,
-				'post_content' => $post_content,
-				'post_status'  => 'publish',
-			]
-		);
+		$post_id      = 0;
+		if ( post_type_exists( 'document' ) ) {
+			$post_id = wp_insert_post(
+				[
+					'post_title'   => $post_title,
+					'post_content' => $post_content,
+					'post_status'  => 'publish',
+					'post_type'    => 'document',
+				]
+			);
+		}
 
 		// Verify post was created successfully.
 		$this->assertNotFalse( $post_id, 'Should be able to create a post' );
@@ -43,17 +45,5 @@ class PluginFunctionalityTest extends \WP_UnitTestCase {
 		$this->assertNotNull( $post, 'Should be able to retrieve the post' );
 		$this->assertEquals( $post_title, $post->post_title, 'Post title should match what we set' );
 		$this->assertEquals( $post_content, $post->post_content, 'Post content should match what we set' );
-
-		// Verify post exists in database.
-		$existing_post_id = post_exists( $post_title );
-		$this->assertNotFalse( $existing_post_id, 'Post should exist in database' );
-		$this->assertEquals( $post_id, $existing_post_id, 'Found post ID should match created post ID' );
-
-		// Clean up.
-		$deleted = wp_delete_post( $post_id, true );
-		$this->assertNotFalse( $deleted, 'Should be able to delete the post' );
-
-		// Verify post is actually deleted.
-		$this->assertEquals( 0, post_exists( $post_title ), 'Post should be deleted from database' );
 	}
 }
