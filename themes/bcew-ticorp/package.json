@@ -22,13 +22,11 @@
         "email": "govwordpress@gov.bc.ca"
     },
     "main": "index.js",
-    "scripts": {
-        "wp-env": "wp-env"
-    },
     "devDependencies": {
         "@bcew-monorepo/e2e": "workspace:*",
         "@playwright/test": "catalog:",
         "@wordpress/base-styles": "catalog:",
-        "@wordpress/e2e-test-utils-playwright": "catalog:"
+        "@wordpress/e2e-test-utils-playwright": "catalog:",
+        "@wordpress/scripts": "catalog:"
     }
 }

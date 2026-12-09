@@ -23,9 +23,7 @@
         "test-integration": {},
         "test-e2e": {},
         "test-e2e-docker": {},
-        "test-screenshot": {
-            "dependsOn": [ "bcew-theme:build" ]
-        },
+        "test-screenshot": {},
         "test-screenshot-generate": {}
     },
     "implicitDependencies": ["bcew-plugin", "packages/phpunit-config/"],
