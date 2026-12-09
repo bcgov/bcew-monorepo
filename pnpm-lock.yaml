@@ -449,6 +449,12 @@ importers:
       '@playwright/test':
         specifier: 'catalog:'
         version: 1.61.1
+      '@wordpress/base-styles':
+        specifier: 'catalog:'
+        version: 5.8.3
+      '@wordpress/e2e-test-utils-playwright':
+        specifier: 'catalog:'
+        version: 1.8.1(@playwright/test@1.61.1)(bare-buffer@3.7.3)(encoding@0.1.13)(supports-color@10.2.2)(typescript@5.3.3)
 
   themes/bcew-firb:
     devDependencies:
@@ -458,6 +464,9 @@ importers:
       '@playwright/test':
         specifier: 'catalog:'
         version: 1.61.1
+      '@wordpress/base-styles':
+        specifier: 'catalog:'
+        version: 5.8.3
       '@wordpress/e2e-test-utils-playwright':
         specifier: 'catalog:'
         version: 1.8.1(@playwright/test@1.61.1)(bare-buffer@3.7.3)(encoding@0.1.13)(supports-color@10.2.2)(typescript@5.3.3)
@@ -470,6 +479,12 @@ importers:
       '@playwright/test':
         specifier: 'catalog:'
         version: 1.61.1
+      '@wordpress/base-styles':
+        specifier: 'catalog:'
+        version: 5.8.3
+      '@wordpress/e2e-test-utils-playwright':
+        specifier: 'catalog:'
+        version: 1.8.1(@playwright/test@1.61.1)(bare-buffer@3.7.3)(encoding@0.1.13)(supports-color@10.2.2)(typescript@5.3.3)
 
   themes/bcew-starter-theme:
     dependencies:
@@ -551,6 +566,12 @@ importers:
       '@playwright/test':
         specifier: 'catalog:'
         version: 1.61.1
+      '@wordpress/base-styles':
+        specifier: 'catalog:'
+        version: 5.8.3
+      '@wordpress/e2e-test-utils-playwright':
+        specifier: 'catalog:'
+        version: 1.8.1(@playwright/test@1.61.1)(bare-buffer@3.7.3)(encoding@0.1.13)(supports-color@10.2.2)(typescript@5.3.3)
 
   tools/monorepo:
     dependencies:

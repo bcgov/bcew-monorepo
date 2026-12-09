@@ -22,6 +22,7 @@ const config = defineConfig( {
     webServer: {
         ...baseConfig.webServer,
         port: process.env.WP_BASE_PORT,
+        command: 'npx run wp-env start',
     },
     testDir: './tests/e2e',
     snapshotPathTemplate:
