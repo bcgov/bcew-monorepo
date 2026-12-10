@@ -1,97 +1,84 @@
-# bcew-chefs-embed
+# CHEFS Plugin 
 
 Embed BC Government Common Hosted Form Service (CHEFS) forms into WordPress pages and posts.
 
-## Testing Setup
+## User Guides
 
-Run all commands from the monorepo root unless noted.
+See [CHEFS Plugin User Guides](https://bcgov.github.io/bcew-monorepo/docs/content/plugins/bcew-chefs-embed/)
 
-### Local WordPress environments (wp-env)
 
-This plugin uses package-local `wp-env` config files:
+## Development
 
-- `plugins/bcew-chefs-embed/.wp-env.json`
-- `plugins/bcew-chefs-embed/.wp-env.override.json`
+For all development setup, and configurations that is not specific to this plugin please see [developer documentation](https://bcgov.github.io/bcew-monorepo/docs/developer)
 
-Ports:
 
-- Development site: `http://localhost:9012`
-- Test site (used by Playwright/e2e): `http://localhost:9013`
+## Block architecture
 
-Start/stop:
 
-```bash
-npx nx run bcew-chefs-embed:wp-env-start
-npx nx run bcew-chefs-embed:wp-env-stop
+### chefs-form/block.json
+
+<<< @../plugins/bcew-chefs-embed/src/chefs-form/block.json{json}
+
+
+The editor accepts a Form ID or a CHEFS share URL and stores the normalized Form ID. The confirmation message is plain text.
+
+## Data flow
+
+The block saves the CHEFS viewer element and its public Form ID in the post
+content. The browser loads the versioned viewer script with a Subresource
+Integrity (SRI) hash pinned in the plugin, and the viewer then loads the
+published Public form.
+
+```mermaid
+sequenceDiagram
+    actor Editor as User with edit_posts
+    actor Visitor as Public visitor
+    participant WP as WordPress block
+    participant Viewer as CHEFS viewer script
+    participant CHEFS as CHEFS
+
+    Editor->>WP: Enter Form ID or share URL
+    WP-->>Editor: Show read-only viewer preview
+    Editor->>WP: Save normalized Form ID and confirmation
+
+    Visitor->>WP: Request public page over HTTPS
+    WP-->>Visitor: Saved viewer element with Form ID
+    Visitor->>Viewer: Load versioned viewer script with pinned integrity hash
+    Note over Visitor,Viewer: Browser blocks the script if the hash does not match
+    Viewer->>CHEFS: Load published Public form
+    CHEFS-->>Viewer: Form
+    Viewer-->>Visitor: Display form and submission result
 ```
 
-### Test commands
+## Editor flow
 
-Build:
+1. `src/chefs-form/edit.js` accepts a Form ID or share URL, extracts the `f` value when present, and normalizes a valid UUID to lowercase.
+2. The normalized Form ID is saved as the `formId` block attribute. Invalid input is reported without replacing a previously saved Form ID.
+3. The optional plain-text confirmation is saved as `confirmationMessage`.
+4. `src/chefs-form/components/chefs-form-preview.js` loads the CHEFS viewer in read-only mode for the editor preview.
 
-```bash
-npx nx run bcew-chefs-embed:build
-```
+`src/chefs-form/utils/ensure-chefs-form-viewer.js` loads the versioned viewer script once for the configured CHEFS base URL, with Subresource Integrity (SRI). 
 
-Integration (PHPUnit in `tests-cli`):
 
-```bash
-npx nx run bcew-chefs-embed:test-integration
-```
+## Frontend flow
 
-E2E (Playwright):
+`src/chefs-form/save.js` saves the block wrapper and, when a Form ID is set, a `chefs-form-viewer` element with the Form ID and CHEFS base URL. It also saves the optional confirmation message on the wrapper.
 
-```bash
-npx nx run bcew-chefs-embed:test-e2e
-```
+`src/chefs-form/view.js` runs in the browser after the page loads. For each block, it:
 
-Screenshot regression:
+1. Loads the viewer script with SRI if the custom element is not already defined. If the script fails or does not match its hash, the block shows a load error.
+2. Calls the viewer's `load()` method when available.
+3. On `formio:submitDone`, replaces the viewer with the configured confirmation, or a generic success message when no custom confirmation is set.
+4. On `formio:error` or a viewer load failure, displays an accessible error and keeps the viewer available when possible.
 
-```bash
-npx nx run bcew-chefs-embed:test-screenshot
-npx nx run bcew-chefs-embed:test-screenshot-generate
-```
 
-### Debug logging during tests
 
-`WP_DEBUG` and `WP_DEBUG_LOG` are enabled in the override config for both dev and test environments, including `env.tests.config` for the test site used by e2e.
+## Resources
 
-Current `plugins/bcew-chefs-embed/.wp-env.override.json`:
-
-```json
-{
-	"phpmyadmin": true,
-	"config": {
-		"WP_DEBUG": true,
-		"WP_DEBUG_LOG": true,
-		"WP_DEBUG_DISPLAY": false
-	},
-	"env": {
-		"tests": {
-			"config": {
-				"WP_DEBUG": true,
-				"WP_DEBUG_LOG": true,
-				"WP_DEBUG_DISPLAY": false
-			}
-		}
-	}
-}
-```
-
-If you add debug statements (for example `error_log()` in plugin init), check logs inside the test container:
+- [Subresource Integrity (SRI)](https://developer.mozilla.org/en-US/docs/Web/Security/Subresource_Integrity)
+- [CHEFS Web Component](https://developer.gov.bc.ca/docs/default/component/chefs-techdocs/Capabilities/Integrations/Embedding-Webcomponent/)
+- [Web Component Releases](https://github.com/bcgov/common-hosted-form-service/tree/main/app/embed/releases)
 
 ```bash
-cd plugins/bcew-chefs-embed
-wp-env run tests-wordpress --env-cwd=wp-content/plugins/bcew-chefs-embed sh -lc "tail -n 100 /var/www/html/wp-content/debug.log"
-```
-
-If `debug.log` is missing or stale:
-
-1. Restart wp-env so config changes are regenerated.
-2. Re-run e2e/integration once to trigger requests.
-
-```bash
-cd plugins/bcew-chefs-embed
-wp-env stop
-wp-env start
+curl -sSL "<url>" | openssl dgst -sha384 -binary | openssl base64 -A
 ```
