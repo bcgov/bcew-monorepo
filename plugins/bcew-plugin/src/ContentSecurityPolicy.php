@@ -65,108 +65,12 @@ class ContentSecurityPolicy {
     ];
 
     /**
-     * Registers settings for the Content Security Policy.
-     */
-    public function register_settings() {
-        foreach ( self::CSP_SETTINGS as $setting ) {
-            // Register each CSP setting with validation logic.
-            register_setting( 'dswp_options_group', self::OPTION_PREFIX . $setting['option'], [ $this, 'validate_csp_input' ] );
-        }
-    }
-
-    /**
-     * Validates the CSP input values.
-     *
-     * @param string $input The input value to validate.
-     * @return string The sanitized and validated input value.
-     */
-    public function validate_csp_input( $input ) {
-        // Normalize input: decode entities and convert to lowercase.
-        $input = strtolower( html_entity_decode( $input, ENT_QUOTES ) );
-
-        // Remove disallowed keywords and track which were found.
-        $disallowed_keywords = [ "'unsafe-inline'", "'unsafe-eval'" ];
-        $found_keywords      = [];
-
-        foreach ( $disallowed_keywords as $keyword ) {
-            if ( strpos( $input, $keyword ) !== false ) {
-                $found_keywords[] = $keyword;
-                $input            = str_replace( $keyword, '', $input );
-            }
-        }
-
-        $input = trim( $input );
-
-        // If only disallowed keywords were provided, show error and reject.
-        if ( empty( $input ) && $found_keywords ) {
-            add_settings_error(
-                'dswp_options_group',
-                'invalid_csp',
-                sprintf(
-                    /* translators: %s: List of disallowed CSP keywords */
-                    __( 'Disallowed keyword(s) found: %s', 'dswp' ),
-                    implode( ', ', $found_keywords )
-                ),
-                'error'
-            );
-            return '';
-        }
-
-        // Remove invalid characters: keep alphanumeric, spaces, hyphens, colons, periods, slashes, asterisks, and single quotes.
-        $input = preg_replace( '/[^a-z0-9 \-:\.\/\*\']/i', '', $input );
-
-        return sanitize_text_field( $input );
-    }
-
-    /**
      * Initializes the class by adding necessary actions and filters.
      */
     public function init() {
-        add_action( 'admin_menu', [ $this, 'add_menu' ] );
-        add_action( 'admin_init', [ $this, 'register_settings' ] );
         add_filter( 'wp_headers', [ $this, 'add_csp_header' ] );
     }
 
-    /**
-     * Adds the admin menu and submenu for CSP settings.
-     */
-    public function add_menu() {
-        add_submenu_page(
-            'dswp-admin-menu',
-            __( 'Content Security Policy', 'dswp' ),
-            __( 'Content Security Policy', 'dswp' ),
-            'manage_options',
-            'dswp-content-security-policy-menu',
-            [ $this, 'render_content_security_policy_page' ]
-        );
-    }
-
-    /**
-     * Renders the Content Security Policy settings page.
-     */
-    public function render_content_security_policy_page() {
-        ?>
-        <div class="wrap">
-            <?php settings_errors(); ?>
-            <h1><?php esc_html_e( 'Content Security Policy Settings', 'dswp' ); ?></h1>
-            <form method="post" action="options.php">
-                <?php settings_fields( 'dswp_options_group' ); ?>
-                <?php foreach ( self::CSP_SETTINGS as $setting ) : ?>
-                    <?php
-                        $option_name = esc_attr( self::OPTION_PREFIX . $setting['option'] );
-                    ?>
-                    <h2><?php echo esc_html( $setting['title'] ); ?></h2>
-                    <p><?php echo esc_html( $setting['description'] . ' ' . $setting['default'] ); ?></p>
-                    <input class="admin-form-inputs"
-                        type="text"
-                        name="<?php echo esc_attr( $option_name ); ?>"
-                        value="<?php echo esc_attr( get_option( $option_name ) ); ?>" />
-                <?php endforeach; ?>
-                <?php submit_button( __( 'Save Settings', 'dswp' ) ); ?>
-            </form>
-        </div>
-        <?php
-    }
 
     /**
      * Adds the Content Security Policy header to the response.
