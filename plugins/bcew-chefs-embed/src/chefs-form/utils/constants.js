@@ -9,7 +9,7 @@ export const CHEFS_BASE_URL = 'https://submit.digital.gov.bc.ca/app';
 /**
  * Immutable CHEFS viewer release that supports anonymous Public forms.
  */
-export const CHEFS_EMBED_VERSION = '1.1.0';
+export const CHEFS_EMBED_VERSION = '1.2.0';
 
 /**
  * Pinned SRI hash of `{CHEFS_BASE_URL}/embed/{CHEFS_EMBED_VERSION}/chefs-form-viewer.min.js`.
@@ -19,4 +19,4 @@ export const CHEFS_EMBED_VERSION = '1.1.0';
  * Verify curl -sL "{CHEFS_BASE_URL}/embed/{CHEFS_EMBED_VERSION/chefs-form-viewer.min.js" | openssl dgst -sha384 -binary | openssl base64 -A
  */
 export const CHEFS_EMBED_INTEGRITY =
-    'sha384-+6FmjrHF3mEyXMMxnTTRobn8DMijGxjPqqAnUsJ5hxfcUCXLmHYPE53T76mYHYc1';
+    'sha384-iIf6xzwZbS9+fEJ3OnkqsXXzPbZXgpdllBnVLl9j4PmsB2apk+5cxFmZwmwyp4uW';
