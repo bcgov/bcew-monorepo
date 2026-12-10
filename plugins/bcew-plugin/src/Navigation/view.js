@@ -290,7 +290,7 @@ document.addEventListener( 'DOMContentLoaded', () => {
                 } else if ( ! isMobileView ) {
                     // Desktop mode - only close submenus
                     closeAllSubmenus();
-                    resetArrowRotations( nav );
+                    resetArrowRotations();
                 }
             }
         } );
@@ -306,7 +306,7 @@ document.addEventListener( 'DOMContentLoaded', () => {
                     resetMenuState();
                 }
                 closeAllSubmenus();
-                resetArrowRotations( nav );
+                resetArrowRotations();
             }
         } );
 
