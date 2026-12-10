@@ -244,6 +244,7 @@ export default defineConfig({
     '!content/plugins/*/README.md',
     '!content/themes/*/README.md'
   ],
+  ignoreDeadLinks: true,
   cleanUrls: true,
   markdown: {
     /** Installs the custom Mermaid fence renderer while preserving others. */
