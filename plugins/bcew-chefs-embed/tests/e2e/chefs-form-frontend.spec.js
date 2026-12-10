@@ -1,7 +1,10 @@
 /* global customElements */
 
 const { test, expect } = require( '@wordpress/e2e-test-utils-playwright' );
-import { CHEFS_EMBED_INTEGRITY, CHEFS_EMBED_VERSION } from '../../src/chefs-form/utils/constants';
+import {
+    CHEFS_EMBED_INTEGRITY,
+    CHEFS_EMBED_VERSION,
+} from '../../src/chefs-form/utils/constants';
 const { createHash } = require( 'node:crypto' );
 const {
     dispatchFormioEvent,
@@ -19,7 +22,6 @@ customElements.define('chefs-form-viewer', class extends HTMLElement {});`;
 const FIXTURE_INTEGRITY = `sha384-${ createHash( 'sha384' )
     .update( VIEWER_FIXTURE )
     .digest( 'base64' ) }`;
-
 
 // Served bodies never match the pinned hash, so these tests cover blocked loads and retries.
 const routeViewerScript = async ( page, body = VIEWER_BODY ) => {
@@ -58,7 +60,10 @@ test.describe( 'CHEFS Form frontend', () => {
             expect( body ).toContain( CHEFS_EMBED_INTEGRITY );
             await route.fulfill( {
                 response,
-                body: body.replaceAll( CHEFS_EMBED_INTEGRITY, FIXTURE_INTEGRITY ),
+                body: body.replaceAll(
+                    CHEFS_EMBED_INTEGRITY,
+                    FIXTURE_INTEGRITY
+                ),
             } );
         } );
         await page.route(
