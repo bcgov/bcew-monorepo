@@ -16,11 +16,11 @@ class NotificationBanner {
      * @var array
      */
     const COLOR_MAP = [
-        'var(--dswp-icons-color-warning)' => 'black',
-        'var(--dswp-icons-color-danger)'  => 'white',
-        'var(--dswp-icons-color-success)' => 'white',
-        'var(--dswp-icons-color-info)'    => 'white',
-        '#2d2d2d'                         => '#ffffff',
+        'var(--bcew-plugin-icons-color-warning)' => 'var(--bcew-plugin-icons-color-primary)',
+        'var(--bcew-plugin-icons-color-danger)'  => 'var(--bcew-plugin-surface-color-secondary-default)',
+        'var(--bcew-plugin-icons-color-success)' => 'var(--bcew-plugin-surface-color-secondary-default)',
+        'var(--bcew-plugin-icons-color-info)'    => 'var(--bcew-plugin-surface-color-secondary-default)',
+        'var(--bcew-plugin-icons-color-primary)' => 'var(--bcew-plugin-surface-color-secondary-default)',
     ];
 
     /**
@@ -141,11 +141,11 @@ class NotificationBanner {
         $banner_color = get_option( 'dswp_notification_banner_color' );
 
         $color_options = [
-            'var(--dswp-icons-color-warning)' => __( 'Warning', 'dswp' ),
-            'var(--dswp-icons-color-danger)'  => __( 'Danger', 'dswp' ),
-            'var(--dswp-icons-color-success)' => __( 'Success', 'dswp' ),
-            'var(--dswp-icons-color-info)'    => __( 'Info', 'dswp' ),
-            '#2d2d2d'                         => __( 'Black', 'dswp' ),
+            'var(--bcew-plugin-icons-color-warning)' => __( 'Warning', 'dswp' ),
+            'var(--bcew-plugin-icons-color-danger)'  => __( 'Danger', 'dswp' ),
+            'var(--bcew-plugin-icons-color-success)' => __( 'Success', 'dswp' ),
+            'var(--bcew-plugin-icons-color-info)'    => __( 'Info', 'dswp' ),
+            'var(--bcew-plugin-icons-color-primary)' => __( 'Black', 'dswp' ),
         ];
 
         foreach ( $color_options as $color => $label ) {
@@ -195,7 +195,7 @@ class NotificationBanner {
             return $color;
         } else {
             // Default background color if invalid or unset.
-            return 'var(--dswp-icons-color-warning)';
+            return 'var(--bcew-plugin-icons-color-info)';
         }
     }
 }

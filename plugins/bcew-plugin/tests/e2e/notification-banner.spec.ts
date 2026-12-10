@@ -11,11 +11,11 @@ test.describe( 'NotificationBanner', () => {
         cssVar: string | null;
         literalValue?: string;
     } > = [
-        { name: 'Warning', cssVar: '--dswp-icons-color-warning' },
-        { name: 'Danger', cssVar: '--dswp-icons-color-danger' },
-        { name: 'Success', cssVar: '--dswp-icons-color-success' },
-        { name: 'Info', cssVar: '--dswp-icons-color-info' },
-        { name: 'Black', cssVar: null, literalValue: '#2d2d2d' },
+        { name: 'Warning', cssVar: '--bcew-plugin-icons-color-warning' },
+        { name: 'Danger', cssVar: '--bcew-plugin-icons-color-danger' },
+        { name: 'Success', cssVar: '--bcew-plugin-icons-color-success' },
+        { name: 'Info', cssVar: '--bcew-plugin-icons-color-info' },
+        { name: 'Black', cssVar: '--bcew-plugin-icons-color-primary' },
     ];
 
     const SELECTORS = {
