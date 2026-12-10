@@ -182,7 +182,6 @@ function packageDocsSection(
 
     if (existsSync(resolve(docsDir))) {
       // Put user-facing topics directly under the package.
-      console.log('user docs')
        sidebarItems.push({
         text: 'User Guides',
         link: `${link}index`
