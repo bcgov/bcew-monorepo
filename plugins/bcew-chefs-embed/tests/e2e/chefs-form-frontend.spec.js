@@ -1,6 +1,10 @@
 /* global customElements */
 
 const { test, expect } = require( '@wordpress/e2e-test-utils-playwright' );
+import {
+    CHEFS_EMBED_INTEGRITY,
+    CHEFS_EMBED_VERSION,
+} from '../../src/chefs-form/utils/constants';
 const { createHash } = require( 'node:crypto' );
 const {
     dispatchFormioEvent,
@@ -11,7 +15,6 @@ const {
     selectFormAndPublish,
 } = require( './chefs-form-helpers' );
 const VIEWER_PATH = 'chefs-form-viewer.min.js';
-const VIEWER_VERSION = '1.1.0';
 const VIEWER_BODY = 'window.__chefsViewerLoaded = true;';
 const SRI_FORM_ID = '88888888-8888-4888-8888-888888888888';
 const VIEWER_FIXTURE = `${ VIEWER_BODY }
@@ -19,8 +22,6 @@ customElements.define('chefs-form-viewer', class extends HTMLElement {});`;
 const FIXTURE_INTEGRITY = `sha384-${ createHash( 'sha384' )
     .update( VIEWER_FIXTURE )
     .digest( 'base64' ) }`;
-const VIEWER_INTEGRITY =
-    'sha384-+6FmjrHF3mEyXMMxnTTRobn8DMijGxjPqqAnUsJ5hxfcUCXLmHYPE53T76mYHYc1';
 
 // Served bodies never match the pinned hash, so these tests cover blocked loads and retries.
 const routeViewerScript = async ( page, body = VIEWER_BODY ) => {
@@ -56,14 +57,17 @@ test.describe( 'CHEFS Form frontend', () => {
         await page.route( '**/chefs-form/view.js*', async ( route ) => {
             const response = await route.fetch();
             const body = await response.text();
-            expect( body ).toContain( VIEWER_INTEGRITY );
+            expect( body ).toContain( CHEFS_EMBED_INTEGRITY );
             await route.fulfill( {
                 response,
-                body: body.replaceAll( VIEWER_INTEGRITY, FIXTURE_INTEGRITY ),
+                body: body.replaceAll(
+                    CHEFS_EMBED_INTEGRITY,
+                    FIXTURE_INTEGRITY
+                ),
             } );
         } );
         await page.route(
-            `**/embed/${ VIEWER_VERSION }/${ VIEWER_PATH }`,
+            `**/embed/${ CHEFS_EMBED_VERSION }/${ VIEWER_PATH }`,
             async ( route ) => {
                 if ( ! page.url().includes( '/wp-admin/' ) ) {
                     requestedViewerUrl = route.request().url();
@@ -89,7 +93,7 @@ test.describe( 'CHEFS Form frontend', () => {
 
         const viewer = page.locator( 'chefs-form-viewer' );
         const baseUrl = await viewer.getAttribute( 'base-url' );
-        const viewerUrl = `${ baseUrl }/embed/${ VIEWER_VERSION }/${ VIEWER_PATH }`;
+        const viewerUrl = `${ baseUrl }/embed/${ CHEFS_EMBED_VERSION }/${ VIEWER_PATH }`;
         const viewerScript = page.locator( `script[src="${ viewerUrl }"]` );
         await expect( viewerScript ).toHaveAttribute( 'src', viewerUrl );
         await expect( viewerScript ).toHaveAttribute(
