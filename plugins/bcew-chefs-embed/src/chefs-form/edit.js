@@ -7,6 +7,7 @@ import {
 } from '@wordpress/components';
 import { useEffect, useState } from '@wordpress/element';
 import { __ } from '@wordpress/i18n';
+import { CHEFS_EMBED_VERSION } from './utils/constants';
 
 /**
  * Lets webpack process CSS, SASS or SCSS files referenced in JavaScript files.
@@ -59,6 +60,9 @@ const Edit = ( { attributes, setAttributes } ) => {
             setAttributes( { formId: normalizedFormId } );
         }
     };
+    const documentationUrl =
+        'https://bcgov.github.io/bcew-monorepo/docs/content/plugins/bcew-chefs-embed/';
+    const editFormUrl = `https://submit.digital.gov.bc.ca/app/form/manage?f=${ formId }`;
 
     return (
         <>
@@ -67,6 +71,18 @@ const Edit = ( { attributes, setAttributes } ) => {
                     title={ __( 'CHEFS Form', 'bcew-chefs-embed' ) }
                     initialOpen
                 >
+                    { formId && (
+                        <p>
+                            <a
+                                href={ editFormUrl }
+                                target="_blank"
+                                rel="noopener noreferrer"
+                            >
+                                { __( 'Edit CHEFS Form', 'bcew-chefs-embed' ) }
+                            </a>
+                        </p>
+                    ) }
+                    <hr />
                     <TextControl
                         label={ __(
                             'Form ID or share URL',
@@ -93,7 +109,7 @@ const Edit = ( { attributes, setAttributes } ) => {
                             </p>
                         </Notice>
                     ) }
-
+                    <hr />
                     <TextareaControl
                         label={ __(
                             'Confirmation message',
@@ -109,6 +125,30 @@ const Edit = ( { attributes, setAttributes } ) => {
                         }
                         __nextHasNoMarginBottom
                     />
+                    <hr />
+
+                    <p>
+                        <strong>
+                            { __(
+                                'CHEFS WebComponent Version:',
+                                'bcew-chefs-embed'
+                            ) }
+                        </strong>{ ' ' }
+                        { CHEFS_EMBED_VERSION }
+                    </p>
+
+                    <p>
+                        <a
+                            href={ documentationUrl }
+                            target="_blank"
+                            rel="noopener noreferrer"
+                        >
+                            { __(
+                                'CHEFS Embed Plugin Documentation',
+                                'bcew-chefs-embed'
+                            ) }
+                        </a>
+                    </p>
                 </PanelBody>
             </InspectorControls>
             <div { ...useBlockProps() }>

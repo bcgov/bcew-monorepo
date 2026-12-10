@@ -12,24 +12,7 @@ namespace Bcew\ChefsEmbed\Test;
  */
 class PluginBootstrapTest extends \WP_UnitTestCase {
 
-	/**
-	 * Menu registration adds the CHEFS Documentation menu.
-	 *
-	 * @return void
-	 */
-	public function test_register_menu_adds_documentation_menu() {
-		global $menu;
 
-		wp_set_current_user( self::factory()->user->create( array( 'role' => 'administrator' ) ) );
-
-		$menu = array();
-		bcew_chefs_embed_register_menu();
-
-		$slug = plugin_basename( BCEW_CHEFS_EMBED_DOCUMENTATION_URL );
-
-		$this->assertContains( $slug, array_column( $menu, 2 ) );
-		$this->assertContains( 'CHEFS Documentation', array_column( $menu, 0 ) );
-	}
 
 	/**
 	 * The plugin no longer registers a saved-form REST route.

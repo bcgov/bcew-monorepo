@@ -164,26 +164,6 @@ function bcew_chefs_embed_init() {
 	}
 }
 
-/**
- * Register the CHEFS Documentation admin menu.
- *
- * Capability manage_options = administrators only.
- *
- * @return void
- */
-function bcew_chefs_embed_register_menu() {
-	add_menu_page(
-		__( 'CHEFS Documentation', 'bcew-chefs-embed' ),
-		__( 'CHEFS Documentation', 'bcew-chefs-embed' ),
-		'manage_options',
-		BCEW_CHEFS_EMBED_DOCUMENTATION_URL,
-		'',
-		'dashicons-feedback',
-		58
-	);
-}
-
-add_action( 'admin_menu', 'bcew_chefs_embed_register_menu' );
 
 /**
  * Add user documentation to this plugin's metadata on the Plugins page.
