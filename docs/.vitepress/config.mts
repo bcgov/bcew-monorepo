@@ -1,11 +1,7 @@
 import {
-  symlinkSync,
   existsSync,
-  mkdirSync,
   readFileSync,
   readdirSync,
-  lstatSync,
-  unlinkSync
 } from 'node:fs';
 import { resolve } from 'node:path';
 import { defineConfig } from 'vitepress';
@@ -23,7 +19,6 @@ type Section = {
 };
 
 const repoRoot = resolve(__dirname, '..', '..');
-const docsRoot = resolve(__dirname, '..');
 
 const packageDisplayNames: Record<string, string> = {
   'bcew-plugin': 'Plugin',
@@ -32,49 +27,6 @@ const packageDisplayNames: Record<string, string> = {
   'bcew-document-repository': 'Document Repository',
   'bcew-search': 'Search',
 };
-
-/** Copies each project's root README into the VitePress source directory. */
-function prepareProjectReadmes(): void {
-  for (const dirName of ['plugins', 'themes']) {
-    const baseDir = resolve(repoRoot, dirName);
-
-    if (!existsSync(baseDir)) {
-      continue;
-    }
-
-    const entries = readdirSync(baseDir, { withFileTypes: true });
-
-    for (const entry of entries) {
-      if (!entry.isDirectory()) {
-        continue;
-      }
-
-      const projectDir = resolve(baseDir, entry.name);
-      const readmePath = resolve(projectDir, 'README.md');
-      const docsIndex = resolve(projectDir, 'docs', 'index.md');
-
-      if (!existsSync(readmePath) || !existsSync(docsIndex)) {
-        continue;
-      }
-
-      const destinationDir = resolve(
-        docsRoot,
-        'content',
-        dirName,
-        entry.name
-      );
-
-      mkdirSync(destinationDir, { recursive: true });
-      const destination = resolve(destinationDir, 'README.md');
-      if (existsSync(destination) && !lstatSync(destination).isSymbolicLink()) {
-        unlinkSync(destination);
-      }
-      if (!existsSync(destination)) {
-        symlinkSync(readmePath, destination, 'file');
-      }
-    }
-  }
-}
 
 
 /** Returns the configured display name, or title-cases the package slug. */
@@ -111,7 +63,7 @@ function buildSidebarForDir(dirPath: string, urlPrefix: string): SidebarItem[] {
   for (const entry of entries) {
     if (entry.isFile() && entry.name.endsWith('.md')) {
       const slug = entry.name.replace(/\.md$/, '');
-      if (slug === 'index' ) {
+      if (slug === 'index' || slug === 'README') {
         continue;
       }
 
@@ -120,7 +72,6 @@ function buildSidebarForDir(dirPath: string, urlPrefix: string): SidebarItem[] {
       items.push({ text: title, link: `${urlPrefix}/${slug}` });
     } else if (
       entry.isDirectory() &&
-      !['images', 'public', 'vendor', 'node_modules', 'src', 'tests', 'docs'].includes(entry.name) &&
       entry.name !== 'images' &&
       entry.name !== 'public' &&
       !entry.name.startsWith('.')
@@ -175,26 +126,22 @@ function packageDocsSection(
     }
 
     const docsDir = resolve(baseDir, name, 'docs');
-    const developerDir = resolve(baseDir, name);
     const link = `/content/${dirName}/${name}/`;
-  
     const sidebarItems: SidebarItem[] = [];
 
     if (existsSync(resolve(docsDir))) {
-      // Put user-facing topics directly under the package.
-       sidebarItems.push({
+      sidebarItems.push({
         text: 'User Guides',
         link: `${link}index`
       });
     }
-    if (existsSync(resolve(developerDir, 'README.md'))) {
-      sidebarItems.push({
+    if (existsSync(resolve(docsDir))) {
+     sidebarItems.push({
         text: 'Developer',
-        link: `${link}README`
-      });
+        link: `${link}developer-docs`
+      }); 
     }
-
-
+    
     return [
       sidebarItems.length > 0
         ? {
@@ -231,19 +178,12 @@ const monorepoGuideItems = [
 
 ];
 
-prepareProjectReadmes();
 
 export default defineConfig({
   base: process.env.DOCS_BASE ?? '/',
   title: 'BCEW Monorepo Docs',
   description: 'Shared docs for themes, plugins, and monorepo workflows',
-  srcExclude: [
-    '**/vendor/**',
-    '**/node_modules/**',
-    '**/README.md',
-    '!content/plugins/*/README.md',
-    '!content/themes/*/README.md'
-  ],
+  srcExclude: ['**/README.md'],
   ignoreDeadLinks: true,
   cleanUrls: true,
   markdown: {
