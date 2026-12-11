@@ -21,7 +21,7 @@ catalog:
   '@nx/devkit': ^23.3.3
   '@nx/plugin': ^23.3.3
   '@playwright/test': 1.61.1
-  '@swc-node/register': ~1.11.1
+  '@swc-node/register': ~1.12.1
   '@swc/cli': ~0.8.2
   '@swc/core': ~1.15.47
   '@swc/helpers': ~0.5.24
