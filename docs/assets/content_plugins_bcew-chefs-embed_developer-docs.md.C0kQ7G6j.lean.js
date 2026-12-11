@@ -1,4 +1,4 @@
-import{_t as e,it as t,n,ot as r,rt as i,xt as a}from"./chunks/framework.BJB2RXm-.js";var o=JSON.parse(`{"title":"Block architecture","description":"","frontmatter":{},"headers":[],"relativePath":"content/plugins/bcew-chefs-embed/developer/block-architecture.md","filePath":"content/plugins/bcew-chefs-embed/developer/block-architecture.md"}`),s={name:`content/plugins/bcew-chefs-embed/developer/block-architecture.md`};function c(n,o,s,c,l,u){let d=a(`MermaidDiagram`);return e(),i(`div`,null,[o[0]||=t("",7),r(d,{code:`sequenceDiagram
+import{_t as e,it as t,n,ot as r,rt as i,xt as a}from"./chunks/framework.BJB2RXm-.js";var o=JSON.parse(`{"title":"CHEFS Plugin","description":"","frontmatter":{},"headers":[],"relativePath":"content/plugins/bcew-chefs-embed/developer-docs.md","filePath":"content/plugins/bcew-chefs-embed/developer-docs.md"}`),s={name:`content/plugins/bcew-chefs-embed/developer-docs.md`};function c(n,o,s,c,l,u){let d=a(`MermaidDiagram`);return e(),i(`div`,null,[o[0]||=t("",12),r(d,{code:`sequenceDiagram
     actor Editor as User with edit_posts
     actor Visitor as Public visitor
     participant WP as WordPress block
@@ -16,4 +16,4 @@ import{_t as e,it as t,n,ot as r,rt as i,xt as a}from"./chunks/framework.BJB2RXm
     Viewer->>CHEFS: Load published Public form
     CHEFS-->>Viewer: Form
     Viewer-->>Visitor: Display form and submission result
-`}),o[1]||=t("",15)])}var l=n(s,[[`render`,c]]);export{o as __pageData,l as default};
+`}),o[1]||=t("",10)])}var l=n(s,[[`render`,c]]);export{o as __pageData,l as default};
