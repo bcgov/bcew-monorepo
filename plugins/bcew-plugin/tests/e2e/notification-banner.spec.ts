@@ -172,7 +172,7 @@ test.describe( 'NotificationBanner', () => {
 
     test.beforeEach( async ( { admin } ) => {
         // Navigate to the notification banner settings page
-        await admin.visitAdminPage( 'admin.php?page=dswp-notification-menu' );
+        await admin.visitAdminPage( 'tools.php?page=bcew-notification-banner' );
     } );
 
     test.describe( 'Visibility', () => {

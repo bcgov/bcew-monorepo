@@ -27,9 +27,6 @@ class Setup {
         add_filter( 'block_categories_all', [ $this, 'add_new_block_category' ], 10, 2 );
         add_action( 'wp_enqueue_scripts', [ $this, 'get_dashicon_styles' ] );
 
-        // Initialize the main Design System settings page.
-        $design_system_settings = new DesignSystemSettings();
-        $design_system_settings->init();
         // Initialize the custom banner class.
         $notification_banner = new NotificationBanner();
         $notification_banner->init();
