@@ -165,11 +165,7 @@ if ( $search_param ) {
                 // Add back all other filter parameters.
                 foreach ( $query_params as $other_param => $other_value ) {
                     if ( $other_param !== $param ) {
-                        if ( is_array( $other_value ) ) {
-                            $remove_url = add_query_arg( $other_param, $other_value, $remove_url );
-                        } else {
-                            $remove_url = add_query_arg( $other_param, $other_value, $remove_url );
-                        }
+                        $remove_url = add_query_arg( $other_param, $other_value, $remove_url );
                     }
                 }
 
