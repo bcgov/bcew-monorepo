@@ -9,19 +9,27 @@ namespace Bcew\Plugin;
  */
 class NotificationBanner {
 
-
     /**
-     * Color mapping for different states of the notification banner.
+     * Defined constant for surface color secondary default.
      *
      * @var array
      */
-    const COLOR_MAP = [
-        'var(--bcew-plugin-icons-color-warning)' => 'var(--bcew-plugin-icons-color-primary)',
-        'var(--bcew-plugin-icons-color-danger)'  => 'var(--bcew-plugin-surface-color-secondary-default)',
-        'var(--bcew-plugin-icons-color-success)' => 'var(--bcew-plugin-surface-color-secondary-default)',
-        'var(--bcew-plugin-icons-color-info)'    => 'var(--bcew-plugin-surface-color-secondary-default)',
-        'var(--bcew-plugin-icons-color-primary)' => 'var(--bcew-plugin-surface-color-secondary-default)',
-    ];
+    const SURFACE_COLOR_SECONDARY_DEFAULT = 'var(--bcew-plugin-surface-color-secondary-default)';
+
+    /**
+     * Get color map.
+     *
+     * @return array
+     */
+    private static function get_color_map(): array {
+        return [
+            'var(--bcew-plugin-icons-color-warning)' => 'var(--bcew-plugin-icons-color-primary)',
+            'var(--bcew-plugin-icons-color-danger)'  => self::SURFACE_COLOR_SECONDARY_DEFAULT,
+            'var(--bcew-plugin-icons-color-success)' => self::SURFACE_COLOR_SECONDARY_DEFAULT,
+            'var(--bcew-plugin-icons-color-info)'    => self::SURFACE_COLOR_SECONDARY_DEFAULT,
+            'var(--bcew-plugin-icons-color-primary)' => self::SURFACE_COLOR_SECONDARY_DEFAULT,
+        ];
+    }
 
     /**
      * NotificationBanner constructor.
@@ -181,7 +189,7 @@ class NotificationBanner {
      * @return string The text color.
      */
     private function get_text_color( $background_color ) {
-        return isset( self::COLOR_MAP[ $background_color ] ) ? self::COLOR_MAP[ $background_color ] : 'black';
+        return isset( self::get_color_map()[ $background_color ] ) ? self::get_color_map()[ $background_color ] : 'black';
 	}
 
     /**
@@ -191,7 +199,7 @@ class NotificationBanner {
      * @return string The sanitized color or default if invalid.
      */
     public function sanitize_banner_color( $color ) {
-        if ( array_key_exists( $color, self::COLOR_MAP ) ) {
+        if ( array_key_exists( $color, self::get_color_map() ) ) {
             return $color;
         } else {
             // Default background color if invalid or unset.
