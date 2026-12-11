@@ -159,6 +159,25 @@
                     "reference": "d7fd863240ba11a015ef2484a2b5c91c5160b361",
                     "shasum": "d52b4aa8c08fd0aa39ca8b6d54baac57cc3a2baf"
                 }
+            },
+            "1.0.1": {
+                "name": "bcgov-plugin/bcew-chefs-embed",
+                "description": "Embed BC Government Common Hosted Form Service (CHEFS) forms into WordPress pages and posts.",
+                "type": "wordpress-plugin",
+                "license": "Apache-2.0",
+                "autoload": {
+                    "psr-4": {
+                        "Bcew\\ChefsEmbed\\": "src/",
+                        "Bcew\\ChefsEmbed\\Test\\": "tests/php/"
+                    }
+                },
+                "version": "1.0.1",
+                "dist": {
+                    "url": "https://github.com/bcgov/bcew-monorepo/releases/download/bcew-chefs-embed/v1.0.1/bcew-chefs-embed-f8c877a20a780ac79b5bd6be25679ed660a0a112.zip",
+                    "type": "zip",
+                    "reference": "f8c877a20a780ac79b5bd6be25679ed660a0a112",
+                    "shasum": "b2ee52ba801e26832481f6f59a2daf9aa2fef12d"
+                }
             }
         },
         "bcgov-theme/bcew-theme": {
