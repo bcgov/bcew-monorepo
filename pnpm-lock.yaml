@@ -354,6 +354,9 @@ importers:
 
   plugins/bcew-plugin:
     dependencies:
+      '@bcgov/design-tokens':
+        specifier: 'catalog:'
+        version: 4.0.0
       '@wordpress/api-fetch':
         specifier: 'catalog:'
         version: 7.8.2
