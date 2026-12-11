@@ -38,7 +38,7 @@ class NotificationBanner {
     public function add_menu() {
         add_management_page(
             __( 'Notification Banner', 'bcew-plugin' ),
-            __( 'Notification Banner', 'bcews-plugin' ),
+            __( 'Notification Banner', 'bcew-plugin' ),
             'manage_options',
             'bcew-notification-banner',
             [ $this, 'render_notification_banner_page' ]
