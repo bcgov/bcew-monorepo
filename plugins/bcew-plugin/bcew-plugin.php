@@ -26,7 +26,7 @@ $autoloader_path = __DIR__ . '/vendor/autoload.php';
 if ( file_exists( $autoloader_path ) ) {
     require_once $autoloader_path;
 }
-if ( ! class_exists( 'Bcew\\Plugin\\DesignSystemSettings' ) ) {
+if ( ! class_exists( 'Bcew\\Plugin\\Setup' ) ) {
     return;
 }
 

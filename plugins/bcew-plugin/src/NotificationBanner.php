@@ -36,12 +36,11 @@ class NotificationBanner {
      * Adds the admin menu and submenu.
      */
     public function add_menu() {
-        add_submenu_page(
-            'dswp-admin-menu',
-            __( 'Notification Banner', 'dswp' ),
-            __( 'Notification Banner', 'dswp' ),
+        add_management_page(
+            __( 'Notification Banner', 'bcew-plugin' ),
+            __( 'Notification Banner', 'bcews-plugin' ),
             'manage_options',
-            'dswp-notification-menu',
+            'bcew-notification-banner',
             [ $this, 'render_notification_banner_page' ]
         );
     }
