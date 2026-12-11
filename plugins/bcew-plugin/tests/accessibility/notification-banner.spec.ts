@@ -3,7 +3,7 @@ import { test } from '@bcew-monorepo/e2e';
 
 test.describe( 'Notification Banner', () => {
     test( 'has no accessibility violations', async ( { admin, page, axe } ) => {
-        await admin.visitAdminPage( 'admin.php?page=dswp-notification-menu' );
+        await admin.visitAdminPage( 'tools.php?page=bcew-notification-banner' );
         await page.getByRole( 'radio', { name: 'Enable' } ).check();
         await page.getByRole( 'textbox' ).fill( 'Accessibility test banner' );
         await page.getByRole( 'radio', { name: 'Warning' } ).check();
