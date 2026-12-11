@@ -161,7 +161,7 @@ class NotificationBannerTest extends \WP_UnitTestCase {
 
 		// Enable banner and set content.
 		update_option( 'dswp_notification_banner_enabled', '1' );
-		update_option( 'dswp_notification_banner_color', 'var(--dswp-icons-color-warning)' );
+		update_option( 'dswp_notification_banner_color', 'var(--bcew-plugin-icons-color-warning)' );
 		update_option( 'dswp_notification_banner_notification', 'Test notification message' );
 
 		// Create a test page.
@@ -187,7 +187,7 @@ class NotificationBannerTest extends \WP_UnitTestCase {
 		// Verify banner is displayed.
 		$this->assertStringContainsString( 'background-color', $output, 'Banner should be displayed when enabled' );
 		$this->assertStringContainsString( 'Test notification message', $output, 'Banner should contain notification message' );
-		$this->assertStringContainsString( 'var(--dswp-icons-color-warning)', $output, 'Banner should have correct background color' );
+		$this->assertStringContainsString( 'var(--bcew-plugin-icons-color-warning)', $output, 'Banner should have correct background color' );
 		$this->assertStringContainsString( 'text-align: center', $output, 'Banner should have center alignment' );
 		$this->assertStringContainsString( 'padding: 10px', $output, 'Banner should have padding' );
 	}
@@ -212,32 +212,32 @@ class NotificationBannerTest extends \WP_UnitTestCase {
 		update_option( 'dswp_notification_banner_notification', 'Test message' );
 
 		// Test warning color (should be black).
-		update_option( 'dswp_notification_banner_color', 'var(--dswp-icons-color-warning)' );
+		update_option( 'dswp_notification_banner_color', 'var(--bcew-plugin-icons-color-warning)' );
 		ob_start();
 		do_action( 'wp_head' );
 		$output_warning = ob_get_clean();
-		$this->assertStringContainsString( 'color: black', $output_warning, 'Warning color should map to black text' );
+		$this->assertStringContainsString( 'color: var(--bcew-plugin-icons-color-primary)', $output_warning, 'Warning color should map to black text' );
 
 		// Test danger color (should be white).
-		update_option( 'dswp_notification_banner_color', 'var(--dswp-icons-color-danger)' );
+		update_option( 'dswp_notification_banner_color', 'var(--bcew-plugin-icons-color-danger)' );
 		ob_start();
 		do_action( 'wp_head' );
 		$output_danger = ob_get_clean();
-		$this->assertStringContainsString( 'color: white', $output_danger, 'Danger color should map to white text' );
+		$this->assertStringContainsString( 'color: var(--bcew-plugin-surface-color-secondary-default)', $output_danger, 'Danger color should map to white text' );
 
 		// Test success color (should be white).
-		update_option( 'dswp_notification_banner_color', 'var(--dswp-icons-color-success)' );
+		update_option( 'dswp_notification_banner_color', 'var(--bcew-plugin-icons-color-success)' );
 		ob_start();
 		do_action( 'wp_head' );
 		$output_success = ob_get_clean();
-		$this->assertStringContainsString( 'color: white', $output_success, 'Success color should map to white text' );
+		$this->assertStringContainsString( 'color: var(--bcew-plugin-surface-color-secondary-default)', $output_success, 'Success color should map to white text' );
 
 		// Test info color (should be white).
-		update_option( 'dswp_notification_banner_color', 'var(--dswp-icons-color-info)' );
+		update_option( 'dswp_notification_banner_color', 'var(--bcew-plugin-icons-color-info)' );
 		ob_start();
 		do_action( 'wp_head' );
 		$output_info = ob_get_clean();
-		$this->assertStringContainsString( 'color: white', $output_info, 'Info color should map to white text' );
+		$this->assertStringContainsString( 'color: var(--bcew-plugin-surface-color-secondary-default)', $output_info, 'Info color should map to white text' );
 
 		// Test unknown color (should default to black).
 		update_option( 'dswp_notification_banner_color', '#FF0000' );
@@ -263,7 +263,7 @@ class NotificationBannerTest extends \WP_UnitTestCase {
 
 		// Enable banner with HTML content.
 		update_option( 'dswp_notification_banner_enabled', '1' );
-		update_option( 'dswp_notification_banner_color', 'var(--dswp-icons-color-warning)' );
+		update_option( 'dswp_notification_banner_color', 'var(--bcew-plugin-icons-color-warning)' );
 		update_option( 'dswp_notification_banner_notification', '<strong>Bold text</strong> and <em>italic text</em>' );
 
 		// Capture output.
@@ -302,7 +302,7 @@ class NotificationBannerTest extends \WP_UnitTestCase {
 
 		// Test 1: Invalid color value should be rejected or escaped.
 		update_option( 'dswp_notification_banner_enabled', '1' );
-		update_option( 'dswp_notification_banner_color', 'var(--dswp-icons-color-warning)" onmouseover="alert(1)' );
+		update_option( 'dswp_notification_banner_color', 'var(--bcew-plugin-icons-color-warning)" onmouseover="alert(1)' );
 		update_option( 'dswp_notification_banner_notification', 'Test message' );
 
 		ob_start();
@@ -312,7 +312,7 @@ class NotificationBannerTest extends \WP_UnitTestCase {
 		// Verify that either:
 		// A) The invalid color is rejected and default is used, OR
 		// B) The malicious code is escaped so it cannot execute.
-		$has_valid_warning     = strpos( $output, 'var(--dswp-icons-color-warning)' ) !== false;
+		$has_valid_warning     = strpos( $output, 'var(--bcew-plugin-icons-color-warning)' ) !== false;
 		$has_escaped_payload   = strpos( $output, '&quot; onmouseover=&quot;' ) !== false;
 		$has_unescaped_payload = strpos( $output, '" onmouseover="' ) !== false;
 
@@ -326,12 +326,12 @@ class NotificationBannerTest extends \WP_UnitTestCase {
 		);
 
 		// Test 2: Valid color values work correctly.
-		update_option( 'dswp_notification_banner_color', 'var(--dswp-icons-color-danger)' );
+		update_option( 'dswp_notification_banner_color', 'var(--bcew-plugin-icons-color-danger)' );
 		ob_start();
 		do_action( 'wp_head' );
 		$output_valid = ob_get_clean();
 
-		$this->assertStringContainsString( 'background-color: var(--dswp-icons-color-danger)', $output_valid, 'Valid color should be present in output' );
+		$this->assertStringContainsString( 'background-color: var(--bcew-plugin-icons-color-danger)', $output_valid, 'Valid color should be present in output' );
 		$this->assertStringContainsString( 'style="background-color:', $output_valid, 'Style attribute should be properly formatted' );
 		$this->assertStringContainsString( '; padding: 10px; color:', $output_valid, 'Banner styling should include padding and color properties' );
 	}
@@ -375,7 +375,7 @@ class NotificationBannerTest extends \WP_UnitTestCase {
 
 		// Test with banner enabled.
 		update_option( 'dswp_notification_banner_enabled', '1' );
-		update_option( 'dswp_notification_banner_color', 'var(--dswp-icons-color-warning)' );
+		update_option( 'dswp_notification_banner_color', 'var(--bcew-plugin-icons-color-warning)' );
 		update_option( 'dswp_notification_banner_notification', 'Preview test message' );
 
 		// Capture preview output.
@@ -385,7 +385,7 @@ class NotificationBannerTest extends \WP_UnitTestCase {
 
 		// Verify preview shows banner.
 		$this->assertStringContainsString( 'Preview test message', $output_enabled, 'Preview should show notification message when enabled' );
-		$this->assertStringContainsString( 'var(--dswp-icons-color-warning)', $output_enabled, 'Preview should show correct color' );
+		$this->assertStringContainsString( 'var(--bcew-plugin-icons-color-warning)', $output_enabled, 'Preview should show correct color' );
 		$this->assertStringNotContainsString( 'The banner is disabled', $output_enabled, 'Disabled message should not appear when enabled' );
 
 		// Test with banner disabled.
@@ -434,16 +434,16 @@ class NotificationBannerTest extends \WP_UnitTestCase {
 		$this->assertStringContainsString( '<textarea', $output_content, 'Content field should be a textarea' );
 
 		// Test color field.
-		update_option( 'dswp_notification_banner_color', 'var(--dswp-icons-color-danger)' );
+		update_option( 'dswp_notification_banner_color', 'var(--bcew-plugin-icons-color-danger)' );
 		ob_start();
 		$notification_banner->render_banner_color_field();
 		$output_color = ob_get_clean();
 
 		$this->assertStringContainsString( 'name="dswp_notification_banner_color"', $output_color, 'Color field should have correct name attribute' );
-		$this->assertStringContainsString( 'var(--dswp-icons-color-warning)', $output_color, 'Color field should include warning option' );
-		$this->assertStringContainsString( 'var(--dswp-icons-color-danger)', $output_color, 'Color field should include danger option' );
-		$this->assertStringContainsString( 'var(--dswp-icons-color-success)', $output_color, 'Color field should include success option' );
-		$this->assertStringContainsString( 'var(--dswp-icons-color-info)', $output_color, 'Color field should include info option' );
+		$this->assertStringContainsString( 'var(--bcew-plugin-icons-color-warning)', $output_color, 'Color field should include warning option' );
+		$this->assertStringContainsString( 'var(--bcew-plugin-icons-color-danger)', $output_color, 'Color field should include danger option' );
+		$this->assertStringContainsString( 'var(--bcew-plugin-icons-color-success)', $output_color, 'Color field should include success option' );
+		$this->assertStringContainsString( 'var(--bcew-plugin-icons-color-info)', $output_color, 'Color field should include info option' );
 		$this->assertStringContainsString( 'checked', $output_color, 'Color field should have checked attribute for selected color' );
 	}
 
@@ -462,7 +462,7 @@ class NotificationBannerTest extends \WP_UnitTestCase {
 
 		// Enable banner.
 		update_option( 'dswp_notification_banner_enabled', '1' );
-		update_option( 'dswp_notification_banner_color', 'var(--dswp-icons-color-warning)' );
+		update_option( 'dswp_notification_banner_color', 'var(--bcew-plugin-icons-color-warning)' );
 		update_option( 'dswp_notification_banner_notification', 'Test message' );
 
 		// Test on a page.
@@ -522,7 +522,7 @@ class NotificationBannerTest extends \WP_UnitTestCase {
 
 		// Enable banner with empty message.
 		update_option( 'dswp_notification_banner_enabled', '1' );
-		update_option( 'dswp_notification_banner_color', 'var(--dswp-icons-color-warning)' );
+		update_option( 'dswp_notification_banner_color', 'var(--bcew-plugin-icons-color-warning)' );
 		update_option( 'dswp_notification_banner_notification', '' );
 
 		// Capture output.
@@ -545,22 +545,22 @@ class NotificationBannerTest extends \WP_UnitTestCase {
 	public function test_settings_can_be_updated_and_retrieved_correctly() {
 		// Set options.
 		update_option( 'dswp_notification_banner_enabled', '1' );
-		update_option( 'dswp_notification_banner_color', 'var(--dswp-icons-color-success)' );
+		update_option( 'dswp_notification_banner_color', 'var(--bcew-plugin-icons-color-success)' );
 		update_option( 'dswp_notification_banner_notification', '<strong>Test</strong> message' );
 
 		// Verify options are saved.
 		$this->assertEquals( '1', get_option( 'dswp_notification_banner_enabled' ), 'Enabled option should be saved correctly' );
-		$this->assertEquals( 'var(--dswp-icons-color-success)', get_option( 'dswp_notification_banner_color' ), 'Color option should be saved correctly' );
+		$this->assertEquals( 'var(--bcew-plugin-icons-color-success)', get_option( 'dswp_notification_banner_color' ), 'Color option should be saved correctly' );
 		$this->assertEquals( '<strong>Test</strong> message', get_option( 'dswp_notification_banner_notification' ), 'Notification option should be saved correctly' );
 
 		// Update options.
 		update_option( 'dswp_notification_banner_enabled', '0' );
-		update_option( 'dswp_notification_banner_color', 'var(--dswp-icons-color-info)' );
+		update_option( 'dswp_notification_banner_color', 'var(--bcew-plugin-icons-color-info)' );
 		update_option( 'dswp_notification_banner_notification', 'Updated message' );
 
 		// Verify options are updated.
 		$this->assertEquals( '0', get_option( 'dswp_notification_banner_enabled' ), 'Enabled option should be updated correctly' );
-		$this->assertEquals( 'var(--dswp-icons-color-info)', get_option( 'dswp_notification_banner_color' ), 'Color option should be updated correctly' );
+		$this->assertEquals( 'var(--bcew-plugin-icons-color-info)', get_option( 'dswp_notification_banner_color' ), 'Color option should be updated correctly' );
 		$this->assertEquals( 'Updated message', get_option( 'dswp_notification_banner_notification' ), 'Notification option should be updated correctly' );
 	}
 }
