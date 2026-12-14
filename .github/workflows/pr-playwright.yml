@@ -163,7 +163,7 @@ jobs:
                   install-composer: 'true'
             - name: Restore Docker images
               id: docker-cache
-              uses: ScribeMD/docker-cache@0.5.0
+              uses: ScribeMD/docker-cache@fb28c93772363301b8d0a6072ce850224b73f74e
               with:
                 key: docker-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('docker-compose.yml', 'docker-compose.yaml', 'compose.yml', 'compose.yaml', '**/.wp-env.json') }}
                 read-only: true
