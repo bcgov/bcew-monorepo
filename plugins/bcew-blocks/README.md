@@ -59,4 +59,3 @@ These tests are also executed in GitHub CI on pull requests. See .github/workflo
     ```bash
     npx nx run bcew-blocks:test-screenshot -- --debug ./tests/screenshot/media-text-layout.spec.js
     ```
-
