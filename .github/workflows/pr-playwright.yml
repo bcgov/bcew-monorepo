@@ -178,6 +178,18 @@ jobs:
 
                 echo "Docker images restored from GitHub Actions cache:"
                 docker image ls
+            
+
+            - name: Run E2E, accessibility, and screenshot tests
+              env:
+                  PROJECT: ${{ matrix.project }}
+              run: |
+                  pnpm nx run-many \
+                    --targets=test-e2e-docker,test-accessibility-docker,test-screenshot \
+                    --projects="$PROJECT" \
+                    --parallel=1 \
+                    --playwrightArgs="--max-failures=1 --reporter=list,github" \
+                    --no-tui
             - name: Verify and pull missing Docker images
               id: docker-images
               run: |
@@ -216,27 +228,7 @@ jobs:
                 } >> "$GITHUB_STEP_SUMMARY"
 
                 echo "cached=$cached" >> "$GITHUB_OUTPUT"
-                echo "downloaded=$downloaded" >> "$GITHUB_OUTPUT"
-            - name: Start Playwright container
-              run: |
-                  set -euo pipefail
-
-                  docker compose up \
-                    --detach \
-                    --wait \
-                    playwright
-
-            - name: Run E2E, accessibility, and screenshot tests
-              env:
-                  PROJECT: ${{ matrix.project }}
-              run: |
-                  pnpm nx run-many \
-                    --targets=test-e2e-docker,test-accessibility-docker,test-screenshot \
-                    --projects="$PROJECT" \
-                    --parallel=1 \
-                    --playwrightArgs="--max-failures=1 --reporter=list,github" \
-                    --no-tui
-
+                echo "downloaded=$downloaded" >> "$GITHUB_OUTPUT"      
             - name: Summarize Playwright failures
               if: failure()
               env:
