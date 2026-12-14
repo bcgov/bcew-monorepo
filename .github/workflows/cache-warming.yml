@@ -1,32 +1,117 @@
 name: Cache Warming
+
 on:
-    workflow_call:
-    pull_request:
-    workflow_dispatch:
+  workflow_call:
+  pull_request:
+  workflow_dispatch:
 
 permissions:
-    contents: read
+  contents: read
+
 jobs:
   warm-docker-cache:
     runs-on: ubuntu-latest
     timeout-minutes: 10
+
     steps:
       - uses: actions/checkout@v7
+
+      - name: Identify required Docker images
+        run: |
+          set -euo pipefail
+
+          {
+            docker compose config --images
+            echo "wordpress:cli-php7.4"
+          } | sort -u > "$RUNNER_TEMP/required-images.txt"
+
+          echo "Required Docker images:"
+          cat "$RUNNER_TEMP/required-images.txt"
+
+          echo "Images already available on runner:"
+          docker image ls
+
+          touch "$RUNNER_TEMP/runner-images.txt"
+
+          while IFS= read -r image; do
+            [[ -z "$image" ]] && continue
+
+            if docker image inspect "$image" > /dev/null 2>&1; then
+              echo "$image" >> "$RUNNER_TEMP/runner-images.txt"
+            fi
+          done < "$RUNNER_TEMP/required-images.txt"
 
       - name: Cache Docker images
         id: docker-cache
         uses: ScribeMD/docker-cache@fb28c93772363301b8d0a6072ce850224b73f74e
         with:
           key: docker-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('docker-compose.yml', 'docker-compose.yaml', 'compose.yml', 'compose.yaml', '**/.wp-env.json') }}
-      - name: Pull Docker image
-        if: steps.docker-cache.outputs.cache-hit != 'true'
+
+      - name: Verify and pull Docker images
+        id: verify-images
+        env:
+          CACHE_HIT: ${{ steps.docker-cache.outputs.cache-hit }}
         run: |
           set -euo pipefail
-          # Playwright
-          docker compose pull playwright
 
-          # WordPress cli
-          docker pull wordpress:cli-php7.4  
+          cached=0
+          downloaded=0
+          runner=0
+
+          {
+            echo "### Docker image cache"
+            echo
+            echo "**Cache hit:** ${CACHE_HIT:-false}"
+            echo
+            echo "| Image | Source | Image ID |"
+            echo "|---|---|---|"
+          } >> "$GITHUB_STEP_SUMMARY"
+
+          while IFS= read -r image; do
+            [[ -z "$image" ]] && continue
+
+            if grep -Fxq "$image" "$RUNNER_TEMP/runner-images.txt"; then
+              source="GitHub runner"
+              ((runner+=1))
+
+            elif docker image inspect "$image" > /dev/null 2>&1; then
+              source="GitHub Actions cache"
+              ((cached+=1))
+
+            else
+              source="Docker registry"
+              ((downloaded+=1))
+
+              echo "::group::Downloading $image"
+              docker pull "$image"
+              echo "::endgroup::"
+            fi
+
+            image_id="$(
+              docker image inspect \
+                --format '{{.Id}}' \
+                "$image"
+            )"
+
+            echo "$image | $source | $image_id"
+
+            echo "| \`$image\` | $source | \`${image_id:0:19}\` |" \
+              >> "$GITHUB_STEP_SUMMARY"
+
+          done < "$RUNNER_TEMP/required-images.txt"
+
+          {
+            echo
+            echo "### Summary"
+            echo
+            echo "- Restored from cache: $cached"
+            echo "- Downloaded from registry: $downloaded"
+            echo "- Already on runner: $runner"
+          } >> "$GITHUB_STEP_SUMMARY"
+
+          echo "cached=$cached" >> "$GITHUB_OUTPUT"
+          echo "downloaded=$downloaded" >> "$GITHUB_OUTPUT"
+          echo "runner=$runner" >> "$GITHUB_OUTPUT"
 
       - name: Show cache status
         if: always()
@@ -36,21 +121,4 @@ jobs:
           echo "Docker cache hit: ${CACHE_HIT:-false}"
           echo
           echo "Available Docker images:"
-          docker images
-
-      - name: Summarize Docker cache
-        if: always()
-        env:
-          CACHE_HIT: ${{ steps.docker-cache.outputs.cache-hit }}
-        run: |
-          {
-            echo "### Docker image cache"
-            echo
-            echo "Cache hit: ${CACHE_HIT:-false}"
-            echo
-            echo "#### Available images"
-            echo
-            echo '```'
-            docker images
-            echo '```'
-          } >> "$GITHUB_STEP_SUMMARY"
+          docker image ls
