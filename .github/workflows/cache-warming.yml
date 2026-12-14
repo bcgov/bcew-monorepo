@@ -3,7 +3,7 @@ on:
     pull_request:
     push:
         branches:
-            - main
+            - ci/dswp-1488-add-docker-image-caching
     workflow_dispatch:
 
 permissions:
