@@ -10,8 +10,8 @@ catalogs:
       specifier: ^4.14.0
       version: 4.14.0
     '@bcgov/bc-sans':
-      specifier: ^2.1.0
-      version: 2.1.0
+      specifier: ^2.1.2
+      version: 2.1.2
     '@bcgov/design-tokens':
       specifier: ^4.0.0
       version: 4.0.0
@@ -478,7 +478,7 @@ importers:
     dependencies:
       '@bcgov/bc-sans':
         specifier: 'catalog:'
-        version: 2.1.0
+        version: 2.1.2
       '@bcgov/design-tokens':
         specifier: 'catalog:'
         version: 4.0.0
@@ -506,7 +506,7 @@ importers:
     dependencies:
       '@bcgov/bc-sans':
         specifier: 'catalog:'
-        version: 2.1.0
+        version: 2.1.2
       '@bcgov/design-tokens':
         specifier: 'catalog:'
         version: 4.0.0
@@ -534,7 +534,7 @@ importers:
     dependencies:
       '@bcgov/bc-sans':
         specifier: 'catalog:'
-        version: 2.1.0
+        version: 2.1.2
       '@bcgov/design-tokens':
         specifier: 'catalog:'
         version: 4.0.0
@@ -1304,8 +1304,8 @@ packages:
       '@types/react':
         optional: true
 
-  '@bcgov/bc-sans@2.1.0':
-    resolution: {integrity: sha512-1MesF4NAVpM5dywoJ68wNcBylHbPqg1dDV/FNuQm0BbspETGlPmfX8LG8rtrCjCAPhWuL2qRT/lBYDUMvFTUnw==}
+  '@bcgov/bc-sans@2.1.2':
+    resolution: {integrity: sha512-46vG8NhvT/K/fBnmEPmdvjHYdT99I2DS4NwXP6kFBweSGEI5woym/BnQ+p2MIC/LCVQu7ngM2B3AETUXZ8ggsQ==}
 
   '@bcgov/design-tokens@4.0.0':
     resolution: {integrity: sha512-kcen18Q/snP6M6JQ6XUQTlWXM1Gnm6y8Zk0i29K+T/Y0m/ab4PufmGpl43l/EJKCnYgpOaZFSXDK7CCO6P0INw==}
@@ -7459,6 +7459,7 @@ packages:
   glob@13.0.7:
     resolution: {integrity: sha512-wfsFgXQ8A3SEI9XGf7Nl3Y9l7ffSrGh7SUCT7vU/2CzYPep9kjxAn1S40F9OPKxAMGCVl7HtNlJhrCJUeUq83g==}
     engines: {node: 18 || 20 || >=22}
+    deprecated: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me
 
   glob@7.2.3:
     resolution: {integrity: sha512-nFR0zLpU2YCaRxwoCJvL6UvCH2JFyFVIvwTLsIf21AuHlMskA1hhTdk+LlYJtOlYt9v6dvszD2BGRqBL+iQK9Q==}
@@ -12927,7 +12928,7 @@ snapshots:
     optionalDependencies:
       '@types/react': 19.2.17
 
-  '@bcgov/bc-sans@2.1.0': {}
+  '@bcgov/bc-sans@2.1.2': {}
 
   '@bcgov/design-tokens@4.0.0': {}
 
