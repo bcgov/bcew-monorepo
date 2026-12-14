@@ -2,9 +2,6 @@ name: Cache Warming
 on:
     workflow_call:
     pull_request:
-    push:
-        branches:
-            - ci/dswp-1488-add-docker-image-caching
     workflow_dispatch:
 
 permissions:
