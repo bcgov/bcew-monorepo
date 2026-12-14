@@ -161,12 +161,23 @@ jobs:
             - uses: ./.github/actions/setup
               with:
                   install-composer: 'true'
-            - name: Restore Docker images
+            - name: Restore Docker image cache
               id: docker-cache
-              uses: ScribeMD/docker-cache@fb28c93772363301b8d0a6072ce850224b73f74e
+              uses: actions/cache/restore@v4
               with:
-                key: docker-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('docker-compose.yml', 'docker-compose.yaml', 'compose.yml', 'compose.yaml', '**/.wp-env.json') }}
-                read-only: true
+                path: ${{ runner.temp }}/docker-images.tar
+                key: docker-v2-${{ runner.os }}-${{ runner.arch }}-wordpress-cli-php7.4-${{ hashFiles('docker-compose.yml', 'docker-compose.yaml', 'compose.yml', 'compose.yaml', '**/.wp-env.json') }}
+                fail-on-cache-miss: true
+
+            - name: Load cached Docker images
+              run: |
+                set -euo pipefail
+
+                docker load \
+                  --input "$RUNNER_TEMP/docker-images.tar"
+
+                echo "Docker images restored from GitHub Actions cache:"
+                docker image ls
             - name: Verify and pull missing Docker images
               id: docker-images
               run: |

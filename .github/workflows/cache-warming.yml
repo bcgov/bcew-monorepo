@@ -10,53 +10,68 @@ permissions:
 
 jobs:
   warm-docker-cache:
+    name: Warm Docker image cache
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15
 
     steps:
       - uses: actions/checkout@v7
 
-      - name: Identify required Docker images
+      - name: Cache Docker images
+        id: docker-cache
+        uses: actions/cache@v4
+        with:
+          path: ${{ runner.temp }}/docker-images.tar
+          key: docker-v2-${{ runner.os }}-${{ runner.arch }}-wordpress-cli-php7.4-${{ hashFiles('docker-compose.yml', 'docker-compose.yaml', 'compose.yml', 'compose.yaml', '**/.wp-env.json') }}
+
+      - name: Restore Docker images
+        if: steps.docker-cache.outputs.cache-hit == 'true'
         run: |
           set -euo pipefail
 
-          {
-            docker compose config --images
-            echo "wordpress:cli-php7.4"
-          } | sort -u > "$RUNNER_TEMP/required-images.txt"
+          echo "Restoring Docker images from GitHub Actions cache"
 
-          echo "Required Docker images:"
-          cat "$RUNNER_TEMP/required-images.txt"
+          docker load \
+            --input "$RUNNER_TEMP/docker-images.tar"
 
-          echo "Images already available on runner:"
+          echo "Restored Docker images:"
           docker image ls
 
-          touch "$RUNNER_TEMP/runner-images.txt"
+      - name: Pull Docker images
+        if: steps.docker-cache.outputs.cache-hit != 'true'
+        run: |
+          set -euo pipefail
 
-          while IFS= read -r image; do
-            [[ -z "$image" ]] && continue
+          echo "Cache miss: Downloading Docker images"
 
-            if docker image inspect "$image" > /dev/null 2>&1; then
-              echo "$image" >> "$RUNNER_TEMP/runner-images.txt"
-            fi
-          done < "$RUNNER_TEMP/required-images.txt"
+          # Playwright
+          docker compose pull playwright
 
-      - name: Cache Docker images
-        id: docker-cache
-        uses: ScribeMD/docker-cache@fb28c93772363301b8d0a6072ce850224b73f74e
-        with:
-          key: docker-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('docker-compose.yml', 'docker-compose.yaml', 'compose.yml', 'compose.yaml', '**/.wp-env.json') }}
+          # WordPress CLI
+          docker pull wordpress:cli-php7.4
 
-      - name: Verify and pull Docker images
+          echo "Saving Docker images to archive"
+
+          mapfile -t images < <(
+            {
+              docker compose config --images
+              echo "wordpress:cli-php7.4"
+            } | sort -u
+          )
+
+          docker save \
+            --output "$RUNNER_TEMP/docker-images.tar" \
+            "${images[@]}"
+
+          echo "Docker archive created:"
+          ls -lh "$RUNNER_TEMP/docker-images.tar"
+
+      - name: Verify Docker images
         id: verify-images
         env:
           CACHE_HIT: ${{ steps.docker-cache.outputs.cache-hit }}
         run: |
           set -euo pipefail
-
-          cached=0
-          downloaded=0
-          runner=0
 
           {
             echo "### Docker image cache"
@@ -67,24 +82,17 @@ jobs:
             echo "|---|---|---|"
           } >> "$GITHUB_STEP_SUMMARY"
 
-          while IFS= read -r image; do
-            [[ -z "$image" ]] && continue
+          mapfile -t images < <(
+            {
+              docker compose config --images
+              echo "wordpress:cli-php7.4"
+            } | sort -u
+          )
 
-            if grep -Fxq "$image" "$RUNNER_TEMP/runner-images.txt"; then
-              source="GitHub runner"
-              ((runner+=1))
-
-            elif docker image inspect "$image" > /dev/null 2>&1; then
-              source="GitHub Actions cache"
-              ((cached+=1))
-
-            else
-              source="Docker registry"
-              ((downloaded+=1))
-
-              echo "::group::Downloading $image"
-              docker pull "$image"
-              echo "::endgroup::"
+          for image in "${images[@]}"; do
+            if ! docker image inspect "$image" > /dev/null 2>&1; then
+              echo "::error::Missing Docker image: $image"
+              exit 1
             fi
 
             image_id="$(
@@ -93,25 +101,24 @@ jobs:
                 "$image"
             )"
 
+            if [[ "$CACHE_HIT" == "true" ]]; then
+              source="GitHub Actions cache"
+            else
+              source="Docker registry"
+            fi
+
             echo "$image | $source | $image_id"
 
             echo "| \`$image\` | $source | \`${image_id:0:19}\` |" \
               >> "$GITHUB_STEP_SUMMARY"
-
-          done < "$RUNNER_TEMP/required-images.txt"
+          done
 
           {
             echo
-            echo "### Summary"
+            echo "### Cache archive"
             echo
-            echo "- Restored from cache: $cached"
-            echo "- Downloaded from registry: $downloaded"
-            echo "- Already on runner: $runner"
+            ls -lh "$RUNNER_TEMP/docker-images.tar"
           } >> "$GITHUB_STEP_SUMMARY"
-
-          echo "cached=$cached" >> "$GITHUB_OUTPUT"
-          echo "downloaded=$downloaded" >> "$GITHUB_OUTPUT"
-          echo "runner=$runner" >> "$GITHUB_OUTPUT"
 
       - name: Show cache status
         if: always()
