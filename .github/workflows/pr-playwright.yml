@@ -206,14 +206,14 @@ jobs:
 
                 echo "cached=$cached" >> "$GITHUB_OUTPUT"
                 echo "downloaded=$downloaded" >> "$GITHUB_OUTPUT"
-                  - name: Start Playwright container
-                    run: |
-                        set -euo pipefail
+            - name: Start Playwright container
+              run: |
+                  set -euo pipefail
 
-                        docker compose up \
-                          --detach \
-                          --wait \
-                          playwright
+                  docker compose up \
+                    --detach \
+                    --wait \
+                    playwright
 
             - name: Run E2E, accessibility, and screenshot tests
               env:
