@@ -192,43 +192,17 @@ jobs:
                     --no-tui
             - name: Verify and pull missing Docker images
               id: docker-images
+              shell: bash
               run: |
-                set -euo pipefail
-
-                cached=0
-                downloaded=0
-
-                {
-                  echo "### Docker image verification"
-                  echo
-                  echo "| Image | Status |"
-                  echo "|---|---|"
-                } >> "$GITHUB_STEP_SUMMARY"
-
-                while IFS= read -r image; do
-                  [[ -z "$image" ]] && continue
-
-                  if docker image inspect "$image" > /dev/null 2>&1; then
-                    echo "CACHED: $image"
-                    echo "| \`$image\` | Cached |" >> "$GITHUB_STEP_SUMMARY"
-                    ((cached+=1))
-                  else
-                    echo "DOWNLOADING: $image"
-                    docker pull "$image"
-                    echo "| \`$image\` | Downloaded |" >> "$GITHUB_STEP_SUMMARY"
-                    ((downloaded+=1))
-                  fi
-                done < <(docker compose config --images | sort -u)
-
-                {
-                  echo
-                  echo "**Cached:** $cached"
-                  echo
-                  echo "**Downloaded:** $downloaded"
-                } >> "$GITHUB_STEP_SUMMARY"
-
-                echo "cached=$cached" >> "$GITHUB_OUTPUT"
-                echo "downloaded=$downloaded" >> "$GITHUB_OUTPUT"      
+                if docker compose config --images | sort -u | while read -r image; do
+                  docker image inspect "$image" > /dev/null 2>&1 || exit 1
+                done; then
+                  echo "cache-hit=true" >> "$GITHUB_OUTPUT"
+                  echo "Docker images: CACHED"
+                else
+                  echo "cache-hit=false" >> "$GITHUB_OUTPUT"
+                  echo "Docker images: NOT CACHED"
+                fi   
             - name: Summarize Playwright failures
               if: failure()
               env:

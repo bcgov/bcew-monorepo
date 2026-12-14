@@ -3,7 +3,6 @@ name: Cache Warming
 on:
   workflow_call:
   pull_request:
-  workflow_dispatch:
 
 permissions:
   contents: read
@@ -34,9 +33,6 @@ jobs:
           docker load \
             --input "$RUNNER_TEMP/docker-images.tar"
 
-          echo "Restored Docker images:"
-          docker image ls
-
       - name: Pull Docker images
         if: steps.docker-cache.outputs.cache-hit != 'true'
         run: |
@@ -49,6 +45,12 @@ jobs:
 
           # WordPress CLI
           docker pull wordpress:cli-php7.4
+
+          # WordPress Base
+          docker pull wordpress:php7.4
+
+          # Mariadb
+          docker pull mariadb:lts  
 
           echo "Saving Docker images to archive"
 
@@ -120,12 +122,3 @@ jobs:
             ls -lh "$RUNNER_TEMP/docker-images.tar"
           } >> "$GITHUB_STEP_SUMMARY"
 
-      - name: Show cache status
-        if: always()
-        env:
-          CACHE_HIT: ${{ steps.docker-cache.outputs.cache-hit }}
-        run: |
-          echo "Docker cache hit: ${CACHE_HIT:-false}"
-          echo
-          echo "Available Docker images:"
-          docker image ls
