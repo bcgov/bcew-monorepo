@@ -22,6 +22,7 @@ jobs:
         with:
           key: docker-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('docker-compose.yml', 'docker-compose.yaml', 'compose.yml', 'compose.yaml', '**/.wp-env.json') }}
       - name: Pull Docker image
+        if: steps.docker-cache.outputs.cache-hit != 'true'
         run: |
           set -euo pipefail
           # Playwright
