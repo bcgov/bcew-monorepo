@@ -16,109 +16,62 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
-      - name: Cache Docker images
-        id: docker-cache
+      # WordPress Docker Image Caching.
+      - name: Cache WordPress Docker images
+        id: docker-wordpress-cache
         uses: actions/cache@v4
         with:
-          path: ${{ runner.temp }}/docker-images.tar
-          key: docker-v2-${{ runner.os }}-${{ runner.arch }}-wordpress-cli-php7.4-${{ hashFiles('docker-compose.yml', 'docker-compose.yaml', 'compose.yml', 'compose.yaml', '**/.wp-env.json') }}
+          path: ${{ runner.temp }}/docker-wordpress-images.tar
+          key: docker-v4-${{ runner.os }}-${{ runner.arch }}-wordpress-cli-php7.4-wordpress-php7.4-mariadb-lts
 
-      - name: Restore Docker images
-        if: steps.docker-cache.outputs.cache-hit == 'true'
+      # Pulls the WordPress images if the cache doesn't exist.
+      - name: Pull WordPress Docker images
+        env: 
+            CACHE_HIT: ${{ steps.docker-wordpress-cache.outputs.cache-hit }}
         run: |
           set -euo pipefail
+          if [[ "$CACHE_HIT" == "true" ]]; then
+            echo "Cache hit: Restoring WordPress Docker images"
+            docker load --input "$RUNNER_TEMP/docker-wordpress-images.tar"
+          else
+            echo "Cache miss: Pulling WordPress Docker images"
 
-          echo "Restoring Docker images from GitHub Actions cache"
+            docker pull wordpress:cli-php7.4
+            docker pull wordpress:php7.4
+            docker pull mariadb:lts
 
-          docker load \
-            --input "$RUNNER_TEMP/docker-images.tar"
+            docker save -o "$RUNNER_TEMP/docker-wordpress-images.tar" \
+              wordpress:cli-php7.4 \
+              wordpress:php7.4 \
+              mariadb:lts
+          fi
+          ls -lh "$RUNNER_TEMP/docker-wordpress-images.tar"
 
-      - name: Pull Docker images
-        if: steps.docker-cache.outputs.cache-hit != 'true'
-        run: |
-          set -euo pipefail
-
-          echo "Cache miss: Downloading Docker images"
-
-          # Playwright
-          docker compose pull playwright
-
-          # WordPress CLI
-          docker pull wordpress:cli-php7.4
-
-          # WordPress Base
-          docker pull wordpress:php7.4
-
-          # Mariadb
-          docker pull mariadb:lts  
-
-          echo "Saving Docker images to archive"
-
-          mapfile -t images < <(
-            {
-              docker compose config --images
-              echo "wordpress:cli-php7.4"
-            } | sort -u
-          )
-
-          docker save \
-            --output "$RUNNER_TEMP/docker-images.tar" \
-            "${images[@]}"
-
-          echo "Docker archive created:"
-          ls -lh "$RUNNER_TEMP/docker-images.tar"
-
-      - name: Verify Docker images
-        id: verify-images
+      # Playwright Docker Image Caching.
+      - name: Cache Playwright Images
+        id: docker-playwright-cache
+        uses: actions/cache@v4
+        with:
+          path: ${{ runner.temp }}/docker-playwright-images.tar
+          key: docker-v4-${{ runner.os }}-${{ runner.arch }}-playwright-${{ hashFiles('docker-compose.yml') }}
+      - name: Pull Playwright Docker images
         env:
-          CACHE_HIT: ${{ steps.docker-cache.outputs.cache-hit }}
+          CACHE_HIT: ${{ steps.docker-playwright-cache.outputs.cache-hit }}
         run: |
           set -euo pipefail
+          PLAYWRIGHT_IMAGE=$(docker compose config --format json | jq -r '.services.playwright.image')
+          if [[ "$CACHE_HIT" == "true" ]]; then
+            echo "Cache hit: Restoring Playwright Docker images"
+            docker load --input "$RUNNER_TEMP/docker-playwright-images.tar"
+          else
+            echo "Cache miss: Pulling Playwright Docker images"
 
-          {
-            echo "### Docker image cache"
-            echo
-            echo "**Cache hit:** ${CACHE_HIT:-false}"
-            echo
-            echo "| Image | Source | Image ID |"
-            echo "|---|---|---|"
-          } >> "$GITHUB_STEP_SUMMARY"
+            docker compose pull playwright
 
-          mapfile -t images < <(
-            {
-              docker compose config --images
-              echo "wordpress:cli-php7.4"
-            } | sort -u
-          )
-
-          for image in "${images[@]}"; do
-            if ! docker image inspect "$image" > /dev/null 2>&1; then
-              echo "::error::Missing Docker image: $image"
-              exit 1
-            fi
-
-            image_id="$(
-              docker image inspect \
-                --format '{{.Id}}' \
-                "$image"
-            )"
-
-            if [[ "$CACHE_HIT" == "true" ]]; then
-              source="GitHub Actions cache"
-            else
-              source="Docker registry"
-            fi
-
-            echo "$image | $source | $image_id"
-
-            echo "| \`$image\` | $source | \`${image_id:0:19}\` |" \
-              >> "$GITHUB_STEP_SUMMARY"
-          done
-
-          {
-            echo
-            echo "### Cache archive"
-            echo
-            ls -lh "$RUNNER_TEMP/docker-images.tar"
-          } >> "$GITHUB_STEP_SUMMARY"
-
+            docker save -o "$RUNNER_TEMP/docker-playwright-images.tar" \
+              "$PLAYWRIGHT_IMAGE"
+          fi
+      - name: Inventory of Images
+        run: |
+          set -euo pipefail
+          docker image ls
