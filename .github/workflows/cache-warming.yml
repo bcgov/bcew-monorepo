@@ -1,0 +1,35 @@
+name: Cache Warming
+on:
+    pull_request:
+    push:
+        branches:
+            - main
+    workflow_dispatch:
+
+permissions:
+    contents: read
+jobs:
+  warm-docker-cache:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - name: Cache Docker images
+        uses: ScribeMD/docker-cache@0.5.0
+        with:
+          key: docker-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('docker-compose.yml', 'docker-compose.yaml', 'compose.yml', 'compose.yaml', '**/.wp-env.json') }}
+      - name: Pull Playwright image
+        run: |
+          set -euo pipefail
+          # Playwright
+          docker compose pull playwright
+
+          # WordPress cli
+          docker pull wordpress:cli-php7.4  
+
+      - name: Show cache status
+        env:
+          CACHE_HIT: ${{ steps.docker-cache.outputs.cache-hit }}
+        run: |
+          echo "Docker cache hit: $CACHE_HIT"
+          docker images
