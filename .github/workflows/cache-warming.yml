@@ -1,5 +1,6 @@
 name: Cache Warming
 on:
+    workflow_call:
     pull_request:
     push:
         branches:
@@ -14,11 +15,13 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v7
+
       - name: Cache Docker images
+        id: docker-cache
         uses: ScribeMD/docker-cache@0.5.0
         with:
           key: docker-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('docker-compose.yml', 'docker-compose.yaml', 'compose.yml', 'compose.yaml', '**/.wp-env.json') }}
-      - name: Pull Playwright image
+      - name: Pull Docker image
         run: |
           set -euo pipefail
           # Playwright
@@ -28,8 +31,28 @@ jobs:
           docker pull wordpress:cli-php7.4  
 
       - name: Show cache status
+        if: always()
         env:
           CACHE_HIT: ${{ steps.docker-cache.outputs.cache-hit }}
         run: |
-          echo "Docker cache hit: $CACHE_HIT"
+          echo "Docker cache hit: ${CACHE_HIT:-false}"
+          echo
+          echo "Available Docker images:"
           docker images
+
+      - name: Summarize Docker cache
+        if: always()
+        env:
+          CACHE_HIT: ${{ steps.docker-cache.outputs.cache-hit }}
+        run: |
+          {
+            echo "### Docker image cache"
+            echo
+            echo "Cache hit: ${CACHE_HIT:-false}"
+            echo
+            echo "#### Available images"
+            echo
+            echo '```'
+            docker images
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"

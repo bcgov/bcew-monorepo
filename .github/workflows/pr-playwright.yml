@@ -137,6 +137,13 @@ jobs:
                     fi
                   } >> "$GITHUB_STEP_SUMMARY"
 
+    warm-docker-cache:
+      name: Warm Docker image cache
+      needs:
+        - affected-test-projects
+      if: needs.affected-test-projects.outputs.project-count != '0'
+      uses: ./.github/workflows/cache-warming.yml
+
     test-playwright-project:
         name: Test Playwright (${{ matrix.project }})
         needs:
@@ -154,6 +161,12 @@ jobs:
             - uses: ./.github/actions/setup
               with:
                   install-composer: 'true'
+            - name: Restore Docker images
+              id: docker-cache
+              uses: ScribeMD/docker-cache@0.5.0
+              with:
+                key: docker-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('docker-compose.yml', 'docker-compose.yaml', 'compose.yml', 'compose.yaml', '**/.wp-env.json') }}
+                read-only: true
             - name: Start Playwright container
               run: |
                   set -euo pipefail
