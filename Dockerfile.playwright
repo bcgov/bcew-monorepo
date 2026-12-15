@@ -8,6 +8,6 @@ RUN npm install --global --ignore-scripts --no-audit --no-fund playwright@1.61.1
     && npm cache clean --force \
     && chown -R node:node /home/node/.cache
 
-USER node
+#USER node
 
 WORKDIR /workspace
