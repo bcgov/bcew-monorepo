@@ -29,8 +29,9 @@ jobs:
             - uses: ./.github/actions/setup
               with:
                   install-composer: 'true'
-            - name: Restore or create Docker image caches
+            - name: Restore or create WordPress Docker image caches
               uses: ./.github/actions/wordpress-docker-cache
+  
             - name: Run affected PHP integration tests
               if: github.event_name == 'pull_request'
               env:

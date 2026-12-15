@@ -22,7 +22,6 @@ jobs:
             - uses: actions/checkout@v7
               with:
                   fetch-depth: 0
-
             - uses: ./.github/actions/setup
 
             - name: Find affected pull request projects
@@ -158,9 +157,10 @@ jobs:
             - uses: ./.github/actions/setup
               with:
                   install-composer: 'true'
-            - name: Restore or create Docker image caches
+
+            - name: Restore or create WordPress Docker image caches
               uses: ./.github/actions/wordpress-docker-cache
-            - name: Restore or create Docker image caches
+            - name: Restore or create Playwright Docker image caches
               uses: ./.github/actions/wordpress-docker-cache
 
             - name: Run E2E, accessibility, and screenshot tests
@@ -243,7 +243,6 @@ jobs:
                   echo "Project discovery: $PROJECT_DISCOVERY_RESULT"
                   echo "Selected projects: $PROJECT_COUNT"
                   echo "Playwright matrix: $TEST_MATRIX_RESULT"
-                  echo "Cache warming: $CACHE_WARMING_RESULT"
 
                   [[ "$PROJECT_DISCOVERY_RESULT" == "success" ]]
 
