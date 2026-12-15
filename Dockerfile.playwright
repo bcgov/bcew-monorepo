@@ -1,12 +1,14 @@
 FROM node:24-bookworm-slim@sha256:115c0283a4266dd3efe6c0cd3841738842d8fd66fb8b4fd2eebbaee2ff7d27b8
 
+ENV PLAYWRIGHT_BROWSERS_PATH=/home/node/.cache/ms-playwright
+
 # Install Chromium and its required system dependencies.
 RUN npx --yes playwright@1.61.1 install --with-deps --only-shell chromium \
     && npm cache clean --force
 
-# Ensure the non-root user owns the browser installation.
-RUN mkdir -p /home/node/.cache \
-    && cp -a /root/.cache/ms-playwright /home/node/.cache/ \
+# Install Chromium and its required system dependencies.
+RUN npx --yes playwright@1.61.1 install --with-deps --only-shell chromium \
+    && npm cache clean --force \
     && chown -R node:node /home/node/.cache
 
 # Run the container without root privileges.
