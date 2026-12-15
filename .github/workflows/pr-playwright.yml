@@ -138,18 +138,12 @@ jobs:
                     fi
                   } >> "$GITHUB_STEP_SUMMARY"
 
-    warm-docker-cache:
-      name: Warm Docker image cache
-      needs:
-        - affected-test-projects
-      if: needs.affected-test-projects.outputs.project-count != '0'
-      uses: ./.github/workflows/cache-warming.yml
+
 
     test-playwright-project:
         name: Test Playwright (${{ matrix.project }})
         needs:
             - affected-test-projects
-            - warm-docker-cache
 
         if: needs.affected-test-projects.outputs.project-count != '0'
         runs-on: ubuntu-latest
@@ -234,7 +228,6 @@ jobs:
         needs:
             - affected-test-projects
             - test-playwright-project
-            - warm-docker-cache
         if: always()
         runs-on: ubuntu-latest
         timeout-minutes: 5
@@ -243,7 +236,6 @@ jobs:
               env:
                   PROJECT_DISCOVERY_RESULT: ${{ needs.affected-test-projects.result }}
                   PROJECT_COUNT: ${{ needs.affected-test-projects.outputs.project-count }}
-                  CACHE_WARMING_RESULT: ${{ needs.warm-docker-cache.result }}
                   TEST_MATRIX_RESULT: ${{ needs.test-playwright-project.result }}
               run: |
                   set -euo pipefail
@@ -256,9 +248,7 @@ jobs:
                   [[ "$PROJECT_DISCOVERY_RESULT" == "success" ]]
 
                   if [[ "$PROJECT_COUNT" == "0" ]]; then
-                    [[ "$CACHE_WARMING_RESULT" == "skipped" ]]
                     [[ "$TEST_MATRIX_RESULT" == "skipped" ]]
                   else
-                    [[ "$CACHE_WARMING_RESULT" == "success" ]]
                     [[ "$TEST_MATRIX_RESULT" == "success" ]]
                   fi
