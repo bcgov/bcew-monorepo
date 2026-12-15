@@ -40,7 +40,7 @@ jobs:
                       --affected \
                       --base="$BASE_SHA" \
                       --head="$HEAD_SHA" \
-                      --withTarget=test-e2e-docker \
+                      --withTarget=test-e2e \
                       --json
                   )"
 
@@ -80,7 +80,7 @@ jobs:
 
                   e2e_projects="$(
                     pnpm --silent nx show projects \
-                      --withTarget=test-e2e-docker \
+                      --withTarget=test-e2e \
                       --json
                   )"
 
@@ -172,7 +172,7 @@ jobs:
                   PROJECT: ${{ matrix.project }}
               run: |
                   pnpm nx run-many \
-                    --targets=test-e2e-docker,test-accessibility-docker,test-screenshot \
+                    --targets=test-e2e,test-accessibility-docker,test-screenshot \
                     --projects="$PROJECT" \
                     --parallel=1 \
                     --playwrightArgs="--max-failures=1 --reporter=list,github" \
