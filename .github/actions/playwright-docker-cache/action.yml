@@ -21,11 +21,11 @@ runs:
       shell: bash
       run: |
         set -euo pipefail
-
+        PLAYWRIGHT_IMAGE=$(docker compose config --format json | jq -r '.services.playwright.image')
         docker compose pull playwright
 
         docker save -o "$RUNNER_TEMP/docker-playwright-images.tar" \
-          bcew-monorepo-playwright:latest
+          "$PLAYWRIGHT_IMAGE"
 
     - name: Save Playwright cache
       if: steps.playwright-cache.outputs.cache-hit != 'true'
