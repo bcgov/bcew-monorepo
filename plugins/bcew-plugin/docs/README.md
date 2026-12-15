@@ -1,1 +1,0 @@
-# [BCEW Plugin](./index.md)
