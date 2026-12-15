@@ -7,7 +7,6 @@ inputs:
     required: false
     default: 'false'
 
-
 runs:
   using: composite
   
@@ -37,7 +36,7 @@ runs:
       uses: actions/cache@v6.1.0
       with:
         path: ${{ steps.composer-cache.outputs.path }}
-        key: ${{ runner.os }}-${{ runner.arch }}-composer-${{ hashFiles('**/composer.lock') }}
+        key: ${{ runner.os }}-${{ runner.arch }}-composer-${{ hashFiles('composer.lock') }}
         restore-keys: |
           ${{ runner.os }}-${{ runner.arch }}-composer-
 
