@@ -1,0 +1,2 @@
+FROM node:24-bookworm-slim
+RUN npx --yes playwright@1.61.1 install --with-deps --only-shell chromium
