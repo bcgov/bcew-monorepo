@@ -162,10 +162,15 @@ jobs:
               with:
                   install-composer: 'true'
 
-            - name: Restore or create WordPress Docker image caches
-              uses: ./.github/actions/wordpress-docker-cache
-            - name: Restore or create Playwright Docker image caches
-              uses: ./.github/actions/playwright-docker-cache
+            - name: Restore or Create Maria Docker Image caches
+              uses: ./.github/actions/cache-docker-mariadb
+            - name: Restore or Create Playwright Docker image caches
+              uses: ./.github/actions/cache-docker-playwright
+            - name: Restore WP-ENV cache if exists
+              uses: ./.github/actions/cache-docker-wp-env-restore
+              with: 
+                project: ${{ matrix.project }}
+
 
             - name: Run E2E, accessibility, and screenshot tests
               env:
@@ -177,8 +182,11 @@ jobs:
                     --parallel=1 \
                     --playwrightArgs="--max-failures=1 --reporter=list,github" \
                     --no-tui
-            - name: Update the WordPress Docker Cache
-              uses: ./.github/actions/wordpress-docker-cache-update
+            
+            - name: Save WP-ENV cache if Not exists
+              uses: ./.github/actions/cache-docker-wp-env-save
+              with: 
+                project: ${{ matrix.project }}
  
             - name: Summarize Playwright failures
               if: failure()

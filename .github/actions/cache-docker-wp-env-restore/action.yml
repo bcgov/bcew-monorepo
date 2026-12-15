@@ -1,0 +1,24 @@
+name: Cache Docker WP-ENV Image Restore
+description: Restore and save project-specific wp-env Docker images.
+
+inputs:
+  project:
+    description: Nx project name
+    required: true
+
+runs:
+  using: composite
+  steps:
+    - name: Restore Cache Docker WP-ENV
+      id: wp-env-cache
+      uses: actions/cache/restore@v6.1.0
+      with:
+        path: ${{ runner.temp }}/wp-env-${{ inputs.project }}.tar
+        key: docker-wp-env-${{ runner.os }}-${{ runner.arch }}-${{ inputs.project }}-${{ hashFiles('**/.wp-env.json') }}
+
+    - name: Load Cache Docker WP-ENV
+      if: steps.wp-env-cache.outputs.cache-hit == 'true'
+      shell: bash
+      run: |
+        set -euo pipefail
+        docker load -i "$RUNNER_TEMP/wp-env-${{ inputs.project }}.tar"

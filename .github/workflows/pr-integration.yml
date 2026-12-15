@@ -29,8 +29,12 @@ jobs:
             - uses: ./.github/actions/setup
               with:
                   install-composer: 'true'
-            - name: Restore or create WordPress Docker image caches
-              uses: ./.github/actions/wordpress-docker-cache
+            - name: Restore or Create Maria Docker Image caches
+              uses: ./.github/actions/cache-docker-mariadb
+            - name: Restore WP-ENV cache if exists
+              uses: ./.github/actions/cache-docker-wp-env-restore
+              with: 
+                project: ${{ matrix.project }}
   
             - name: Run affected PHP integration tests
               if: github.event_name == 'pull_request'
@@ -52,8 +56,10 @@ jobs:
                   pnpm nx run-many \
                     -t test-integration \
                     --no-tui
-            - name: Update the WordPress Docker Cache
-              uses: ./.github/actions/wordpress-docker-cache-update
+            - name: Save WP-ENV cache if Not exists
+              uses: ./.github/actions/cache-docker-wp-env-save
+              with: 
+                project: ${{ matrix.project }}
             # PHPUnit runs in wp-env, so Clover paths use
             # /var/www/html/wp-content/... Rewrite them to repository-relative
             # paths that SonarQube can match.
