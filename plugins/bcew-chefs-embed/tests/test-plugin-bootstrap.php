@@ -6,6 +6,7 @@
  */
 
 namespace Bcew\ChefsEmbed\Test;
+
 /**
  * CHEFS plugin bootstrap behavior.
  */
