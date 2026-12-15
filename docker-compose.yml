@@ -1,8 +1,6 @@
 services:
   playwright:
-    build:
-      context: .
-      dockerfile: Dockerfile.playwright
+    image: mcr.microsoft.com/playwright:v1.61.1-noble
     container_name: playwright
     working_dir: /workspace
     volumes:

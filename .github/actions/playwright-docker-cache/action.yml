@@ -9,7 +9,7 @@ runs:
       uses: actions/cache/restore@v6.1.0
       with:
         path: ${{ runner.temp }}/docker-playwright-images.tar
-        key: docker-v1-${{ runner.os }}-${{ runner.arch }}-playwright-${{ hashFiles('docker-compose.yml', 'Dockerfile.playwright', 'pnpm-lock.yaml', 'pnpm-workspace.yaml', '**/package.json') }}
+        key: docker-v1-${{ runner.os }}-${{ runner.arch }}-playwright-${{ hashFiles('docker-compose.yml', 'pnpm-lock.yaml') }}
 
     - name: Load cached Playwright image
       if: steps.playwright-cache.outputs.cache-hit == 'true'
