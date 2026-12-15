@@ -1,0 +1,17 @@
+name: Nx Build Cache
+description: Restore, build, and cache Nx build outputs.
+runs:
+  using: composite
+  steps:
+    - name: Cache Nx builds
+      uses: actions/cache@v4
+      with:
+        path: .nx/cache
+        key: nx-build-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('pnpm-lock.yaml', 'nx.json') }}-${{ github.sha }}
+        restore-keys: |
+          nx-build-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('pnpm-lock.yaml', 'nx.json') }}-
+
+    - name: Warm Nx build cache
+      shell: bash
+      run: |
+        pnpm nx run-many -t build --no-tui
