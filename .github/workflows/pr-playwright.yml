@@ -166,8 +166,6 @@ jobs:
               uses: ./.github/actions/wordpress-docker-cache
             - name: Restore or create Playwright Docker image caches
               uses: ./.github/actions/playwright-docker-cache
-            - name: Warm Nx build cache
-              uses: ./.github/actions/nx-build-cache
 
             - name: Run E2E, accessibility, and screenshot tests
               env:
