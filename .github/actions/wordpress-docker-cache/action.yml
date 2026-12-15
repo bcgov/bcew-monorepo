@@ -1,0 +1,36 @@
+name: Wordpress Docker Image Cache
+description: Restore or create WordPress Docker image caches.
+runs:
+  using: composite
+  steps:
+    # WordPress Docker Image Caching.  
+    - name: Cache WordPress Docker images
+      id: docker-wordpress-cache
+      uses: actions/cache@v4
+      with:
+        path: ${{ runner.temp }}/docker-wordpress-images.tar
+        key: docker-v4-${{ runner.os }}-${{ runner.arch }}-wordpress-cli-php7.4-wordpress-php7.4-mariadb-lts
+
+    # Pulls the WordPress images if the cache doesn't exist.
+    - name: Pull WordPress Docker images
+      shell: bash
+      env: 
+          CACHE_HIT: ${{ steps.docker-wordpress-cache.outputs.cache-hit }}
+      run: |
+        set -euo pipefail
+        if [[ "$CACHE_HIT" == "true" ]]; then
+          echo "Cache hit: Restoring WordPress Docker images"
+          docker load --input "$RUNNER_TEMP/docker-wordpress-images.tar"
+        else
+          echo "Cache miss: Pulling WordPress Docker images"
+
+          docker pull wordpress:cli-php7.4
+          docker pull wordpress:php7.4
+          docker pull mariadb:lts
+
+          docker save -o "$RUNNER_TEMP/docker-wordpress-images.tar" \
+            wordpress:cli-php7.4 \
+            wordpress:php7.4 \
+            mariadb:lts
+        fi
+        ls -lh "$RUNNER_TEMP/docker-wordpress-images.tar"

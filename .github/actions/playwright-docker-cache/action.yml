@@ -1,0 +1,31 @@
+name: Playwright Docker Image Cache
+description: Restore or create Playwright Docker image caches.
+runs:
+  using: composite
+  steps:    
+      # Playwright Docker Image Caching.
+      - name: Cache Playwright Images
+        id: docker-playwright-cache
+        uses: actions/cache@v4
+        with:
+          path: ${{ runner.temp }}/docker-playwright-images.tar
+          key: docker-v4-${{ runner.os }}-${{ runner.arch }}-playwright-${{ hashFiles('docker-compose.yml') }}
+      - name: Pull Playwright Docker images
+        shell: bash
+        env:
+          CACHE_HIT: ${{ steps.docker-playwright-cache.outputs.cache-hit }}
+        run: |
+          set -euo pipefail
+          PLAYWRIGHT_IMAGE=$(docker compose config --format json | jq -r '.services.playwright.image')
+          if [[ "$CACHE_HIT" == "true" ]]; then
+            echo "Cache hit: Restoring Playwright Docker images"
+            docker load --input "$RUNNER_TEMP/docker-playwright-images.tar"
+          else
+            echo "Cache miss: Pulling Playwright Docker images"
+
+            docker compose pull playwright
+
+            docker save -o "$RUNNER_TEMP/docker-playwright-images.tar" \
+              "$PLAYWRIGHT_IMAGE"
+          fi
+

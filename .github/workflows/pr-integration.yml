@@ -29,15 +29,8 @@ jobs:
             - uses: ./.github/actions/setup
               with:
                   install-composer: 'true'
-            - name: Restore WordPress Docker cache
-              uses: actions/cache/restore@v4
-              with:
-                path: ${{ runner.temp }}/docker-wordpress-images.tar
-                key: docker-v4-${{ runner.os }}-${{ runner.arch }}-wordpress-cli-php7.4-wordpress-php7.4-mariadb-lts
-                fail-on-cache-miss: true
-            - name: Load cached Docker images
-              run: |
-                docker load -i "$RUNNER_TEMP/docker-wordpress-images.tar"
+            - name: Restore or create Docker image caches
+              uses: ./.github/actions/wordpress-docker-cache
             - name: Run affected PHP integration tests
               if: github.event_name == 'pull_request'
               env:
