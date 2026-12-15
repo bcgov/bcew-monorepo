@@ -1,23 +1,27 @@
 name: WordPress Docker Image Cache Update
-description: Update existing WordPress Docker images or pull and cache them if missing.
+description: Cache MariaDB and locally built wp-env Docker images.
 
 runs:
   using: composite
   steps:
-    - name: Pull WordPress Docker images
+    - name: Collect and save WordPress Docker images
       shell: bash
       run: |
         set -euo pipefail
+
         mapfile -t images < <(
           {
-            printf '%s\n' \
-              "mariadb:lts" \
+            echo "mariadb:lts"
             docker image ls --format '{{.Repository}}:{{.Tag}}' |
               grep '^wp-env-' || true
           } | sort -u
         )
 
         printf 'Saving image: %s\n' "${images[@]}"
+
+        for image in "${images[@]}"; do
+          docker image inspect "$image" > /dev/null
+        done
 
         docker save \
           -o "$RUNNER_TEMP/docker-wordpress-images.tar" \
@@ -27,4 +31,4 @@ runs:
       uses: actions/cache/save@v6.1.0
       with:
         path: ${{ runner.temp }}/docker-wordpress-images.tar
-        key: docker-v1-${{ runner.os }}-${{ runner.arch }}-wordpress-cli-php7.4-wordpress-php7.4-mariadb-lts
+        key: docker-wp-env-${{ runner.os }}-${{ runner.arch }}-${{ github.run_id }}-${{ github.run_attempt }}
