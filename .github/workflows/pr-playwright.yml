@@ -8,6 +8,7 @@ permissions:
 
 env:
     NX_DEFAULT_OUTPUT_STYLE: static
+    NX_CACHE_DIRECTORY: ${{ github.workspace }}/.nx/cache
 
 jobs:
     affected-test-projects:
@@ -148,6 +149,8 @@ jobs:
         name: Test Playwright (${{ matrix.project }})
         needs:
             - affected-test-projects
+            - warm-docker-cache
+
         if: needs.affected-test-projects.outputs.project-count != '0'
         runs-on: ubuntu-latest
         timeout-minutes: 25
@@ -179,8 +182,13 @@ jobs:
               run: |
                 docker load -i "$RUNNER_TEMP/docker-wordpress-images.tar"
                 docker load -i "$RUNNER_TEMP/docker-playwright-images.tar"
-            
-
+            - name: Restore Nx build cache
+              uses: actions/cache/restore@v4
+              with:
+                path: .nx/cache
+                key: nx-build-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('pnpm-lock.yaml', 'nx.json') }}-${{ github.sha }}
+                restore-keys: |
+                  nx-build-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('pnpm-lock.yaml', 'nx.json') }}-
             - name: Run E2E, accessibility, and screenshot tests
               env:
                   PROJECT: ${{ matrix.project }}
@@ -191,19 +199,6 @@ jobs:
                     --parallel=1 \
                     --playwrightArgs="--max-failures=1 --reporter=list,github" \
                     --no-tui
-            - name: Verify and pull missing Docker images
-              id: docker-images
-              shell: bash
-              run: |
-                if docker compose config --images | sort -u | while read -r image; do
-                  docker image inspect "$image" > /dev/null 2>&1 || exit 1
-                done; then
-                  echo "cache-hit=true" >> "$GITHUB_OUTPUT"
-                  echo "Docker images: CACHED"
-                else
-                  echo "cache-hit=false" >> "$GITHUB_OUTPUT"
-                  echo "Docker images: NOT CACHED"
-                fi   
             - name: Summarize Playwright failures
               if: failure()
               env:
@@ -259,6 +254,7 @@ jobs:
         needs:
             - affected-test-projects
             - test-playwright-project
+            - warm-docker-cache
         if: always()
         runs-on: ubuntu-latest
         timeout-minutes: 5
@@ -267,6 +263,7 @@ jobs:
               env:
                   PROJECT_DISCOVERY_RESULT: ${{ needs.affected-test-projects.result }}
                   PROJECT_COUNT: ${{ needs.affected-test-projects.outputs.project-count }}
+                  CACHE_WARMING_RESULT: ${{ needs.warm-docker-cache.result }}
                   TEST_MATRIX_RESULT: ${{ needs.test-playwright-project.result }}
               run: |
                   set -euo pipefail
@@ -274,11 +271,14 @@ jobs:
                   echo "Project discovery: $PROJECT_DISCOVERY_RESULT"
                   echo "Selected projects: $PROJECT_COUNT"
                   echo "Playwright matrix: $TEST_MATRIX_RESULT"
+                  echo "Cache warming: $CACHE_WARMING_RESULT"
 
                   [[ "$PROJECT_DISCOVERY_RESULT" == "success" ]]
 
                   if [[ "$PROJECT_COUNT" == "0" ]]; then
+                    [[ "$CACHE_WARMING_RESULT" == "skipped" ]]
                     [[ "$TEST_MATRIX_RESULT" == "skipped" ]]
                   else
+                    [[ "$CACHE_WARMING_RESULT" == "success" ]]
                     [[ "$TEST_MATRIX_RESULT" == "success" ]]
                   fi

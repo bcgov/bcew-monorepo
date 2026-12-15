@@ -12,6 +12,8 @@ jobs:
     name: Warm Docker image cache
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    env:
+      NX_CACHE_DIRECTORY: ${{ github.workspace }}/.nx/cache
 
     steps:
       - uses: actions/checkout@v7
@@ -19,8 +21,19 @@ jobs:
         uses: ./.github/actions/setup
         with:
           install-composer: 'true'
+      # NX build caching
+      - name: Cache Nx builds
+        uses: actions/cache@v4
+        with:
+          path: .nx/cache
+          key: nx-build-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('pnpm-lock.yaml', 'nx.json') }}-${{ github.sha }}
+          restore-keys: |
+            nx-build-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('pnpm-lock.yaml', 'nx.json') }}-
 
-      # WordPress Docker Image Caching.
+      - name: Warm Nx build cache
+        run: |
+          pnpm nx run-many -t build --no-tui
+      # WordPress Docker Image Caching.  
       - name: Cache WordPress Docker images
         id: docker-wordpress-cache
         uses: actions/cache@v4
