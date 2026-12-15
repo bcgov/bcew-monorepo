@@ -6,14 +6,10 @@ runs:
   steps:
     - name: NX Build affected
       env:
-        BASE_SHA: ${{ github.event.pull_request.base.sha }}
-        HEAD_SHA: ${{ github.event.pull_request.head.sha }}
         NX_CACHE_DIRECTORY: ${{ github.workspace }}/.nx/cache
       shell: bash
       run: |
         pnpm nx affected \
-          --base="$BASE_SHA" \
-          --head="$HEAD_SHA" \
           -t build \
           --no-tui
     - name: Restore WordPress Docker cache

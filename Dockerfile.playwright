@@ -1,0 +1,7 @@
+FROM node:24-bookworm-slim
+
+ENV PLAYWRIGHT_BROWSERS_PATH=/home/node/.cache/ms-playwright
+
+# Install Chromium and its required system dependencies.
+RUN npx --yes playwright@1.61.1 install --with-deps --only-shell chromium \
+    && npm cache clean --force 
