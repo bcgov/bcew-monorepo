@@ -177,9 +177,9 @@ jobs:
                     --parallel=1 \
                     --playwrightArgs="--max-failures=1 --reporter=list,github" \
                     --no-tui
-            - name: Get all the docker images
-              run: |
-                docker image ls
+            - name: Update the WordPress Docker Cache
+              uses: ./.github/actions/wordpress-docker-cache-update
+ 
             - name: Summarize Playwright failures
               if: failure()
               env:

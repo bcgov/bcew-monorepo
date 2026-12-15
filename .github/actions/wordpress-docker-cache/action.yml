@@ -24,16 +24,9 @@ runs:
       shell: bash
       run: |
         set -euo pipefail
-
         echo "Cache miss: Pulling WordPress Docker images"
-
-        docker pull wordpress:cli-php7.4
-        docker pull wordpress:php7.4
         docker pull mariadb:lts
-
         docker save -o "$RUNNER_TEMP/docker-wordpress-images.tar" \
-          wordpress:cli-php7.4 \
-          wordpress:php7.4 \
           mariadb:lts
 
     - name: Save WordPress Docker cache
