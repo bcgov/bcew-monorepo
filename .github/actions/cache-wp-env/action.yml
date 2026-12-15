@@ -24,7 +24,7 @@ runs:
       uses: actions/cache/restore@v6.1.0
       with:
         path: ${{ runner.temp }}/wp-env-cache
-        key: wp-env-${{ runner.os }}-${{ runner.arch }}-${{ inputs.project }}
+        key: wp-env-${{ runner.os }}-${{ runner.arch }}-${{ inputs.project }}-${{ hashFiles('**/.wp-env.json') }}
         restore-keys: |
           wp-env-${{ runner.os }}-${{ runner.arch }}-${{ inputs.project }}-
 
@@ -33,4 +33,4 @@ runs:
       uses: actions/cache/save@v6.1.0
       with:
         path: ${{ runner.temp }}/wp-env-cache
-        key: wp-env-${{ runner.os }}-${{ runner.arch }}-${{ inputs.project }}
+        key: wp-env-${{ runner.os }}-${{ runner.arch }}-${{ inputs.project }}-${{ hashFiles('**/.wp-env.json') }}
