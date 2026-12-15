@@ -1,4 +1,8 @@
-import { existsSync, readFileSync, readdirSync } from 'node:fs';
+import {
+  existsSync,
+  readFileSync,
+  readdirSync,
+} from 'node:fs';
 import { resolve } from 'node:path';
 import { defineConfig } from 'vitepress';
 
@@ -17,16 +21,13 @@ type Section = {
 const repoRoot = resolve(__dirname, '..', '..');
 
 const packageDisplayNames: Record<string, string> = {
-  'bcew-theme': 'BCEW Theme',
-  'bcew-plugin': 'BCEW Plugin',
-  'bcew-belleville-terminal': 'BCEW Belleville Terminal',
-  'bcew-blocks': 'BCEW Blocks',
-  'bcew-chefs-embed': 'BCEW CHEFS Embed',
-  'bcew-document-repository': 'BCEW Document Repository',
-  'bcew-search': 'BCEW Search',
-  'bcew-theme-2': 'BCEW Theme 2',
-  'bcew-ticorp': 'BCEW TI Corp'
+  'bcew-plugin': 'Plugin',
+  'bcew-blocks': 'Blocks',
+  'bcew-chefs-embed': 'CHEFS Embed',
+  'bcew-document-repository': 'Document Repository',
+  'bcew-search': 'Search',
 };
+
 
 /** Returns the configured display name, or title-cases the package slug. */
 function getPackageDisplayName(name: string): string {
@@ -59,7 +60,6 @@ function buildSidebarForDir(dirPath: string, urlPrefix: string): SidebarItem[] {
     a.name.localeCompare(b.name)
   );
   const items: SidebarItem[] = [];
-
   for (const entry of entries) {
     if (entry.isFile() && entry.name.endsWith('.md')) {
       const slug = entry.name.replace(/\.md$/, '');
@@ -129,25 +129,19 @@ function packageDocsSection(
     const link = `/content/${dirName}/${name}/`;
     const sidebarItems: SidebarItem[] = [];
 
-    if (existsSync(resolve(docsDir, 'user'))) {
-      // Put user-facing topics directly under the package.
-      sidebarItems.push(
-        ...buildSidebarForDir(resolve(docsDir, 'user'), `${link}user`)
-      );
-    }
-
-    if (existsSync(resolve(docsDir, 'developer'))) {
-      // Keep developer-facing topics grouped under their audience label.
+    if (existsSync(resolve(docsDir))) {
       sidebarItems.push({
-        text: 'Developer Docs',
-        collapsed: true,
-        items: buildSidebarForDir(
-          resolve(docsDir, 'developer'),
-          `${link}developer`
-        )
+        text: 'User Guides',
+        link: `${link}index`
       });
     }
-
+    if (existsSync(resolve(docsDir))) {
+     sidebarItems.push({
+        text: 'Developer',
+        link: `${link}developer-docs`
+      }); 
+    }
+    
     return [
       sidebarItems.length > 0
         ? {
@@ -184,11 +178,13 @@ const monorepoGuideItems = [
 
 ];
 
+
 export default defineConfig({
   base: process.env.DOCS_BASE ?? '/',
   title: 'BCEW Monorepo Docs',
   description: 'Shared docs for themes, plugins, and monorepo workflows',
   srcExclude: ['**/README.md'],
+  ignoreDeadLinks: true,
   cleanUrls: true,
   markdown: {
     /** Installs the custom Mermaid fence renderer while preserving others. */

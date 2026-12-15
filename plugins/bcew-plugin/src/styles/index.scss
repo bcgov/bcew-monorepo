@@ -1,2 +1,14 @@
 @use "./content-security-policy";
 @use "./skip-navigation";
+@use "@bcgov/design-tokens/scss/variables";
+
+:root {
+    
+    --bcew-plugin-icons-color-primary: #{variables.$icons-color-primary};
+    --bcew-plugin-icons-color-info: #{variables.$icons-color-info};
+    --bcew-plugin-icons-color-success: #{variables.$icons-color-success};
+    --bcew-plugin-icons-color-danger: #{variables.$icons-color-danger};
+    --bcew-plugin-icons-color-warning: #{variables.$icons-color-warning};
+    --bcew-plugin-surface-color-secondary-default: #{variables.$surface-color-secondary-default}
+
+}

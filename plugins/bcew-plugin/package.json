@@ -24,6 +24,7 @@
     },
     "main": "src/index.js",
     "dependencies": {
+        "@bcgov/design-tokens": "catalog:",
         "@wordpress/api-fetch": "catalog:",
         "@wordpress/block-editor": "catalog:",
         "@wordpress/blocks": "catalog:",
@@ -34,6 +35,7 @@
         "@wordpress/element": "catalog:",
         "@wordpress/i18n": "catalog:",
         "@wordpress/plugins": "catalog:"
+        
     },
     "devDependencies": {
         "@bcew-monorepo/e2e": "workspace:*",
