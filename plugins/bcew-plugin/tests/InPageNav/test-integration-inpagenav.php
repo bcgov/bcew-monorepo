@@ -15,8 +15,6 @@
 
 namespace Bcew\Plugin\Tests\InPageNav;
 
-
-
 /**
  * InPageNav Test Class
  *
