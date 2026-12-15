@@ -24,6 +24,19 @@ runs:
         cache_dependency_path: pnpm-lock.yaml
         run_install: |
           - args: [--frozen-lockfile, --ignore-scripts]
+    - name: NX Build affected
+      env:
+        BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        NX_CACHE_DIRECTORY: ${{ github.workspace }}/.nx/cache
+      shell: bas
+      run: |
+          pnpm nx affected \
+            --base="$BASE_SHA" \
+            --head="$HEAD_SHA" \
+            -t build \
+            --no-tui
+
 
     - name: Locate Composer cache
       if: inputs.install-composer == 'true'
