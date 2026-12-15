@@ -18,6 +18,8 @@ jobs:
         outputs:
             projects: ${{ steps.projects.outputs.projects }}
             project-count: ${{ steps.projects.outputs.project-count }}
+        env:
+          NX_CACHE_DIRECTORY: ${{ github.workspace }}/.nx/cache
         steps:
             - uses: actions/checkout@v7
               with:
@@ -147,6 +149,8 @@ jobs:
         if: needs.affected-test-projects.outputs.project-count != '0'
         runs-on: ubuntu-latest
         timeout-minutes: 25
+        env:
+          NX_CACHE_DIRECTORY: ${{ github.workspace }}/.nx/cache
         strategy:
             fail-fast: false
             matrix:

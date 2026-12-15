@@ -7,8 +7,10 @@ inputs:
     required: false
     default: 'false'
 
+
 runs:
   using: composite
+  
   steps:
     - name: Setup Node.js 24
       uses: actions/setup-node@v7.1.0
@@ -16,6 +18,8 @@ runs:
         node-version: 24
 
     - name: Install pnpm dependencies
+      env:
+        NX_CACHE_DIRECTORY: ${{ github.workspace }}/.nx/cache
       uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
       with:
         version: 10
