@@ -15,6 +15,10 @@ jobs:
 
     steps:
       - uses: actions/checkout@v7
+      - name: Setup and warm dependency caches
+        uses: ./.github/actions/setup
+        with:
+          install-composer: 'true'
 
       # WordPress Docker Image Caching.
       - name: Cache WordPress Docker images
