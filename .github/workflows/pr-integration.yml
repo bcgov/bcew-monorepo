@@ -52,7 +52,8 @@ jobs:
                   pnpm nx run-many \
                     -t test-integration \
                     --no-tui
-
+            - name: Update the WordPress Docker Cache
+              uses: ./.github/actions/wordpress-docker-cache-update
             # PHPUnit runs in wp-env, so Clover paths use
             # /var/www/html/wp-content/... Rewrite them to repository-relative
             # paths that SonarQube can match.
