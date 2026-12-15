@@ -18,8 +18,6 @@ runs:
         node-version: 24
 
     - name: Install pnpm dependencies
-      env:
-        NX_CACHE_DIRECTORY: ${{ github.workspace }}/.nx/cache
       uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
       with:
         version: 10
