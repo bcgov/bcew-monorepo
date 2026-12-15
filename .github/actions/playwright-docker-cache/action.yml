@@ -9,7 +9,7 @@ runs:
         uses: actions/cache@v4
         with:
           path: ${{ runner.temp }}/docker-playwright-images.tar
-          key: docker-v4-${{ runner.os }}-${{ runner.arch }}-playwright-${{ hashFiles('docker-compose.yml') }}
+          key: docker-v3-${{ runner.os }}-${{ runner.arch }}-playwright-${{ hashFiles('docker-compose.yml', 'Dockerfile.playwright', 'pnpm-lock.yaml', 'pnpm-workspace.yaml', '**/package.json') }}
       - name: Pull Playwright Docker images
         shell: bash
         env:
@@ -23,7 +23,7 @@ runs:
           else
             echo "Cache miss: Pulling Playwright Docker images"
 
-            docker compose pull playwright
+            docker compose build playwright
 
             docker save -o "$RUNNER_TEMP/docker-playwright-images.tar" \
               "$PLAYWRIGHT_IMAGE"
