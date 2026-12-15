@@ -18,6 +18,7 @@ class PluginBootstrapTest extends \WP_UnitTestCase {
 	 */
 	public function test_saved_forms_rest_route_is_not_registered() {
 		do_action( 'rest_api_init' );
+
 		$routes = rest_get_server()->get_routes();
 
 		$this->assertArrayNotHasKey( '/bcew-chefs-embed/v1/forms', $routes );
