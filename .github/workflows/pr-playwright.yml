@@ -164,14 +164,8 @@ jobs:
               with:
                   install-composer: 'true'
 
-            #- name: Restore or Create Maria Docker Image caches
-            #  uses: ./.github/actions/cache-docker-mariadb
             - name: Restore or Create Playwright Docker image caches
               uses: ./.github/actions/cache-docker-playwright
-            # - name: Restore WP-ENV cache if exists
-            #   uses: ./.github/actions/cache-docker-wp-env-restore
-            #   with: 
-            #     project: ${{ matrix.project }}
             - name: Restore project wp-env cache
               id: wp-env-cache
               uses: ./.github/actions/cache-wp-env
