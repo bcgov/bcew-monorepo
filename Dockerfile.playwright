@@ -1,13 +1,7 @@
-FROM node:24-bookworm-slim@sha256:115c0283a4266dd3efe6c0cd3841738842d8fd66fb8b4fd2eebbaee2ff7d27b8
+FROM node:24-bookworm-slim
 
 ENV PLAYWRIGHT_BROWSERS_PATH=/home/node/.cache/ms-playwright
 
-# Install a pinned Playwright CLI without executing package lifecycle scripts.
-RUN npm install --global --ignore-scripts --no-audit --no-fund playwright@1.61.1 \
-    && playwright install --with-deps --only-shell chromium \
-    && npm cache clean --force \
-    && chown -R node:node /home/node/.cache
-
-#USER node
-
-WORKDIR /workspace
+# Install Chromium and its required system dependencies.
+RUN npx --yes playwright@1.61.1 install --with-deps --only-shell chromium \
+    && npm cache clean --force 
