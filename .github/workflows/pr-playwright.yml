@@ -158,7 +158,7 @@ jobs:
                 project: ${{ fromJSON(needs.affected-test-projects.outputs.projects) }}
         steps:
             - uses: actions/checkout@v7
-            - name: Configure wp-env home
+            - name: Configure wp-env home environment variable
               run: echo "WP_ENV_HOME=$RUNNER_TEMP/wp-env-cache" >> "$GITHUB_ENV"
             - uses: ./.github/actions/setup
               with:
