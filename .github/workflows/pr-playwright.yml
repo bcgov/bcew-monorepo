@@ -161,7 +161,7 @@ jobs:
             - name: Restore or create WordPress Docker image caches
               uses: ./.github/actions/wordpress-docker-cache
             - name: Restore or create Playwright Docker image caches
-              uses: ./.github/actions/wordpress-docker-cache
+              uses: ./.github/actions/playwright-docker-cache
 
             - name: Run E2E, accessibility, and screenshot tests
               env:
