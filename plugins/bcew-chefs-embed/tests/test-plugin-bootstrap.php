@@ -7,12 +7,13 @@
 
 namespace Bcew\ChefsEmbed\Test;
 
-
-
 /**
  * CHEFS plugin bootstrap behavior.
  */
 class PluginBootstrapTest extends \WP_UnitTestCase {
+
+
+
 	/**
 	 * The plugin no longer registers a saved-form REST route.
 	 *
