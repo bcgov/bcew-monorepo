@@ -25,15 +25,16 @@ jobs:
             - uses: actions/checkout@v7
               with:
                   fetch-depth: 0
-
+            - name: Configure wp-env home
+              run: echo "WP_ENV_HOME=$RUNNER_TEMP/wp-env-cache" >> "$GITHUB_ENV"
             - uses: ./.github/actions/setup
               with:
                   install-composer: 'true'
-            - name: Restore or Create Maria Docker Image caches
-              uses: ./.github/actions/cache-docker-mariadb
-            - name: Restore WP-ENV cache if exists
-              uses: ./.github/actions/cache-docker-wp-env-restore
-              with: 
+            - name: Restore project wp-env cache
+              id: wp-env-cache
+              uses: ./.github/actions/cache-wp-env
+              with:
+                operation: restore
                 project: ${{ matrix.project }}
   
             - name: Run affected PHP integration tests
@@ -56,9 +57,13 @@ jobs:
                   pnpm nx run-many \
                     -t test-integration \
                     --no-tui
-            - name: Save WP-ENV cache if Not exists
-              uses: ./.github/actions/cache-docker-wp-env-save
-              with: 
+            - name: Save project wp-env cache
+              if: |
+                steps.wp-env-cache.outputs.cache-hit != 'true' &&
+                success()
+              uses: ./.github/actions/cache-wp-env
+              with:
+                operation: save
                 project: ${{ matrix.project }}
             # PHPUnit runs in wp-env, so Clover paths use
             # /var/www/html/wp-content/... Rewrite them to repository-relative
