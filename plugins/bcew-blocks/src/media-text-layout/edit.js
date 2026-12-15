@@ -187,7 +187,7 @@ const Edit = ( { attributes, setAttributes, clientId } ) => {
                 { ! isInsideCards && (
                     <PanelBody
                         title={ __( 'Style', 'bcew-blocks' ) }
-                        initialOpen={ true }
+                        initialOpen={ false }
                     >
                         <ToggleControl
                             __nextHasNoMarginBottom
@@ -206,7 +206,7 @@ const Edit = ( { attributes, setAttributes, clientId } ) => {
                 { ! isInsideCards && (
                     <PanelBody
                         title={ __( 'Content', 'bcew-blocks' ) }
-                        initialOpen={ true }
+                        initialOpen={ false }
                     >
                         <ToggleControl
                             __nextHasNoMarginBottom
