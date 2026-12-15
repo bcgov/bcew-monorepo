@@ -31,4 +31,4 @@ runs:
       uses: actions/cache/save@v6.1.0
       with:
         path: ${{ runner.temp }}/docker-wordpress-images.tar
-        key: docker-wp-env-${{ runner.os }}-${{ runner.arch }}-${{ github.run_id }}-${{ github.run_attempt }}
+        key: docker-v1-${{ runner.os }}-${{ runner.arch }}-wordpress-cli-php7.4-wordpress-php7.4-mariadb-lts
