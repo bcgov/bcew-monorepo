@@ -240,10 +240,6 @@ jobs:
                   if-no-files-found: warn
                   retention-days: 7
 
-            - name: Stop test containers
-              if: always()
-              run: docker compose down --volumes --remove-orphans
-
     check-playwright-results:
         name: Check Playwright results
         needs:
