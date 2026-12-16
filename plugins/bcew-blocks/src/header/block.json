@@ -23,6 +23,7 @@
         }
     },
     "supports": {
+        "inserter": false,
         "html": false,
         "color": {
             "text": true,
