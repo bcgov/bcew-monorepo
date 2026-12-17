@@ -158,21 +158,12 @@ jobs:
                 project: ${{ fromJSON(needs.affected-test-projects.outputs.projects) }}
         steps:
             - uses: actions/checkout@v7
-            - name: Configure wp-env home environment variable
-              run: echo "WP_ENV_HOME=$RUNNER_TEMP/wp-env-cache" >> "$GITHUB_ENV"
             - uses: ./.github/actions/setup
               with:
                   install-composer: 'true'
 
             - name: Restore or Create Playwright Docker image caches
               uses: ./.github/actions/cache-docker-playwright
-            - name: Restore project wp-env cache
-              id: wp-env-cache
-              uses: ./.github/actions/cache-wp-env
-              with:
-                operation: restore
-                project: ${{ matrix.project }}  
-
 
             - name: Run E2E, accessibility, and screenshot tests
               env:
@@ -184,15 +175,6 @@ jobs:
                     --parallel=1 \
                     --playwrightArgs="--max-failures=1 --reporter=list,github" \
                     --no-tui
-            
-            - name: Save project wp-env cache
-              if: |
-                steps.wp-env-cache.outputs.cache-hit != 'true' &&
-                success()
-              uses: ./.github/actions/cache-wp-env
-              with:
-                operation: save
-                project: ${{ matrix.project }}
  
             - name: Summarize Playwright failures
               if: failure()

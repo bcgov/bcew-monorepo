@@ -25,18 +25,9 @@ jobs:
             - uses: actions/checkout@v7
               with:
                   fetch-depth: 0
-            - name: Configure wp-env home environment variable
-              run: echo "WP_ENV_HOME=$RUNNER_TEMP/wp-env-cache" >> "$GITHUB_ENV"
             - uses: ./.github/actions/setup
               with:
                   install-composer: 'true'
-            - name: Restore project wp-env cache
-              id: wp-env-cache
-              uses: ./.github/actions/cache-wp-env
-              with:
-                operation: restore
-                project: ${{ matrix.project }}
-  
             - name: Run affected PHP integration tests
               if: github.event_name == 'pull_request'
               env:
@@ -55,14 +46,6 @@ jobs:
                   pnpm nx run-many \
                     -t test-integration \
                     --no-tui
-            - name: Save project wp-env cache
-              if: |
-                steps.wp-env-cache.outputs.cache-hit != 'true' &&
-                success()
-              uses: ./.github/actions/cache-wp-env
-              with:
-                operation: save
-                project: ${{ matrix.project }}
             # PHPUnit runs in wp-env, so Clover paths use
             # /var/www/html/wp-content/... Rewrite them to repository-relative
             # paths that SonarQube can match.
