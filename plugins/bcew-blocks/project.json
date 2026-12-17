@@ -21,8 +21,10 @@
         "wp-env-clean-test": {},
         "start-playwright": {},
         "test-e2e": {},
+        "test-e2e-docker": {},
+        "test-screenshot": {},
         "test-screenshot-generate": {}
     },
-    "implicitDependencies": ["packages/phpunit-config/"],
+    "implicitDependencies": ["packages/phpunit-config/", "bcew-search"],
     "tags": ["type:wp-plugin"]
 }

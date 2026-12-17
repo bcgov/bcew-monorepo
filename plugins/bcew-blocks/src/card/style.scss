@@ -1,11 +1,9 @@
 .bcew-blocks-card {
-    min-width: 0;
     max-width: 100%;
     box-sizing: border-box;
 }
 
 .bcew-blocks-card__content {
-    min-width: 0;
     max-width: 100%;
 }
 
@@ -15,4 +13,12 @@
 
 .bcew-blocks-card__content > *:last-child {
     margin-bottom: 0;
+}
+
+.wp-block-bcew-blocks-cards.has-box-shadow {
+
+    .wp-block-bcew-blocks-icon-text-block.bcgov-wp-blocks-icon-text-block {
+            padding-left: var(--bcgov-icon-text-card-padding);
+            padding-right: var(--bcgov-icon-text-card-padding);
+    }
 }
