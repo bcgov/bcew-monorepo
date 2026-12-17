@@ -9,6 +9,7 @@ inputs:
 
 runs:
   using: composite
+  
   steps:
     - name: Setup Node.js 24
       uses: actions/setup-node@v7.1.0
@@ -23,7 +24,6 @@ runs:
         cache_dependency_path: pnpm-lock.yaml
         run_install: |
           - args: [--frozen-lockfile, --ignore-scripts]
-
     - name: Locate Composer cache
       if: inputs.install-composer == 'true'
       id: composer-cache
@@ -35,11 +35,11 @@ runs:
       uses: actions/cache@v6.1.0
       with:
         path: ${{ steps.composer-cache.outputs.path }}
-        key: ${{ runner.os }}-composer-${{ hashFiles('composer.lock') }}
+        key: ${{ runner.os }}-${{ runner.arch }}-composer-${{ hashFiles('composer.lock') }}
         restore-keys: |
-          ${{ runner.os }}-composer-
+          ${{ runner.os }}-${{ runner.arch }}-composer-
 
     - name: Install Composer dependencies
       if: inputs.install-composer == 'true'
       shell: bash
-      run: composer install --no-interaction --prefer-dist
+      run: composer install --no-interaction --prefer-dist --no-progress

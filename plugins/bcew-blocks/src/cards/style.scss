@@ -1,4 +1,4 @@
-@import './cards-layout';
+@use './cards-layout';
 
 /* Direct child selectors for card slots (frontend block wrapper + editor chrome). */
 $cards-slot-child: ':is(.bcew-blocks-card, .wp-block-bcew-blocks-card, .block-editor-block-list__block)';
