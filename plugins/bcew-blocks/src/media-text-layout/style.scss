@@ -2,10 +2,9 @@
     isolation: isolate;
     display: flex;
     position: relative;
-    max-width: 70rem;
+    max-width: 100%;
     min-width: 43.125rem;
     overflow: hidden;
-    background: var(--dswp-surface-color-background-white);
 
     /* Elements */
     .wp-block-image {
@@ -25,8 +24,11 @@
 
     .media-text-content {
         flex: 0 0 var(--ratio-content);
-        padding: 1.5rem 1rem;
         order: 1;
+
+        > div {
+            padding: 1.5rem 1rem;
+        }
 
         .wp-block-buttons {
             justify-content: flex-start;
@@ -66,7 +68,34 @@
             height: 200px;
         }
     }
+    // All required to do some basic hygiene to remove spaces of forgotten components
+    :empty {
+        margin: 0;
+        padding: 0;
+    }
+
+    ul:has(> li:only-child:empty) {
+        display: none;
+        margin: 0;
+        padding: 0;
+    }
+    // Removes any block gap on the first element
+
 }
+// Used for removing first child, except on a card with image/text, as the image will always be the first.
+div:not(.bcew-blocks-card__content) >{
+
+    .wp-block-bcew-blocks-media-text-layout >{
+
+        .layout-shell {
+
+            :first-child {
+                margin-block-start: 0;
+            }
+        }
+    }
+}
+
 
 .wp-block-bcew-blocks-media-text-layout {
     --bcew-media-text-shadow:
@@ -77,3 +106,4 @@
         box-shadow: var(--bcew-media-text-shadow);
     }
 }
+

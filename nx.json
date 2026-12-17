@@ -74,14 +74,14 @@
             "options": {
                 "command": "docker exec playwright sh -c \"cd {projectRoot} && npx wp-scripts test-playwright --project=e2e {args.playwrightArgs}\""
             },
-            "dependsOn": ["start-playwright","wp-env-start-test"]
+            "dependsOn": ["start-playwright", "wp-env-start-test"]
         },
         "test-screenshot": {
             "executor": "nx:run-commands",
             "options": {
                 "command": "docker exec playwright sh -c \"cd {projectRoot} && npx wp-scripts test-playwright --project=screenshot --update-snapshots none {args.playwrightArgs}\""
             },
-            "dependsOn": ["wp-env-start-test"]
+            "dependsOn": ["start-playwright", "wp-env-start-test"]
         },
         "test-screenshot-generate": {
             "executor": "nx:run-commands",

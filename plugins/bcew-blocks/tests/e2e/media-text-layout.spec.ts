@@ -32,7 +32,7 @@ const WIDTH_CONSTRAINTS = {
     mobileMin: 328,
     mobileMax: 689,
     desktopMin: 690,
-    desktopMax: 1120,
+    desktopMax: '100%',
 };
 
 // Locator helpers.
@@ -150,7 +150,7 @@ const getShellMetrics = async (
     shell: Locator
 ): Promise< {
     minWidthPx: number;
-    maxWidthPx: number;
+    maxWidth: string;
     renderedWidthPx: number;
 } > => {
     return shell.evaluate( ( element: Element ) => {
@@ -158,7 +158,7 @@ const getShellMetrics = async (
 
         return {
             minWidthPx: parseFloat( computed.minWidth ),
-            maxWidthPx: parseFloat( computed.maxWidth ),
+            maxWidth: computed.maxWidth,
             renderedWidthPx: element.getBoundingClientRect().width,
         };
     } );
@@ -249,12 +249,11 @@ test.describe( 'media-text-layout block', () => {
                 // Then validate desktop constraints.
                 await previewPage.setViewportSize( VIEWPORTS.desktop );
 
-                const { minWidthPx, maxWidthPx, renderedWidthPx } =
+                const { minWidthPx, maxWidth, renderedWidthPx } =
                     await getShellMetrics( shell );
 
                 expect( minWidthPx ).toBe( WIDTH_CONSTRAINTS.desktopMin );
-                expect( maxWidthPx ).toBe( WIDTH_CONSTRAINTS.desktopMax );
-                expect( renderedWidthPx ).toBeLessThanOrEqual( maxWidthPx );
+                expect( maxWidth ).toBe( WIDTH_CONSTRAINTS.desktopMax );
                 expect( renderedWidthPx ).toBeGreaterThanOrEqual( minWidthPx );
             }
         );
