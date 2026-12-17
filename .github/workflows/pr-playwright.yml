@@ -8,6 +8,7 @@ permissions:
 
 env:
     NX_DEFAULT_OUTPUT_STYLE: static
+    NX_CACHE_DIRECTORY: ${{ github.workspace }}/.nx/cache
 
 jobs:
     affected-test-projects:
@@ -17,11 +18,13 @@ jobs:
         outputs:
             projects: ${{ steps.projects.outputs.projects }}
             project-count: ${{ steps.projects.outputs.project-count }}
+        env:
+          NX_CACHE_DIRECTORY: ${{ github.workspace }}/.nx/cache
         steps:
             - uses: actions/checkout@v7
               with:
                   fetch-depth: 0
-
+            
             - uses: ./.github/actions/setup
 
             - name: Find affected pull request projects
@@ -137,31 +140,30 @@ jobs:
                     fi
                   } >> "$GITHUB_STEP_SUMMARY"
 
+
+
     test-playwright-project:
         name: Test Playwright (${{ matrix.project }})
         needs:
             - affected-test-projects
+
         if: needs.affected-test-projects.outputs.project-count != '0'
         runs-on: ubuntu-latest
         timeout-minutes: 25
+        env:
+          NX_CACHE_DIRECTORY: ${{ github.workspace }}/.nx/cache
         strategy:
             fail-fast: false
             matrix:
                 project: ${{ fromJSON(needs.affected-test-projects.outputs.projects) }}
         steps:
             - uses: actions/checkout@v7
-
             - uses: ./.github/actions/setup
               with:
                   install-composer: 'true'
-            - name: Start Playwright container
-              run: |
-                  set -euo pipefail
 
-                  docker compose up \
-                    --detach \
-                    --wait \
-                    playwright
+            - name: Restore or Create Playwright Docker image caches
+              uses: ./.github/actions/cache-docker-playwright
 
             - name: Run E2E, accessibility, and screenshot tests
               env:
@@ -173,7 +175,7 @@ jobs:
                     --parallel=1 \
                     --playwrightArgs="--max-failures=1 --reporter=list,github" \
                     --no-tui
-
+ 
             - name: Summarize Playwright failures
               if: failure()
               env:
@@ -219,10 +221,6 @@ jobs:
                       themes/*/artifacts/test-results/
                   if-no-files-found: warn
                   retention-days: 7
-
-            - name: Stop test containers
-              if: always()
-              run: docker compose down --volumes --remove-orphans
 
     check-playwright-results:
         name: Check Playwright results
