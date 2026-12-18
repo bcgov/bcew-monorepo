@@ -40,7 +40,7 @@
   },
   "devDependencies": {
     "@nx/playwright": "23.3.0",
-    "nx": "23.0.2"
+    "nx": "24.0.6"
   },
   "peerDependencies": {
     "@swc-node/register": "catalog:",
