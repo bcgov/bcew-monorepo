@@ -1,15 +1,24 @@
 # Developer docs
 
-This guide covers local development and the block reference for the `bcew-blocks` plugin.
 
-## Topics
+## Icon
 
-- [Plugin overview](./developer/plugin-overview)
-- [Local development](./developer/local-development)
-- [Block reference](./developer/block-reference)
+- Block name: `bcew-blocks/icon`
+- Category: `media`
 
-## Related documentation
+Attributes:
 
-For content-authoring instructions, see [User docs](./user-docs).
+- `iconId` (`string`): selected icon identifier
+- `iconSize` (`string`, default `medium`): display size
+- `isDecorative` (`boolean`, default `false`): whether assistive tech should ignore the icon
+- `accessibleName` (`string`): accessible text label when icon is not decorative
 
-For the plugin overview, see [Plugin overview](./index).
+## Media & Text Layout
+
+- Block name: `bcew-blocks/media-text-layout`
+- Category: `media`
+
+Attributes:
+
+- `imageId` (`number`): selected media library image ID
+- `imagePosition` (`string`, default `left`): media placement relative to text
