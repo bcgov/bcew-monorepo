@@ -249,6 +249,29 @@
                     "reference": "f2a8d46f83cd3d2885ea77389849267768f416e9",
                     "shasum": "4e68b1057dddf534d2db7563a4512c1798c3e656"
                 }
+            },
+            "1.2.1": {
+                "name": "bcgov-plugin/bcew-document-repository",
+                "description": "BCEW Document Repository",
+                "type": "wordpress-plugin",
+                "license": "Apache-2.0",
+                "autoload": {
+                    "psr-4": {
+                        "Bcew\\DocumentRepository\\": "src/"
+                    }
+                },
+                "autoload-dev": {
+                    "psr-4": {
+                        "Bcew\\DocumentRepository\\Tests\\": "tests/"
+                    }
+                },
+                "version": "1.2.1",
+                "dist": {
+                    "url": "https://github.com/bcgov/bcew-monorepo/releases/download/bcew-document-repository/v1.2.1/bcew-document-repository-8b6450e744726a606ff288b0f8528622d25865ad.zip",
+                    "type": "zip",
+                    "reference": "8b6450e744726a606ff288b0f8528622d25865ad",
+                    "shasum": "4c1c6168d4933c29751ad01c0c73da3bf959fef7"
+                }
             }
         },
         "bcgov-plugin/bcew-plugin": {
