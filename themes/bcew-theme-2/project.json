@@ -12,6 +12,6 @@
     },
     "targets": {
     },
-    "implicitDependencies": ["packages/phpunit-config/"],
+    "implicitDependencies": ["phpunit-config"],
     "tags": ["type:wp-theme"]
 }

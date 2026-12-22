@@ -28,6 +28,6 @@
         "test-screenshot": {},
         "test-screenshot-generate": {}
     },
-    "implicitDependencies": ["packages/phpunit-config/"],
+    "implicitDependencies": ["phpunit-config"],
     "tags": ["type:wp-theme"]
 }
