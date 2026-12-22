@@ -1,0 +1,1 @@
+import{at as e,it as t,n,vt as r}from"./chunks/framework.JjkPW88F.js";var i=JSON.parse(`{"title":"Frequently asked questions","description":"","frontmatter":{},"headers":[],"relativePath":"faq.md","filePath":"faq.md"}`),a={name:`faq.md`};function o(n,i,a,o,s,c){return r(),t(`div`,null,[...i[0]||=[e("",111)]])}var s=n(a,[[`render`,o]]);export{i as __pageData,s as default};
