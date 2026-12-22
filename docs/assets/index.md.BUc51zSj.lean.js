@@ -1,1 +1,0 @@
-import{at as e,it as t,n,vt as r}from"./chunks/framework.JjkPW88F.js";var i=JSON.parse(`{"title":"BCEW Monorepo Documentation","description":"","frontmatter":{},"headers":[],"relativePath":"index.md","filePath":"index.md"}`),a={name:`index.md`};function o(n,i,a,o,s,c){return r(),t(`div`,null,[...i[0]||=[e("",4)]])}var s=n(a,[[`render`,o]]);export{i as __pageData,s as default};
