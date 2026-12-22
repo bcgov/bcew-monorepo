@@ -109,8 +109,8 @@ catalogs:
       specifier: ^10.1.0
       version: 10.1.0
     eslint-plugin-playwright:
-      specifier: ^2.12.2
-      version: 2.12.2
+      specifier: ^2.12.3
+      version: 2.12.3
     eslint-plugin-prefer-arrow:
       specifier: ^1.2.3
       version: 1.2.3
@@ -193,7 +193,7 @@ importers:
         version: 10.1.0
       eslint-plugin-playwright:
         specifier: 'catalog:'
-        version: 2.12.2(eslint@10.4.0(supports-color@11.0.0))
+        version: 2.12.3(eslint@10.4.0(supports-color@11.0.0))
       eslint-plugin-prefer-arrow:
         specifier: 'catalog:'
         version: 1.2.3(eslint@10.4.0(supports-color@11.0.0))
@@ -6917,8 +6917,8 @@ packages:
       eslint-plugin-jest:
         optional: true
 
-  eslint-plugin-playwright@2.12.2:
-    resolution: {integrity: sha512-sYRCyAEACD3URVoFTfldZcvZNdlJ1r5414gilOTsDCu26PY7l4dUl/3o9ohIEltZgaDS1VXD1mG5xU1KlIGJSw==}
+  eslint-plugin-playwright@2.12.3:
+    resolution: {integrity: sha512-aMDg5uFL7NMf1Ej4xVI9NdJGcS1dbOpPJ/OgkjAnuJI0IgW0hYjV7o2S/mC1Ob5hBw5Bz7qOz5FoUiz6OF//nA==}
     engines: {node: '>=16.9.0'}
     peerDependencies:
       eslint: '>=8.40.0'
@@ -21299,7 +21299,7 @@ snapshots:
     optionalDependencies:
       eslint-plugin-jest: 27.9.0(@typescript-eslint/eslint-plugin@6.21.0(@typescript-eslint/parser@6.21.0(eslint@8.57.1(supports-color@11.0.0))(supports-color@11.0.0)(typescript@5.3.3))(eslint@8.57.1(supports-color@11.0.0))(supports-color@11.0.0)(typescript@5.3.3))(eslint@8.57.1(supports-color@11.0.0))(jest@29.7.0(@types/node@26.6.12)(babel-plugin-macros@3.1.0)(supports-color@11.0.0))(supports-color@11.0.0)(typescript@5.3.3)
 
-  eslint-plugin-playwright@2.12.2(eslint@10.4.0(supports-color@11.0.0)):
+  eslint-plugin-playwright@2.12.3(eslint@10.4.0(supports-color@11.0.0)):
     dependencies:
       eslint: 10.4.0(supports-color@11.0.0)
       globals: 17.14.0
