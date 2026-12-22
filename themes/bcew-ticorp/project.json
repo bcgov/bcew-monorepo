@@ -23,7 +23,7 @@
         "test-screenshot-generate": {}
     },
     "implicitDependencies": [
-        "packages/phpunit-config/",
+        "phpunit-config",
         "bcew-theme"
     ],
     "tags": ["type:wp-theme"]

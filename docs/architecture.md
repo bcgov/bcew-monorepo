@@ -75,6 +75,10 @@ Use `implicitDependencies` when a project depends on another monorepo project bu
 
 These relationships ensure that changes to a shared project mark its dependants as affected.
 
+For example, most projects use the shared `packages/phpunit-config` package in order to configure phpunit tests. If that package is changed, it should cause all the projects that use it to be affected, but because it is a composer, not an npm dependency, Nx is not able to infer that those projects are affected. The way to handle this situation is to add the `phpunit-config` project to each project's `project.json` `implicitDependencies` array.
+
+As another example, if a theme's `.wp-env.json` configuration includes a plugin from the monorepo, the theme should also be considered affected when that plugin is changed. Similarly to the above example, Nx can't infer that relationship as it's not an npm dependency, so it must be added to `implicitDependencies`.
+
 ### WordPress runtime dependencies
 
 WordPress dependencies must also be represented in the files used by the relevant tools.
