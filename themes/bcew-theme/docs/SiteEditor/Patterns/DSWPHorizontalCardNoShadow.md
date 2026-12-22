@@ -10,7 +10,7 @@ Each pattern consists of several blocks. Only adjust the content and color block
 
 ## Pattern Components
 
-![Pattern Components](../../../images/patterns/dswp-horizontal-card-no-shadow/a.png)
+![Pattern Components](../../images/patterns/dswp-horizontal-card-no-shadow/a.png)
 
 The pattern consists of:
 
@@ -29,18 +29,18 @@ The pattern consists of:
    - Click to edit the H2 heading
    - Maintains bold styling
    - Dark font color
-![Heading editing](../../../images/patterns/dswp-horizontal-card-no-shadow/b.gif)
+![Heading editing](../../images/patterns/dswp-horizontal-card-no-shadow/b.gif)
 
 2. **Subheading:**
    - Click to edit the H5 subheading
    - Maintains consistent styling
-![Subheading editing](../../../images/patterns/dswp-horizontal-card-no-shadow/c.gif)
+![Subheading editing](../../images/patterns/dswp-horizontal-card-no-shadow/c.gif)
 
 3. **Link List:**
    - Click to edit list items
    - Update link URLs
    - Add or remove items as needed
-![List editing](../../../images/patterns/dswp-horizontal-card-no-shadow/d.gif)
+![List editing](../../images/patterns/dswp-horizontal-card-no-shadow/d.gif)
 
 ### Image Replacement
 
@@ -48,14 +48,14 @@ The pattern consists of:
 2. Click "Replace"
 3. Upload or choose a new image
 4. Image fills the column width
-![Image replacement](../../../images/patterns/dswp-horizontal-card-no-shadow/e.gif)
+![Image replacement](../../images/patterns/dswp-horizontal-card-no-shadow/e.gif)
 
 ### Layout Considerations
 
 - Content appears on the left (60% width)
 - Image appears on the right (40% width)
 - Stacks vertically on mobile devices
-![Responsive behavior](../../../images/patterns/dswp-horizontal-card-no-shadow/f.png)
+![Responsive behavior](../../images/patterns/dswp-horizontal-card-no-shadow/f.png)
 
 ## Block Documentation
 

@@ -1,4 +1,4 @@
-# CHEFS Embed Plugin
+# CHEFS Embed - User Guides
 
 The plugin provides the `bcew-chefs-embed/chefs-form` gutenberg block (`/chefs`). It stores the CHEFS Form ID and optional confirmation message in the block content. Authors can enter either the Form ID or its share URL; the block saves only the normalized Form ID.
 

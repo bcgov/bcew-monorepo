@@ -34,8 +34,11 @@ cd bcew-monorepo
 pnpm build # builds all plugins and themes
 pnpm lint-php # lints all php files in monorepo
 
-pnpm -w wp-env-start # starts the multi-site development container at localhost:8888
-pnpm -w nx wp-env-stop-test # stops all docker test containers, if your site is running slow
+# starts the multi-site development container at localhost:8888
+pnpm -w wp-env-start
+
+# stops all docker test containers, if your site is running slow
+pnpm -w nx wp-env-stop-test 
 
 
 # using generators `nx generate monorepo:{plugin|theme|block}`
@@ -70,6 +73,55 @@ pnpm -w lint
 
 ```
 
+## Local Development Tips
+
+[@wordpress/env](https://www.npmjs.com/package/@wordpress/env)
+
+### Adding a `.wp-env.override.json
+
+```json
+/* ./.wp-env.override.json */
+{
+    /* Adds CPT UI plugin */
+    "plugins": ["https://downloads.wordpress.org/plugin/custom-post-type-ui.1.17.2.zip"]
+}
+```
+
+## Contributing (Conventional Commits)
+
+### Pull request titles
+
+Use [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/):
+`type(optional-scope): description`
+
+Use `!` for breaking changes:
+`feat!: description`
+`feat(scope)!: description`
+Squash commits use the PR title, so `BREAKING CHANGE:` in the PR description is not included.
+
+| Type | Use for |
+| --- | --- |
+| `feat` | New features |
+| `fix` | Bug fixes |
+| `perf` | Performance improvements |
+| `revert` | Reverts |
+| `docs` | Documentation |
+| `style` | Formatting or style |
+| `refactor` | Code restructuring without behaviour changes |
+| `test` | Tests |
+| `build` | Build system or dependencies |
+| `ci` | CI configuration |
+| `chore` | Maintenance |
+
+## Generators
+
+Scaffold new work with the internal Nx plugin:
+
+- **Theme:** `npx nx generate monorepo:theme` then `pnpm install`
+- **Plugin:** `npx nx generate monorepo:plugin` then `pnpm install`
+- **Block in existing plugin:** `npx nx generate monorepo:block <plugin> <block-name>`
+
+
 ## Documentation Site
 
 The monorepo publishes a **single static documentation site** built with [VitePress](https://vitepress.dev/). VitePress is the Vue-team-maintained documentation tool (Vite-based) used for this repository’s docs portal. 
@@ -101,42 +153,6 @@ pnpm docs:dev
 
 Mermaid diagrams are supported in Markdown with fenced `mermaid` code blocks.
 They render in the browser and adapt to the active light or dark theme.
-
-## Generators
-
-Scaffold new work with the internal Nx plugin:
-
-- **Theme:** `npx nx generate monorepo:theme` then `pnpm install`
-- **Plugin:** `npx nx generate monorepo:plugin` then `pnpm install`
-- **Block in existing plugin:** `npx nx generate monorepo:block <plugin> <block-name>`
-
-## Contributing
-
-### Pull request titles
-
-Use [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/):
-`type(optional-scope): description`
-
-Use `!` for breaking changes:
-`feat!: description`
-`feat(scope)!: description`
-Squash commits use the PR title, so `BREAKING CHANGE:` in the PR description is not included.
-
-| Type | Use for |
-| --- | --- |
-| `feat` | New features |
-| `fix` | Bug fixes |
-| `perf` | Performance improvements |
-| `revert` | Reverts |
-| `docs` | Documentation |
-| `style` | Formatting or style |
-| `refactor` | Code restructuring without behaviour changes |
-| `test` | Tests |
-| `build` | Build system or dependencies |
-| `ci` | CI configuration |
-| `chore` | Maintenance |
-
-
 
 ## Requirements
 

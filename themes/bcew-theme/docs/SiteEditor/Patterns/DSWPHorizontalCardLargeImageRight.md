@@ -10,7 +10,7 @@ Each pattern consists of several blocks. Only adjust the content and color block
 
 ## Pattern Components
 
-![Pattern Components](../../../images/patterns/dswp-horizontal-card-large-image-right/a.png)
+![Pattern Components](../../images/patterns/dswp-horizontal-card-large-image-right/a.png)
 
 Each section consists of the following blocks:
 
@@ -25,7 +25,7 @@ Each section consists of the following blocks:
 ## Layout Options
 
 The pattern supports both desktop and mobile layouts:
-![Layout Options](../../../images/patterns/dswp-horizontal-card-large-image-right/b.png)
+![Layout Options](../../images/patterns/dswp-horizontal-card-large-image-right/b.png)
 
 ## Common Tasks
 
@@ -34,14 +34,14 @@ The pattern supports both desktop and mobile layouts:
 1. Click on the heading text
 2. Type your new heading
 
-![Modifying the Heading](../../../images/patterns/dswp-horizontal-card-large-image-right/c.gif)
+![Modifying the Heading](../../images/patterns/dswp-horizontal-card-large-image-right/c.gif)
    
 ### Modifying the Paragraph
 
 1. Click to edit paragraph text
 2. Start Typing new content
 
-![Modifying the Paragraph](../../../images/patterns/dswp-horizontal-card-large-image-right/d.gif)
+![Modifying the Paragraph](../../images/patterns/dswp-horizontal-card-large-image-right/d.gif)
 
 ### Button
 
@@ -51,7 +51,7 @@ The pattern supports both desktop and mobile layouts:
 4. Select the "Link" icon
 5. Edit the link for the button
 
-![Modifying the Button](../../../images/patterns/dswp-horizontal-card-large-image-right/f.gif)
+![Modifying the Button](../../images/patterns/dswp-horizontal-card-large-image-right/f.gif)
 
 ### Image Replacement
 
@@ -59,7 +59,7 @@ The pattern supports both desktop and mobile layouts:
 2. Click "Replace"
 3. Upload or choose a new image
 
-![Image Replacement](../../../images/patterns/dswp-horizontal-card-large-image-right/e.gif)
+![Image Replacement](../../images/patterns/dswp-horizontal-card-large-image-right/e.gif)
 
 ## Block Documentation
 

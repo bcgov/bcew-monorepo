@@ -1,4 +1,4 @@
-# CHEFS Plugin 
+# CHEFS Embed - Developer
 
 Embed BC Government Common Hosted Form Service (CHEFS) forms into WordPress pages and posts.
 

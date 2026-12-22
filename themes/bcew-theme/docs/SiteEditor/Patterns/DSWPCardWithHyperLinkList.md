@@ -10,7 +10,7 @@ Each pattern consists of several blocks. Only adjust the content and color block
 
 ## Pattern Components
 
-![Pattern Card](../../../images/patterns/dswp-card-with-hyperlink-list/j.png)  
+![Pattern Card](../../images/patterns/dswp-card-with-hyperlink-list/j.png)  
 
 Each card consists of the following blocks (numbers correspond to the image above):
 
@@ -23,7 +23,7 @@ Each card consists of the following blocks (numbers correspond to the image abov
 ## Layout Options
 
 This pattern supports 2, 3, or 4 card layouts. Choose the variation that best suits your content needs.
-![Layout variations](../../../images/patterns/dswp-card-with-hyperlink-list/k.png)
+![Layout variations](../../images/patterns/dswp-card-with-hyperlink-list/k.png)
 
 ## Common Tasks
 
@@ -39,13 +39,13 @@ This pattern supports 2, 3, or 4 card layouts. Choose the variation that best su
 
 1. Click the ellipses (⋮) next to the card you want to remove
 2. Select "Delete"
-![Removing a card](../../../images/patterns/dswp-card-with-hyperlink-list/l.png)
+![Removing a card](../../images/patterns/dswp-card-with-hyperlink-list/l.png)
 
 ### To Add a Card
 
 1. Click the ellipses (⋮) next to any existing card
 2. Select "Duplicate"
-![Before and after adding a card](../../../images/patterns/dswp-card-with-hyperlink-list/m.png)
+![Before and after adding a card](../../images/patterns/dswp-card-with-hyperlink-list/m.png)
 
 ## Block Documentation
 

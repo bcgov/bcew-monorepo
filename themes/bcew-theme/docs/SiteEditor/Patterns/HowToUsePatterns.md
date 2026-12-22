@@ -11,4 +11,4 @@ Overview: This section provides guidance on how to effectively use the design sy
 5. Scroll through the list of patterns
 6. Click on your desired pattern to add it to the page
 
-![How to Use Patterns](../../../images/patterns/how-to-add-a-pattern.gif)
+![How to Use Patterns](../../images/patterns/how-to-add-a-pattern.gif)

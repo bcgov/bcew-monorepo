@@ -1,4 +1,4 @@
-# BCEW Plugin
+# BCEW Plugin - User Guides
 
 The BCEW Plugin provides reusable WordPress features for site navigation, accessibility, and content presentation.
 

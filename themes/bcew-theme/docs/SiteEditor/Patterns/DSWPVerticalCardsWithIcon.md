@@ -10,7 +10,7 @@ The structural settings (padding, margins, borders) are pre-configured for respo
 
 ## Pattern Components
 
-![Pattern Components](../../../images/patterns/dswp-vertical-cards-with-icon/a.png)
+![Pattern Components](../../images/patterns/dswp-vertical-cards-with-icon/a.png)
 
 Each card contains:
 
@@ -38,14 +38,14 @@ Each card contains:
 2. Type your new heading
 3. The styling will automatically apply
 
-![Modifying border color](../../../images/patterns/dswp-vertical-cards-with-icon/b.gif)
+![Modifying border color](../../images/patterns/dswp-vertical-cards-with-icon/b.gif)
 
 ### Icon Replacement
 
 1. Select the image block
 2. Click "Replace"
 3. Upload or select image
-![Icon replacement](../../../images/patterns/dswp-vertical-cards-with-icon/c.gif)
+![Icon replacement](../../images/patterns/dswp-vertical-cards-with-icon/c.gif)
 
 ### Modifying the Heading
 
@@ -53,14 +53,14 @@ Each card contains:
 2. Type your new heading
 3. The styling will automatically apply
 
-![Modifying the Heading](../../../images/patterns/dswp-vertical-cards-with-icon/d.gif)
+![Modifying the Heading](../../images/patterns/dswp-vertical-cards-with-icon/d.gif)
    
 ### Updating Link
 
 1. Select the link text
 2. Update URL and text as needed
 
-![Updating Link](../../../images/patterns/dswp-vertical-cards-with-icon/e.gif)
+![Updating Link](../../images/patterns/dswp-vertical-cards-with-icon/e.gif)
 
 
 ### To Add a Card
@@ -68,20 +68,20 @@ Each card contains:
 1. Click the ellipses (⋮) next to any card (see gif below)
 2. Select "Duplicate"
 
-![Updating Link](../../../images/patterns/dswp-vertical-cards-with-icon/h.gif)
+![Updating Link](../../images/patterns/dswp-vertical-cards-with-icon/h.gif)
 
 ### Removing a card
 
 1. Click the ellipses (⋮) next to any card (see gif below)
 2. Select "Delete"
 
-![Updating Link](../../../images/patterns/dswp-vertical-cards-with-icon/g.gif)
+![Updating Link](../../images/patterns/dswp-vertical-cards-with-icon/g.gif)
 
 ### Layout
 
 - Desktop: 3x2 grid
 - Mobile: Single column
-![Layout](../../../images/patterns/dswp-vertical-cards-with-icon/i.gif)
+![Layout](../../images/patterns/dswp-vertical-cards-with-icon/i.gif)
 
 
 ## Block Documentation

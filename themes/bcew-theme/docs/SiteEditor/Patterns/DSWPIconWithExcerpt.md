@@ -10,7 +10,7 @@ Each pattern consists of several blocks. Only adjust the content and color block
 
 ## Pattern Components
 
-![Pattern Components](../../../images/patterns/dswp-icon-with-excerpt/a.png)
+![Pattern Components](../../images/patterns/dswp-icon-with-excerpt/a.png)
 
 Each column contains:
 
@@ -31,28 +31,28 @@ Each column contains:
 2. Click "Replace"
 3. Upload or choose new icon
 4. Icon automatically resizes to 36px width
-![Icon replacement](../../../images/patterns/dswp-icon-with-excerpt/c.gif)
+![Icon replacement](../../images/patterns/dswp-icon-with-excerpt/c.gif)
 
 **Update Heading:**
 
 - Click to edit H5 heading text
 - Start Typing new content
 
-![Heading update](../../../images/patterns/dswp-icon-with-excerpt/d.gif)
+![Heading update](../../images/patterns/dswp-icon-with-excerpt/d.gif)
 
 **Update Paragraph:**
 
 - Click to edit paragraph text
 - Start Typing new content
 
-![Paragraph update](../../../images/patterns/dswp-icon-with-excerpt/e.gif)
+![Paragraph update](../../images/patterns/dswp-icon-with-excerpt/e.gif)
 
 ### Layout Variations
 
 - Desktop: Two equal columns
 - Tablet: Maintains two columns
 - Mobile: Stacks vertically
-![Layout Variations](../../../images/patterns/dswp-icon-with-excerpt/b.png)
+![Layout Variations](../../images/patterns/dswp-icon-with-excerpt/b.png)
 
 
 ## Block Documentation

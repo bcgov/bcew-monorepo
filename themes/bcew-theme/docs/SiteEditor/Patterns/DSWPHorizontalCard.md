@@ -10,7 +10,7 @@ Each pattern consists of several blocks. Only adjust the content and color block
 
 ## Pattern Components
 
-![Pattern Components](../../../images/patterns/dswp-horizontal-card/a.png)
+![Pattern Components](../../images/patterns/dswp-horizontal-card/a.png)
 
 1. **Featured Image** 
    - Light gray background
@@ -27,7 +27,7 @@ Each pattern consists of several blocks. Only adjust the content and color block
 ### Box shadow on hover
 
 
-![Hover Effect](../../../images/patterns/dswp-horizontal-card/f.gif)
+![Hover Effect](../../images/patterns/dswp-horizontal-card/f.gif)
 
 ## Common Tasks
 
@@ -38,27 +38,27 @@ Each pattern consists of several blocks. Only adjust the content and color block
 3. Upload or choose a new image
 4. Image will automatically fit within the square container
 
-![Modifying the Image](../../../images/patterns/dswp-horizontal-card/b.gif)
+![Modifying the Image](../../images/patterns/dswp-horizontal-card/b.gif)
 
 
 ### Modifying the Heading
 
 1. Click to edit the H5 heading
  
-![Modifying the Heading](../../../images/patterns/dswp-horizontal-card/c.gif)
+![Modifying the Heading](../../images/patterns/dswp-horizontal-card/c.gif)
 
 ### Modifying the Paragraph
 
 1. Click to edit the paragraph text
 
-![Modifying the Paragraph](../../../images/patterns/dswp-horizontal-card/d.gif)
+![Modifying the Paragraph](../../images/patterns/dswp-horizontal-card/d.gif)
 
 ### Updating Link
 
 1. Select the link text
 1. Update URL and text as needed
 
-![Updating Link](../../../images/patterns/dswp-horizontal-card/e.gif)
+![Updating Link](../../images/patterns/dswp-horizontal-card/e.gif)
 
 ## Block Documentation
 

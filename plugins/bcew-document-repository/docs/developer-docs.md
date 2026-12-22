@@ -1,4 +1,4 @@
-# Developer docs
+# Document Repository - Developer
 
 This guide describes the existing implementation and development setup for the Document Repository plugin.
 

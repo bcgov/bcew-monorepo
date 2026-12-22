@@ -10,7 +10,7 @@ Each pattern consists of several blocks. Only adjust the content and color block
 
 ## Pattern Components
 
-![Pattern Components](../../../images/patterns/dswp-image-and-text/a.png)
+![Pattern Components](../../images/patterns/dswp-image-and-text/a.png)
 
 1. **Featured Image** 
    - Square image container (1:1 aspect ratio)
@@ -25,7 +25,7 @@ Each pattern consists of several blocks. Only adjust the content and color block
 - Text column is vertically centered
 - Spacing columns ensure consistent margins
 - Pattern adapts to mobile with stacked layout
-![Responsive behavior](../../../images/patterns/dswp-image-and-text/b.gif)
+![Responsive behavior](../../images/patterns/dswp-image-and-text/b.gif)
 
 ## Common Tasks
 
@@ -35,21 +35,21 @@ Each pattern consists of several blocks. Only adjust the content and color block
 2. Click "Replace"
 3. Upload or choose new image
 4. Image width maintains 198px
-![Image replacement](../../../images/patterns/dswp-image-and-text/c.gif)
+![Image replacement](../../images/patterns/dswp-image-and-text/c.gif)
 
 ### Modifying the Heading
 
 1. Click on the heading text
 2. Type your new heading
 
-![Modifying the Heading](../../../images/patterns/dswp-image-and-text/d.gif)
+![Modifying the Heading](../../images/patterns/dswp-image-and-text/d.gif)
    
 ### Modifying the Paragraph
 
 1. Click to edit paragraph text
 2. Start Typing new content
 
-![Modifying the Paragraph](../../../images/patterns/dswp-image-and-text/e.gif)
+![Modifying the Paragraph](../../images/patterns/dswp-image-and-text/e.gif)
 
 ## Block Documentation
 

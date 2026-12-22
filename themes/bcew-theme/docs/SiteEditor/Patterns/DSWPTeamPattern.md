@@ -10,7 +10,7 @@ Each pattern consists of several blocks. Only adjust the content and color block
 
 ## Pattern Components
 
-![Pattern Components](../../../images/patterns/dswp-team-pattern/a.png)
+![Pattern Components](../../images/patterns/dswp-team-pattern/a.png)
 
 Each team member section contains:
 
@@ -45,28 +45,28 @@ Each team member section contains:
 2. Click "Replace"
 3. Upload square image (automatically crops to circle)
 4. Maintains 180px width and 1:1 ratio
-![Image replacement](../../../images/patterns/dswp-team-pattern/b.gif)
+![Image replacement](../../images/patterns/dswp-team-pattern/b.gif)
 
 ### Modifying the Heading
 
 1. Click on the heading text
 2. Type your new heading
 
-![Modifying the Heading](../../../images/patterns/dswp-team-pattern/c.gif)
+![Modifying the Heading](../../images/patterns/dswp-team-pattern/c.gif)
 
 ### Modifying the Sub-Heading
 
 1. Click on the sub-heading text
 2. Type your new heading
 
-![Modifying the Heading](../../../images/patterns/dswp-team-pattern/d.gif)
+![Modifying the Heading](../../images/patterns/dswp-team-pattern/d.gif)
    
 ### Modifying the Paragraph
 
 1. Click to edit paragraph text
 2. Start Typing new content
 
-![Modifying the Paragraph](../../../images/patterns/dswp-team-pattern/e.gif)
+![Modifying the Paragraph](../../images/patterns/dswp-team-pattern/e.gif)
 
 ### To Add a Card
 
@@ -77,14 +77,14 @@ Each team member section contains:
 5. Select background
 6. This step depends on whether the previous profile has a background. If it has a background color, select clear in the color picker; otherwise, select "light gray".
 
-![Adding a Card](../../../images/patterns/dswp-team-pattern/f.gif)
+![Adding a Card](../../images/patterns/dswp-team-pattern/f.gif)
 
 ### Layout Considerations
 
 - Desktop: Side-by-side layout
 - Tablet: Maintains side-by-side
 - Mobile: Stacks with image above content left aligned
-![Responsive behavior](../../../images/patterns/dswp-team-pattern/g.gif)
+![Responsive behavior](../../images/patterns/dswp-team-pattern/g.gif)
 
 ## Block Documentation
 

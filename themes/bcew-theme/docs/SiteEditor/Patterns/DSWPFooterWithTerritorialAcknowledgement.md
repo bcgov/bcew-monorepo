@@ -8,7 +8,7 @@ This pattern implements the BC Government standard footer with territorial ackno
 This pattern should only be modified by Digital Engagement Solutions.
 :::
  
-![Styling Details](../../../images/patterns/dswp-footer-with-territorial-acknowledgement/a.png)
+![Styling Details](../../images/patterns/dswp-footer-with-territorial-acknowledgement/a.png)
 
  
 

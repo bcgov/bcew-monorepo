@@ -1,4 +1,4 @@
-# BCEW Search Plugin
+# Search - User Guides
 
 ## Search Block
 

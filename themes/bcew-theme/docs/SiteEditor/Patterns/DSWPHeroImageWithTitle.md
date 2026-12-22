@@ -10,7 +10,7 @@ Each pattern consists of several blocks. Only adjust the content and color block
 
 ## Pattern Components
 
-![Pattern Components](../../../images/patterns/dswp-hero-image-with-title/a.png)
+![Pattern Components](../../images/patterns/dswp-hero-image-with-title/a.png)
  
 1. **Heading**
    - Callout-styled heading
@@ -31,7 +31,7 @@ Each pattern consists of several blocks. Only adjust the content and color block
 3. Upload or select a new image
 4. Adjust focal point if needed
 
-![Changing the Background Image](../../../images/patterns/dswp-hero-image-with-title/b.gif)
+![Changing the Background Image](../../images/patterns/dswp-hero-image-with-title/b.gif)
 
 ### Modifying the Heading
 
@@ -39,14 +39,14 @@ Each pattern consists of several blocks. Only adjust the content and color block
 2. Type your new heading
 3. The styling will automatically apply
 
-![Modifying the Heading](../../../images/patterns/dswp-hero-image-with-title/c.gif)
+![Modifying the Heading](../../images/patterns/dswp-hero-image-with-title/c.gif)
    
 ### Modifying the Paragraph
 
 1. Click to edit paragraph text
 2. Start Typing new content
 
-![Modifying the Paragraph](../../../images/patterns/dswp-hero-image-with-title/d.gif)
+![Modifying the Paragraph](../../images/patterns/dswp-hero-image-with-title/d.gif)
 
 ### Changing the border left color
 
@@ -55,7 +55,7 @@ Each pattern consists of several blocks. Only adjust the content and color block
 3. Scroll down to border-left
 4. Select a new color
 
-![Changing the border-left](../../../images/patterns/dswp-hero-image-with-title/e.gif)
+![Changing the border-left](../../images/patterns/dswp-hero-image-with-title/e.gif)
 
 ### Layout Considerations
 

@@ -1,4 +1,4 @@
-# Document Repository
+# Document Repository - User Guides
 
 Documentation for administrators, content authors, and developers maintaining the plugin.
 

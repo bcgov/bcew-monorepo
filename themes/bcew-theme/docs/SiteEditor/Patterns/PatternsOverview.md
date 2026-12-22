@@ -13,103 +13,103 @@ This is an experimental pattern that is not yet ready for use.
 Full-width layout with flexible content area and optional button component.
 
 Standard layout:
-![Horizontal Card with Large Image](../../../images/patterns/dswp-horizontal-card-large-img.png)
+![Horizontal Card with Large Image](../../images/patterns/dswp-horizontal-card-large-img.png)
 
 Example implementation:
-![Example Horizontal Card](../../../images/patterns/example-use-horizontal-card-large-img.png)
+![Example Horizontal Card](../../images/patterns/example-use-horizontal-card-large-img.png)
 
 Variation Example right:
-![Example Horizontal Card](../../../images/patterns/example-use-horizontal-card-large-image-right.png)
+![Example Horizontal Card](../../images/patterns/example-use-horizontal-card-large-image-right.png)
 
 ## Vertical Cards
 
 Flexible card layout that supports both images and icons.
 
 Standard layout:
-![Vertical Cards](../../../images/patterns/dswp-vertical-cards-with-icon.png)
+![Vertical Cards](../../images/patterns/dswp-vertical-cards-with-icon.png)
 
 Example implementation:
-![Example Vertical Cards](../../../images/patterns/example-use-vertical-cards-with-icon.png)
+![Example Vertical Cards](../../images/patterns/example-use-vertical-cards-with-icon.png)
 
 ## Hero Image with Title
 
 Main banner images with text overlay
 
 Standard hero banner:
-![Hero Image with Title Pattern](../../../images/patterns/dswp-hero-image-with-title.png)
+![Hero Image with Title Pattern](../../images/patterns/dswp-hero-image-with-title.png)
 
 Example implementation:
-![Example Hero Image with Title Pattern](../../../images/patterns/example-use-hero-image-with-title.png)
+![Example Hero Image with Title Pattern](../../images/patterns/example-use-hero-image-with-title.png)
 
 ## Secondary Hero
 
 Smaller banner sections with compact layout
 
 Standard layout:
-![Secondary Hero Pattern](../../../images/patterns/dswp-secondary-hero-image-with-title.png)
+![Secondary Hero Pattern](../../images/patterns/dswp-secondary-hero-image-with-title.png)
 
 Example implementation:
-![Example Secondary Hero](../../../images/patterns/example-use-secondary-hero-image-with-title.png)
+![Example Secondary Hero](../../images/patterns/example-use-secondary-hero-image-with-title.png)
 
 ## Heading with Paragraphs
 
 Text content with styled heading
 
 Standard layout:
-![Heading with Paragraphs Pattern](../../../images/patterns/dswp-heading-with-paragraphs.png)
+![Heading with Paragraphs Pattern](../../images/patterns/dswp-heading-with-paragraphs.png)
 
 ## Image & Text
 
 Image and text content blocks with flexible layout options
 
 Standard layout:
-![Image & Text Pattern](../../../images/patterns/dswp-image-text.png)
+![Image & Text Pattern](../../images/patterns/dswp-image-text.png)
 
 Example implementation:
-![Image & Text Pattern](../../../images/patterns/example-use-image-text.png)
+![Image & Text Pattern](../../images/patterns/example-use-image-text.png)
 
 Variation Example right:
-![Image & Text Pattern](../../../images/patterns/example-use-image-text-right.png)
+![Image & Text Pattern](../../images/patterns/example-use-image-text-right.png)
 
 ## Team Pattern
 
 Staff and team member displays with contact information
 
 Standard layout:
-![Team Pattern](../../../images/patterns/dswp-team-pattern.png)
+![Team Pattern](../../images/patterns/dswp-team-pattern.png)
 
 Example implementation:
-![Example Team Pattern](../../../images/patterns/example-use-team.png)
+![Example Team Pattern](../../images/patterns/example-use-team.png)
 
 ## Information Contact Socials
 
 Contact information
 
 Standard layout:
-![Information Contact Socials Pattern](../../../images/patterns/dswp-information-contact-socials.png)
+![Information Contact Socials Pattern](../../images/patterns/dswp-information-contact-socials.png)
 
 Example implementation:
-![Information Contact Socials Pattern](../../../images/patterns/example-use-contact-socials.png)
+![Information Contact Socials Pattern](../../images/patterns/example-use-contact-socials.png)
 
 ## Icon with Excerpt
 
 Short content blocks with icons
 
 Standard layout:
-![Icon with Excerpt Pattern](../../../images/patterns/dswp-icon-with-excerpt.png)
+![Icon with Excerpt Pattern](../../images/patterns/dswp-icon-with-excerpt.png)
 
 Example implementation:
-![Icon with Excerpt Pattern](../../../images/patterns/example-use-icon-with-excerpt.png)
+![Icon with Excerpt Pattern](../../images/patterns/example-use-icon-with-excerpt.png)
 
 ## Card with Hyperlink List
 
 Card layout with icon and title at the top
 
 Standard layout:
-![Card with Hyperlink List Pattern](../../../images/patterns/dswp-card-with-hyperlink-list.png)
+![Card with Hyperlink List Pattern](../../images/patterns/dswp-card-with-hyperlink-list.png)
 
 Example implementation:
-![Icon with Excerpt Pattern](../../../images/patterns/example-use-card-with-hyperlink-list.png)
+![Icon with Excerpt Pattern](../../images/patterns/example-use-card-with-hyperlink-list.png)
 
 ## Best Practices
 

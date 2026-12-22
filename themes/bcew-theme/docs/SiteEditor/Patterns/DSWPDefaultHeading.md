@@ -10,7 +10,7 @@ Each pattern consists of several blocks. Only adjust the content and color block
 
 ## Pattern Components
 
-![Pattern Components](../../../images/patterns/dswp-default-heading/a.png)
+![Pattern Components](../../images/patterns/dswp-default-heading/a.png)
  
 ## Common Tasks
 
@@ -19,14 +19,14 @@ Each pattern consists of several blocks. Only adjust the content and color block
 1. Click on the heading text
 2. Type your new heading
 3. The styling will automatically apply
-![Edit Heading Text](../../../images/patterns/dswp-default-heading/b.gif)
+![Edit Heading Text](../../images/patterns/dswp-default-heading/b.gif)
 
 ### Changing Variation
 
 1. Select the heading block
 2. Click the block settings
 3. Choose between the two options
-![Heading Variations](../../../images/patterns/dswp-default-heading/c.gif)
+![Heading Variations](../../images/patterns/dswp-default-heading/c.gif)
  
 ## Block Documentation
 

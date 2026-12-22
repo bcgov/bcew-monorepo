@@ -1,4 +1,4 @@
-# BCEW Blocks Plugin
+# Blocks - User Guides
 
 ## Icon
 

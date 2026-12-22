@@ -10,7 +10,7 @@ Each pattern consists of several blocks. Only adjust the content and color block
 
 ## Pattern Components
 
-![Pattern Components](../../../images/patterns/dswp-information-contact-socials/a.png)
+![Pattern Components](../../images/patterns/dswp-information-contact-socials/a.png)
 
 The pattern consists of:
 
@@ -35,14 +35,14 @@ The pattern consists of:
 
 1. Click to edit the H4 heading
 
-![Header editing](../../../images/patterns/dswp-information-contact-socials/b.gif)
+![Header editing](../../images/patterns/dswp-information-contact-socials/b.gif)
 
 ### Change Icon
 
 1. Select image block
 2. Click "Replace"
 3. Upload or select a 28px square icon (If you upload a larger size, it will scale down to 28px)
-![Icon replacement](../../../images/patterns/dswp-information-contact-socials/c.gif)
+![Icon replacement](../../images/patterns/dswp-information-contact-socials/c.gif)
 
 ### Modifying the Heading
 
@@ -50,28 +50,28 @@ The pattern consists of:
 2. Type your new heading
 3. The styling will automatically apply
 
-![Modifying the Heading](../../../images/patterns/dswp-information-contact-socials/d.gif)
+![Modifying the Heading](../../images/patterns/dswp-information-contact-socials/d.gif)
    
 ### Modifying the Paragraph
 
 1. Click to edit paragraph text
 2. Start Typing new content
 
-![Modifying the Paragraph](../../../images/patterns/dswp-information-contact-socials/e.gif)
+![Modifying the Paragraph](../../images/patterns/dswp-information-contact-socials/e.gif)
 
 ### Updating Link
 
 1. Select the link text
 2. Update URL and text as needed
 
-![Modifying the Paragraph](../../../images/patterns/dswp-information-contact-socials/f.gif)
+![Modifying the Paragraph](../../images/patterns/dswp-information-contact-socials/f.gif)
 
 ### Layout Considerations
 
 - Desktop: 2x2 grid
 - Tablet: 2x2 grid maintained
 - Mobile: Stacks to single column
-![Responsive behavior](../../../images/patterns/dswp-information-contact-socials/g.gif)
+![Responsive behavior](../../images/patterns/dswp-information-contact-socials/g.gif)
 
 
 ## Block Documentation

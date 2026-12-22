@@ -10,7 +10,7 @@ Each pattern consists of several blocks. Only adjust the content and color block
 
 ## Pattern Components
 
-![Pattern Card](../../../images/patterns/dswp-vertical-cards/a.png)
+![Pattern Card](../../images/patterns/dswp-vertical-cards/a.png)
 
 Each card consists of the following blocks (numbers correspond to the image above):
 
@@ -22,7 +22,7 @@ Each card consists of the following blocks (numbers correspond to the image abov
 ## Layout Options
 
 The pattern supports 2, 3, or 4 column layouts. Cards automatically stack on mobile devices for optimal readability.
-![Layout variations](../../../images/patterns/dswp-vertical-cards/b.png)
+![Layout variations](../../images/patterns/dswp-vertical-cards/b.png)
 
 ## Common Tasks
 
@@ -32,13 +32,13 @@ The pattern supports 2, 3, or 4 column layouts. Cards automatically stack on mob
 
 1. Click the ellipses (⋮) next to the card you want to remove
 2. Select "Delete"
-![Removing a card](../../../images/patterns/dswp-vertical-cards/c.png)
+![Removing a card](../../images/patterns/dswp-vertical-cards/c.png)
 
 ### To Add a Card
 
 1. Click the ellipses (⋮) next to any existing card
 2. Select "Duplicate"
-![Adding a card](../../../images/patterns/dswp-vertical-cards/d.png)
+![Adding a card](../../images/patterns/dswp-vertical-cards/d.png)
 
 ### Customizing Elements
 
