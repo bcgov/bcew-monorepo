@@ -44,7 +44,7 @@ Dependabot allows up to three open pull requests per ecosystem. Reviews are assi
 
 ### WordPress dependencies
 
-Production WordPress is currently `6.7.4`.
+Production WordPress is currently `6.7.2`.
 
 Shared `@wordpress/*` versions are managed through the `pnpm-workspace.yaml` catalog using `wp-6.7` releases. Updates to these packages must remain compatible with the production WordPress version.
 

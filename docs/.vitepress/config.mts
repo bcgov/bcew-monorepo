@@ -18,7 +18,7 @@ type Section = {
   items: SidebarItem[];
 };
 
-const repoRoot = resolve(__dirname, '..', '..');
+const repoRoot = resolve(import.meta.dirname, '..', '..');
 
 const packageDisplayNames: Record<string, string> = {
   'bcew-plugin': 'Plugin',
@@ -184,7 +184,6 @@ export default defineConfig({
   title: 'BCEW Monorepo Docs',
   description: 'Shared docs for themes, plugins, and monorepo workflows',
   srcExclude: ['**/README.md'],
-  ignoreDeadLinks: true,
   cleanUrls: true,
   markdown: {
     /** Installs the custom Mermaid fence renderer while preserving others. */
