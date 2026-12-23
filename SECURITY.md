@@ -28,7 +28,7 @@ If you discover a security vulnerability in this repository, please report it pr
 
 ### How to Report
 
-1. Navigate to the repository's https://github.com/bcgov/bcew-monorepo/security.
+1. Navigate to the repository's [Security page](https://github.com/bcgov/bcew-monorepo/security).
 2. Select **Report a vulnerability**, if private vulnerability reporting is enabled.
 3. Provide sufficient information to help the development team investigate the issue.
 
