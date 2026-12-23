@@ -10,6 +10,8 @@
 
 namespace Bcew\Search;
 
+use WP_Query;
+
 /**
  * MetadataTaxonomySearch class.
  */
@@ -78,7 +80,7 @@ class MetadataTaxonomySearch {
         }
 
         // Skip if search query is empty.
-        if ( empty( $wp_query->query_vars['s'] ) ) {
+        if ( ! $this->has_relevance( $wp_query ) ) {
             return $search;
         }
 
@@ -205,7 +207,7 @@ class MetadataTaxonomySearch {
         }
 
         // Skip if search query is empty.
-        if ( empty( $wp_query->query_vars['s'] ) ) {
+        if ( ! $this->has_relevance( $wp_query ) ) {
             return $join;
         }
 
@@ -248,7 +250,7 @@ class MetadataTaxonomySearch {
         }
 
         // Skip if search query is empty.
-        if ( empty( $wp_query->query_vars['s'] ) ) {
+        if ( ! $this->has_relevance( $wp_query ) ) {
             return $groupby;
         }
 
@@ -389,7 +391,7 @@ class MetadataTaxonomySearch {
         }
 
         // Skip if search query is empty.
-        if ( empty( $wp_query->query_vars['s'] ) ) {
+        if ( ! $this->has_relevance( $wp_query ) ) {
             return $fields;
         }
 
@@ -432,6 +434,11 @@ class MetadataTaxonomySearch {
         $search_query = $wp_query->query_vars['s'];
         $has_keyword  = ! empty( $search_query ) && trim( $search_query ) !== '';
         if ( ! $has_keyword ) {
+            return $orderby;
+        }
+
+        // Do not order by relevance when no relevance score will be added to the query.
+        if ( ! $this->has_relevance( $wp_query ) ) {
             return $orderby;
         }
 
@@ -868,5 +875,22 @@ class MetadataTaxonomySearch {
      */
     public function clear_meta_cache() {
         delete_transient( self::CACHE_KEY_META );
+    }
+
+    /**
+     * Whether the query should have a relevance score calculated.
+     * If search terms are empty after removing stop words, return false.
+     *
+     * @param WP_Query $wp_query The WordPress query object.
+     * @return bool Whether the query should have a relevance score calculated.
+     */
+    private function has_relevance( WP_Query $wp_query ): bool {
+        $search_terms = $wp_query->get( 's' );
+
+        if ( ! is_string( $search_terms ) || '' === trim( $search_terms ) ) {
+            return false;
+        }
+
+        return ! empty( $this->filter_stop_words( $search_terms ) );
     }
 }
