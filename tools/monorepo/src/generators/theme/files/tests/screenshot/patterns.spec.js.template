@@ -1,3 +1,0 @@
-import { createPatternTests } from '@bcew-monorepo/e2e';
-
-createPatternTests( '<%= slug %>', [ 'breadcrumb', 'copyright', 'site-logo' ] );

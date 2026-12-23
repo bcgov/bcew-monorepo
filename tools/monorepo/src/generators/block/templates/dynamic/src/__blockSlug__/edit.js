@@ -32,10 +32,7 @@ import './editor.scss';
 const Edit = () => {
     return (
         <p { ...useBlockProps() }>
-            { __(
-                '<%= blockTitle %> - hello from the editor!',
-                '<%= pluginSlug %>'
-            ) }
+            { __( '<%= blockTitle %>', '<%= pluginSlug %>' ) }
         </p>
     );
 };
