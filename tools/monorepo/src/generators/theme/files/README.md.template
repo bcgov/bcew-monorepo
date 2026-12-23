@@ -1,2 +1,4 @@
 # <%= slug %>
 
+- [User docs](https://bcgov.github.io/bcew-monorepo/docs/content/themes/<%= slug %>/)
+- [Developer docs](https://bcgov.github.io/bcew-monorepo/docs/content/themes/<%= slug %>/developer-docs)
