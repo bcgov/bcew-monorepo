@@ -1,9 +1,4 @@
-import {
-    formatFiles,
-    generateFiles,
-    readProjectConfiguration,
-    Tree,
-} from '@nx/devkit';
+import { generateFiles, readProjectConfiguration, Tree } from '@nx/devkit';
 import * as path from 'path';
 import { slugify, toTitle } from '../helpers';
 import { BlockGeneratorSchema } from './schema';
@@ -64,8 +59,6 @@ export const blockGenerator = async (
         blockTitle: toTitle( blockSlug ),
         blockDescription: '',
     } );
-
-    await formatFiles( tree );
 };
 
 export default blockGenerator;

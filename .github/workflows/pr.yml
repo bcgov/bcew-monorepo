@@ -34,6 +34,20 @@ jobs:
         name: Test e2e and screenshots
         uses: ./.github/workflows/pr-playwright.yml
 
+    build-docs:
+        name: Build documentation check
+        runs-on: ubuntu-latest
+        steps:
+            - name: Checkout repository
+              uses: actions/checkout@v7
+
+            - uses: ./.github/actions/setup
+
+            - name: Build docs site (VitePress; includes sync)
+              env:
+                  DOCS_BASE: /bcew-monorepo/docs
+              run: pnpm docs:build
+
     # cSpell:ignore sonarqube
     sonarqube:
         name: SonarQube

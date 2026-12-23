@@ -134,12 +134,7 @@ The monorepo publishes a **single static documentation site** built with [VitePr
 ```text
 {plugins|themes}/{slug}docs/
   index.md
-  user-docs.md
-  user/
-    getting-started.md
   developer-docs.md
-  developer/
-    local-development.md
 ```
 
 ### Documentation Development

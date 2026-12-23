@@ -13,15 +13,13 @@ class Setup {
      */
     public function init(): void {
         add_action( 'init', [ $this, 'wordpress_init' ] );
-
     }
 
     /**
-     * Init function for wordpress init.
+     * Init function for WordPress init.
      *
      * @return void
      */
     public function wordpress_init(): void {
-    
     }
 }
