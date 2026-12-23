@@ -2,6 +2,7 @@
 Theme Name:   <%= name %>
 Theme URI:    https://github.com/bcgov/bcew-monorepo/themes/<%= slug %>
 Version:      1.0.0
+License:      Apache License Version 2.0
 <% if(parentTheme !== "none") { %>
 Template:     <%= parentTheme %>
 <% } %>

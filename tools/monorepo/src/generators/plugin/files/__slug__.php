@@ -3,11 +3,11 @@
  * Plugin Name:       <%= name %>
  * Plugin URI:        https://github.com/bcgov/bcew-monorepo/plugins/<%= slug %>
  * Description:       <%= description %>
- * Version:           0.0.1
+ * Version:           1.0.0
  * Requires at least: 6.7
  * Requires PHP:      7.4
  * Author:            govwordpress@gov.bc.ca
- * License:           Apache Licence version 2.0
+ * License:           Apache License version 2.0
  * License URI:       https://www.apache.org/licenses/LICENSE-2.0
  * Text Domain:       <%= slug %>
  *

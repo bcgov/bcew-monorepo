@@ -2,88 +2,42 @@
 
 [![Quality gate status](https://sonarcloud.io/api/project_badges/measure?project=bcgov_bcew-monorepo&metric=alert_status)](https://sonarcloud.io/summary/new_code?id=bcgov_bcew-monorepo)
 
-This repository contains WordPress themes and plugins managed in a single Git monorepo. Goals include **shared tooling**, **consistent standards**, **maintainability**, and **preserved history** when importing legacy projects.
+The BCEW monorepo brings together WordPress themes, plugins, shared packages,
+and development tooling for BC Government websites. It addresses the overhead
+of maintaining related projects in separate repositories by sharing build,
+test, and release infrastructure while preserving project histories and
+allowing themes and plugins to be released independently.
 
-## Documentation
+The workspace is coordinated by Nx, with pnpm and Composer managing JavaScript
+and PHP dependencies. WordPress development and testing use WordPress Scripts,
+`wp-env`, and Docker; GitHub Actions runs quality checks, tests, and releases.
+The documentation portal is built with VitePress. Released packages are
+published through GitHub Releases and the Composer package index.
 
-**Primary documentation (onboarding, architecture, CI/CD, releases, versioning):**
+## Links
 
-[https://bcgov.github.io/bcew-monorepo/docs/](https://bcgov.github.io/bcew-monorepo/docs/)
-
-The site is built from the `docs/` folder with **VitePress** (see [Documentation site](docs/documentation-site.md)). Package-level docs live under `plugins/<slug>/docs/` and `themes/<slug>/docs/` and are synced into the site before build.
-
-### Quick start
-
-**Requirements:** Node.js (see `engines` in `package.json`), pnpm, PHP, Composer, Docker (for `wp-env`).
-
-```bash
-git clone https://github.com/bcgov/bcew-monorepo.git
-cd bcew-monorepo
-pnpm install
-composer install
-pnpm composer-install
-pnpm build
-```
-
-**Docs locally:** `pnpm docs:dev`
-
-**Run one project’s WordPress env:** from that project’s directory, `npx nx wp-env-start` (see the [Getting started](docs/getting-started.md) guide).
-
-**Generators:** `npx nx generate monorepo:theme` or `npx nx generate monorepo:plugin`, then `pnpm install`. See [tools/monorepo/README.md](tools/monorepo/README.md).
-
-**Release:** push tag `<nx-project-name>/v<semver>`; see [docs/release-and-deployment.md](docs/release-and-deployment.md) and [docs/versioning.md](docs/versioning.md).
-
----
-
-## Monorepo scripts (summary)
-
-Root `package.json` defines monorepo-wide commands. Common examples:
-
-| Command | Purpose |
-| --- | --- |
-| `pnpm build` | `nx run-many` → `build` on all projects that define it |
-| `pnpm composer-install` | Composer install for all projects with the target |
-| `pnpm lint` | JS, CSS, PHP, Markdown, and `package.json` lint |
-| `pnpm nx affected -t test-unit-js` | Run affected JavaScript unit tests |
-| `pnpm nx affected -t test-integration` | Run affected PHP integration tests |
-| `pnpm nx affected -t test-e2e-docker` | Run affected Playwright E2E tests |
-| `pnpm nx affected -t test-screenshot` | Run affected Playwright screenshot tests |
-| `pnpm wp-env-stop` | `wp-env stop` via Nx for applicable projects |
-| `pnpm wp-env-clean` | `wp-env clean` via Nx for applicable projects |
-
-Playwright suites share the configuration in `packages/e2e/playwright.config.js`. Each plugin and theme selects the `e2e`, `screenshot`, or `accessibility` project through its Nx target (`test-e2e`, `test-screenshot`, or `test-accessibility`); screenshot targets retain their separate compare and snapshot-generation commands.
-
-Run each test target separately rather than combining all test types across the monorepo in one `run-many` command. This limits simultaneous WordPress and Playwright workloads.
-
-Full tables and target semantics live in the **[docs site](https://bcgov.github.io/bcew-monorepo/docs/)** (architecture, shared tooling, CI/CD).
-
----
+- [Documentation site](https://bcgov.github.io/bcew-monorepo/docs/)
+- [GitHub Releases](https://github.com/bcgov/bcew-monorepo/releases)
+- [Composer package index (`packages.json`)](https://bcgov.github.io/bcew-monorepo/packages.json)
+- Source: [plugins](./plugins/), [themes](./themes/), and [shared packages](./packages/)
+- Workspace configuration: [package.json](./package.json) and [pnpm-workspace.yaml](./pnpm-workspace.yaml)
+- [Report an issue or request a feature](https://github.com/bcgov/bcew-monorepo/issues/new/choose)
 
 ## Contributing
 
-- **Workflow and migrations:** [docs/contributing-workflow.md](docs/contributing-workflow.md)
-- **Documentation:** [docs/contributing.md](docs/contributing.md)
-- **CI workflows:** [.github/workflows/README.md](.github/workflows/README.md)
-- **Issue reporting:** When opening a GitHub issue, use the Bug report or Feature request templates in [.github/ISSUE_TEMPLATE](.github/ISSUE_TEMPLATE) so the report includes the context maintainers need to triage it quickly.
+Contributions are welcome through issues and pull requests. Start with the
+appropriate [issue template](https://github.com/bcgov/bcew-monorepo/issues/new/choose),
+then describe the affected project, the change, and how it was validated in
+your pull request. Run the checks relevant to the projects you changed.
 
-### Checklist for Contributing features to the monorepo
-
-Use this checklist before pushing a PR:
-
-- [ ] I validated the changed project locally as needed
-- [ ] `pnpm lint` passes
-- [ ] `npx nx affected -t build` passes
-- [ ] `npx nx affected -t test-unit-js` passes
-- [ ] `npx nx affected -t test-integration` passes if applicable
-- [ ] `npx nx affected -t test-screenshot` passes if applicable
-- [ ] I updated docs if needed
-- [ ] I did not edit generated files under `docs/content/`
-- [ ] If I added a new plugin or theme, I updated `.github/labeler.yml`
-
-See [docs/contributing-workflow.md](docs/contributing-workflow.md), [docs/contributing.md](docs/contributing.md), and [.github/workflows/README.md](.github/workflows/README.md) for the full workflow and CI expectations.
-
----
+See the [Developer documentation](https://bcgov.github.io/bcew-monorepo/docs/developer)
+for workspace guidance and [CI/CD documentation](https://bcgov.github.io/bcew-monorepo/docs/ci-cd)
+for the checks and release workflows.
 
 ## License
 
-See individual packages for license files where applicable; monorepo metadata uses GPL-2.0-or-later in `package.json` where stated.
+Licensing is defined per project; check its `LICENSE` file and `package.json`.
+For example, the [BCEW Starter Theme is licensed under Apache 2.0](./themes/bcew-starter-theme/LICENSE).
+The root [package.json](./package.json) declares
+[GPL-2.0-or-later](https://spdx.org/licenses/GPL-2.0-or-later.html), which does
+not replace the license for an individual project.

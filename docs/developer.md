@@ -34,8 +34,11 @@ cd bcew-monorepo
 pnpm build # builds all plugins and themes
 pnpm lint-php # lints all php files in monorepo
 
-pnpm -w wp-env-start # starts the multi-site development container at localhost:8888
-pnpm -w nx wp-env-stop-test # stops all docker test containers, if your site is running slow
+# starts the multi-site development container at localhost:8888
+pnpm -w wp-env-start
+
+# stops all docker test containers, if your site is running slow
+pnpm -w nx wp-env-stop-test 
 
 
 # using generators `nx generate monorepo:{plugin|theme|block}`
@@ -70,47 +73,21 @@ pnpm -w lint
 
 ```
 
-## Documentation Site
+## Local Development Tips
 
-The monorepo publishes a **single static documentation site** built with [VitePress](https://vitepress.dev/). VitePress is the Vue-team-maintained documentation tool (Vite-based) used for this repository’s docs portal. 
+[@wordpress/env](https://www.npmjs.com/package/@wordpress/env)
 
-- **Published site:** [https://bcgov.github.io/bcew-monorepo/docs/](https://bcgov.github.io/bcew-monorepo/docs/)
-- **Source:** `docs/` at the monorepo root, plus synced content under `docs/content/` (generated)
+### Adding a `.wp-env.override.json
 
-### Plugin and Theme Structure
-
-```text
-{plugins|themes}/{slug}docs/
-  index.md
-  user-docs.md
-  user/
-    getting-started.md
-  developer-docs.md
-  developer/
-    local-development.md
+```json
+/* ./.wp-env.override.json */
+{
+    /* Adds CPT UI plugin */
+    "plugins": ["https://downloads.wordpress.org/plugin/custom-post-type-ui.1.17.2.zip"]
+}
 ```
 
-### Documentation Development
-
-```bash
-# from the monorepo root:
-cd bcew-monorepo
-pnpm install
-pnpm docs:dev
-```
-
-Mermaid diagrams are supported in Markdown with fenced `mermaid` code blocks.
-They render in the browser and adapt to the active light or dark theme.
-
-## Generators
-
-Scaffold new work with the internal Nx plugin:
-
-- **Theme:** `npx nx generate monorepo:theme` then `pnpm install`
-- **Plugin:** `npx nx generate monorepo:plugin` then `pnpm install`
-- **Block in existing plugin:** `npx nx generate monorepo:block <plugin> <block-name>`
-
-## Contributing
+## Contributing (Conventional Commits)
 
 ### Pull request titles
 
@@ -136,7 +113,41 @@ Squash commits use the PR title, so `BREAKING CHANGE:` in the PR description is 
 | `ci` | CI configuration |
 | `chore` | Maintenance |
 
+## Generators
 
+Scaffold new work with the internal Nx plugin:
+
+- **Theme:** `npx nx generate monorepo:theme` then `pnpm install`
+- **Plugin:** `npx nx generate monorepo:plugin` then `pnpm install`
+- **Block in existing plugin:** `npx nx generate monorepo:block <plugin> <block-name>`
+
+
+## Documentation Site
+
+The monorepo publishes a **single static documentation site** built with [VitePress](https://vitepress.dev/). VitePress is the Vue-team-maintained documentation tool (Vite-based) used for this repository’s docs portal. 
+
+- **Published site:** [https://bcgov.github.io/bcew-monorepo/docs/](https://bcgov.github.io/bcew-monorepo/docs/)
+- **Source:** `docs/` at the monorepo root, plus synced content under `docs/content/` (generated)
+
+### Plugin and Theme Structure
+
+```text
+{plugins|themes}/{slug}docs/
+  index.md
+  developer-docs.md
+```
+
+### Documentation Development
+
+```bash
+# from the monorepo root:
+cd bcew-monorepo
+pnpm install
+pnpm docs:dev
+```
+
+Mermaid diagrams are supported in Markdown with fenced `mermaid` code blocks.
+They render in the browser and adapt to the active light or dark theme.
 
 ## Requirements
 
