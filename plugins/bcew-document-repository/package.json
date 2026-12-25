@@ -21,7 +21,7 @@
         "email": "govwordpress@gov.bc.ca"
     },
     "dependencies": {
-        "@types/react": "^19.2.17",
+        "@types/react": "^19.3.4",
         "@wordpress/api-fetch": "catalog:",
         "@wordpress/components": "catalog:",
         "@wordpress/element": "catalog:",
