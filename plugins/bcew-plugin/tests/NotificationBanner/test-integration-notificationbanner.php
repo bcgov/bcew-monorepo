@@ -8,6 +8,7 @@
 
 namespace Bcew\Plugin\Tests\NotificationBanner;
 
+use Exception;
 use WP_UnitTestCase;
 use Bcew\Plugin\NotificationBanner;
 
@@ -128,8 +129,6 @@ class NotificationBannerTest extends WP_UnitTestCase {
 			)
 		);
 
-		// Set up global post and query to simulate page view.
-		global $post;
 		$post = get_post( $page_id );
 		setup_postdata( $post );
 		$this->go_to( get_permalink( $page_id ) );
@@ -173,8 +172,6 @@ class NotificationBannerTest extends WP_UnitTestCase {
 			)
 		);
 
-		// Set up global post and query to simulate page view.
-		global $post;
 		$post = get_post( $page_id );
 		setup_postdata( $post );
 		$this->go_to( get_permalink( $page_id ) );
@@ -472,8 +469,8 @@ class NotificationBannerTest extends WP_UnitTestCase {
 				'post_title' => 'Test Page',
 			)
 		);
-		global $post;
-		$post = get_post( $page_id );
+
+        $post = get_post( $page_id );
 		setup_postdata( $post );
 		$this->go_to( get_permalink( $page_id ) );
 

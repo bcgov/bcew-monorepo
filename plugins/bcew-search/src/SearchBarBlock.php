@@ -17,7 +17,7 @@ final class SearchBarBlock {
 	/**
 	 * Attributes for render logic: prefer WP_Block’s merged attrs (defaults + block.json) when present.
 	 *
-	 * @param array|null     $attributes Passed to the render template (same as block attrs when `$block` is a WP_Block).
+	 * @param array|null    $attributes Passed to the render template (same as block attrs when `$block` is a WP_Block).
 	 * @param WP_Block|null $block      Block instance, if any.
 	 */
 	public static function normalized_attributes( $attributes, $block ): array {

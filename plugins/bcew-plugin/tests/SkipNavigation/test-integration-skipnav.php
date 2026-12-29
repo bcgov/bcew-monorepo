@@ -44,8 +44,6 @@ class SkipNavigationTest extends WP_UnitTestCase {
 			)
 		);
 
-		// Set up global post and query to simulate page view.
-		global $post;
 		$post = get_post( $page_id );
 		setup_postdata( $post );
 		$this->go_to( get_permalink( $page_id ) );
@@ -85,8 +83,6 @@ class SkipNavigationTest extends WP_UnitTestCase {
 			)
 		);
 
-		// Set up global post and query to simulate page view.
-		global $post;
 		$post = get_post( $page_id );
 		setup_postdata( $post );
 		$this->go_to( get_permalink( $page_id ) );
@@ -129,8 +125,7 @@ class SkipNavigationTest extends WP_UnitTestCase {
 			)
 		);
 
-		// Set up global post and query to simulate post view.
-		global $post, $wp_query;
+        global $wp_query;
 		$post = get_post( $post_id );
 		setup_postdata( $post );
 		$this->go_to( get_permalink( $post_id ) );
@@ -289,8 +284,6 @@ class SkipNavigationTest extends WP_UnitTestCase {
 			)
 		);
 
-		// Set up global post and query to simulate page view.
-		global $post;
 		$post = get_post( $page_id );
 		setup_postdata( $post );
 		$this->go_to( get_permalink( $page_id ) );
@@ -327,8 +320,6 @@ class SkipNavigationTest extends WP_UnitTestCase {
 			)
 		);
 
-		// Set up global post and query to simulate page view.
-		global $post;
 		$post = get_post( $page_id );
 		setup_postdata( $post );
 		$this->go_to( get_permalink( $page_id ) );
