@@ -1,12 +1,14 @@
 <?php
 namespace Bcew\DocumentRepository\Tests;
 
+use WP_UnitTestCase;
+
    /**
     * Class PluginFunctionalityTest
     *
     * @package Bcew\DocumentRepository
     */
-class PluginFunctionalityTest extends \WP_UnitTestCase {
+class PluginFunctionalityTest extends WP_UnitTestCase {
 	/**
 	 * Tests that the document repository class loads under the expected namespace.
 	 */

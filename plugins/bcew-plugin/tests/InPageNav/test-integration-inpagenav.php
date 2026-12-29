@@ -15,12 +15,14 @@
 
 namespace Bcew\Plugin\Tests\InPageNav;
 
+use WP_UnitTestCase;
+
 /**
  * InPageNav Test Class
  *
  * @package Bcew\Plugin\Tests\InPageNav
  */
-class InPageNavTest extends \WP_UnitTestCase {
+class InPageNavTest extends WP_UnitTestCase {
 
 	/**
 	 * Test: Meta field is registered for pages

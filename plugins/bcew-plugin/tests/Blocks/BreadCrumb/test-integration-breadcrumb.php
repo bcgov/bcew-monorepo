@@ -13,12 +13,14 @@
 
 namespace Bcew\Plugin\Tests\Blocks\BreadCrumb;
 
+use WP_UnitTestCase;
+
 /**
  * Breadcrumb Block Test Class
  *
  * @package Bcew\Plugin\Tests\Blocks\BreadCrumb
  */
-class BreadCrumbTest extends \WP_UnitTestCase {
+class BreadCrumbTest extends WP_UnitTestCase {
 
 	/**
 	 * Test: Single page breadcrumb renders correct HTML structure.

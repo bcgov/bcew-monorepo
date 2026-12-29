@@ -7,10 +7,13 @@
 
 namespace Bcew\ChefsEmbed\Test;
 
+use WP_Block_Type_Registry;
+use WP_UnitTestCase;
+
 /**
  * Tests for plugin functions.
  */
-class PluginFunctionsTest extends \WP_UnitTestCase {
+class PluginFunctionsTest extends WP_UnitTestCase {
 
     /**
      * Test bcew_chefs_embed_init can be called without error.
@@ -18,7 +21,7 @@ class PluginFunctionsTest extends \WP_UnitTestCase {
      * @return void
      */
     public function test_init_does_not_error() {
-        $block_registry = \WP_Block_Type_Registry::get_instance();
+        $block_registry = WP_Block_Type_Registry::get_instance();
         if ( $block_registry->is_registered( BCEW_CHEFS_EMBED_BLOCK_NAME ) ) {
             $block_registry->unregister( BCEW_CHEFS_EMBED_BLOCK_NAME );
         }

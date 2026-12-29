@@ -1,10 +1,12 @@
 <?php
 namespace Bcew\DocumentRepository\Tests;
 
+use WP_UnitTestCase;
+
 /**
  * SitemapEntries class
  */
-class SitemapEntriesTest extends \WP_UnitTestCase {
+class SitemapEntriesTest extends WP_UnitTestCase {
 
 	/**
 	 * Registering document taxonomy `document_category` for all tests.

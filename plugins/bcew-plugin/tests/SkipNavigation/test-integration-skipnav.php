@@ -16,6 +16,7 @@
 
 namespace Bcew\Plugin\Tests\SkipNavigation;
 
+use WP_UnitTestCase;
 use Bcew\Plugin\SkipNavigation;
 
 /**
@@ -23,7 +24,7 @@ use Bcew\Plugin\SkipNavigation;
  *
  * @package Bcew\Plugin\Tests\SkipNavigation
  */
-class SkipNavigationTest extends \WP_UnitTestCase {
+class SkipNavigationTest extends WP_UnitTestCase {
 
 	/**
 	 * Test: Skip navigation HTML is output on wp_body_open

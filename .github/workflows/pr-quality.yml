@@ -53,3 +53,6 @@ jobs:
 
             - name: Run template parts lint
               run: pnpm run lint-template-parts
+
+            - name: Run composer dependency analysis
+              run: pnpm run composer-analyse

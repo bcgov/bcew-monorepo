@@ -13,6 +13,7 @@
     "targets": {
         "composer-install": {},
         "composer-update": {},
+        "compsoer-analyse": {},
         "prepare-release": {},
         "build": {},
         "start": {},

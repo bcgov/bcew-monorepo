@@ -1,12 +1,14 @@
 <?php
 namespace Bcew\Theme\Tests;
 
+use WP_UnitTestCase;
+
 /**
  * Class BlockStyleRegistrationTest
  *
  * @package Design_System_Wordpress_Theme
  */
-class BlockStyleRegistrationTest extends \WP_UnitTestCase {
+class BlockStyleRegistrationTest extends WP_UnitTestCase {
 	/**
      * Tests if the navigation block style is registered.
      *

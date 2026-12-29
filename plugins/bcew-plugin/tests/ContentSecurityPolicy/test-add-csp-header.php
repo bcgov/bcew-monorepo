@@ -7,12 +7,13 @@
 
 namespace Bcew\Plugin\Tests\ContentSecurityPolicy;
 
+use WP_UnitTestCase;
 use Bcew\Plugin\ContentSecurityPolicy;
 
 /**
  * Tests for add_csp_header method.
  */
-class ContentSecurityPolicyHeaderTest extends \WP_UnitTestCase {
+class ContentSecurityPolicyHeaderTest extends WP_UnitTestCase {
 
     /**
      * Instance of ContentSecurityPolicy for testing.

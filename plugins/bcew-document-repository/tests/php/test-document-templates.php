@@ -2,10 +2,12 @@
 
 namespace Bcew\DocumentRepository\Tests;
 
+use WP_UnitTestCase;
+
 /**
  * DocumentTemplateTest class.
  */
-class DocumentTemplateTest extends \WP_UnitTestCase {
+class DocumentTemplateTest extends WP_UnitTestCase {
 
     /**
      * Redirects variable.

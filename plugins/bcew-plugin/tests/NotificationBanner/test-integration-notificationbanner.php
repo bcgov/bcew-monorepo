@@ -8,15 +8,15 @@
 
 namespace Bcew\Plugin\Tests\NotificationBanner;
 
+use WP_UnitTestCase;
 use Bcew\Plugin\NotificationBanner;
-use Bcew\Plugin\DesignSystemSettings;
 
 /**
  * NotificationBanner Test Class
  *
  * @package Bcew\Plugin\Tests\NotificationBanner
  */
-class NotificationBannerTest extends \WP_UnitTestCase {
+class NotificationBannerTest extends WP_UnitTestCase {
 
 	/**
 	 * Reset banner state before each test

@@ -19,12 +19,14 @@
         "bcew-monorepo/phpunit-config": "@dev",
         "phpunit/phpunit": "^9.5",
         "yoast/phpunit-polyfills": "^4.0",
-        "php-stubs/wordpress-stubs": "^7.1"
+        "php-stubs/wordpress-stubs": "^7.1",
+        "php-stubs/wordpress-tests-stubs": "^7.1",
+        "shipmonk/composer-dependency-analyser": "^1.8"
     },
     "autoload": {
         "psr-4": {
             "Bcew\\ChefsEmbed\\": "src/",
-            "Bcew\\ChefsEmbed\\Test\\": "tests/php/"
+            "Bcew\\ChefsEmbed\\Test\\": "tests/"
         }
     },
     "config": {
