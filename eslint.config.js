@@ -1,24 +1,13 @@
 const { createRequire } = require( 'node:module' );
-const path = require( 'node:path' );
-
 const wpScriptsPath = require.resolve( '@wordpress/scripts/package.json' );
 const wpScriptsRequire = createRequire( wpScriptsPath );
-const eslintRequire = createRequire(
-    wpScriptsRequire.resolve( 'eslint/package.json' )
-);
-const { FlatCompat } = eslintRequire( '@eslint/eslintrc' );
-const wpScriptsNodeModules = path.resolve(
-    path.dirname( wpScriptsPath ),
-    '../..'
-);
-const compat = new FlatCompat( {
-    baseDirectory: __dirname,
-    resolvePluginsRelativeTo: wpScriptsNodeModules,
-} );
+const wordpressEslint = wpScriptsRequire( '@wordpress/eslint-plugin' );
 
 module.exports = [
     {
         ignores: [
+            '.pnpm-store/**',
+            'docs/.vitepress/cache/**',
             '**/build/**',
             '**/__release-archive__/**',
             '**/node_modules/**',
@@ -29,12 +18,12 @@ module.exports = [
             'tools/monorepo/src/generators/block/templates/**',
         ],
     },
-    ...compat.extends( 'plugin:@wordpress/eslint-plugin/recommended' ),
-    ...compat.config( {
+    ...wordpressEslint.configs.recommended,
+    {
         rules: {
             'no-console': 'production' === process.env.NODE_ENV ? 2 : 0,
         },
-    } ),
+    },
     {
         files: [ '**/*.{ts,tsx,cts,mts}' ],
         rules: {
