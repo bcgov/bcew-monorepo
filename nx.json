@@ -139,18 +139,6 @@
                 "cwd": "{projectRoot}"
             }
         },
-        "lint-template-parts": {
-            "executor": "nx:run-commands",
-            "options": {
-                "command": "node tools/validate-template-parts.mjs {projectRoot}"
-            },
-            "inputs": [
-                "{projectRoot}/parts/**/*.html",
-                "{projectRoot}/templates/**/*.html",
-                "{workspaceRoot}/tools/validate-template-parts.mjs"
-            ],
-            "cache": true
-        },
         "nx-release-publish": {
             "executor": "nx:run-commands",
             "options": {
