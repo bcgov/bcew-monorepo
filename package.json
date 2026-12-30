@@ -34,7 +34,6 @@
     "vitepress": "catalog:"
   },
   "devDependencies": {
-    "@nx/playwright": "24.2.1",
     "knip": "^6.59.0",
     "nx": "24.2.1"
   },
