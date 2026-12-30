@@ -69,7 +69,7 @@ test( 'theme CSS custom properties are defined in built CSS', async ( {
 
     if ( missingRequired.length ) {
         // Print missing to test output for easier debugging
-        /* eslint-disable no-console */
+
         console.warn(
             'Missing required CSS custom properties:',
             missingRequired
@@ -82,7 +82,7 @@ test( 'theme CSS custom properties are defined in built CSS', async ( {
     ) {
         // In standalone built CSS checks, WordPress runtime vars are usually absent.
         // They are generated when theme.json is processed by WordPress.
-        /* eslint-disable no-console */
+
         console.info(
             'WordPress runtime custom properties are not present in standalone CSS check (expected).'
         );
