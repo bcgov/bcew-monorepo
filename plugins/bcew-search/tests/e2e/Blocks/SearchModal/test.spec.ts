@@ -112,7 +112,7 @@ test.describe( 'Search Modal Block', () => {
                     }
                 }
             }
-        } catch ( error ) {
+        } catch {
             // Inspector controls not accessible - continue with default values
         }
 

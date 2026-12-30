@@ -7,14 +7,14 @@ import {
     InspectorControls,
     store as blockEditorStore,
 } from '@wordpress/block-editor';
-/* eslint-disable import/no-extraneous-dependencies -- @wordpress/components is provided in the monorepo workspace */
+
 import {
     PanelBody,
     SelectControl,
     RangeControl,
     ToggleControl,
 } from '@wordpress/components';
-/* eslint-enable import/no-extraneous-dependencies */
+
 import { useDispatch, useSelect } from '@wordpress/data';
 import { useEffect } from '@wordpress/element';
 import { createBlock } from '@wordpress/blocks';

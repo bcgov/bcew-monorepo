@@ -68,7 +68,7 @@ pnpm -w lint-php
 pnpm -w fix-html
 pnpm -w lint-pkg-json
 
-# does lint of js, css, md, package.json, lint-template
+# does lint of js, css, md, package.json
 pnpm -w lint
 
 ```

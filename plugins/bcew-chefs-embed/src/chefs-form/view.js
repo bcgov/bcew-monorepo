@@ -288,7 +288,6 @@ const roots = document.querySelectorAll(
 
 Promise.all( Array.from( roots, ( root ) => mountChefsForm( root ) ) ).catch(
     ( error ) => {
-        // eslint-disable-next-line no-console
         console.error( 'CHEFS form mount failed', error );
     }
 );

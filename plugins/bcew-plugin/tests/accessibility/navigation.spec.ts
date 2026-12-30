@@ -4,7 +4,7 @@ import { test } from '@bcew-monorepo/e2e';
 test( 'Navigation has no Axe violations', async ( {
     page,
     requestUtils,
-    axe,
+    Axe,
 } ) => {
     let navigationId: number | undefined;
     let pageId: number | undefined;
@@ -39,9 +39,9 @@ test( 'Navigation has no Axe violations', async ( {
         );
         await expect( navigationBlock ).toBeVisible();
 
-        const { violations } = await axe
-            .include( '.wp-block-design-system-wordpress-plugin-navigation' )
-            .analyze();
+        const { violations } = await Axe.include(
+            '.wp-block-design-system-wordpress-plugin-navigation'
+        ).analyze();
 
         expect( violations ).toEqual( [] );
     } finally {

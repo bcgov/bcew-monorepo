@@ -1,4 +1,4 @@
-import { WordPressGeneratorSchema } from "../helpers";
+import { WordPressGeneratorSchema } from '../helpers';
 
 export interface PluginGeneratorSchema extends WordPressGeneratorSchema {
     name: string;

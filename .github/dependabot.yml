@@ -12,7 +12,7 @@ updates:
       include: scope
     schedule:
       interval: daily
-    open-pull-requests-limit: 5
+    open-pull-requests-limit: 10
     reviewers:
       - bcgov/digital-engagement-solutions-custom-web
 
@@ -26,8 +26,7 @@ updates:
       prefix-development: chore
       include: scope
     schedule:
-      interval: weekly
-      day: monday
-    open-pull-requests-limit: 5
+      interval: daily
+    open-pull-requests-limit: 10
     reviewers:
       - bcgov/digital-engagement-solutions-custom-web

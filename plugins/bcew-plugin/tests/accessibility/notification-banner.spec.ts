@@ -2,7 +2,7 @@ import { expect } from '@playwright/test';
 import { test } from '@bcew-monorepo/e2e';
 
 test.describe( 'Notification Banner', () => {
-    test( 'has no accessibility violations', async ( { admin, page, axe } ) => {
+    test( 'has no accessibility violations', async ( { admin, page, Axe } ) => {
         await admin.visitAdminPage( 'tools.php?page=bcew-notification-banner' );
         await page.getByRole( 'radio', { name: 'Enable' } ).check();
         await page.getByRole( 'textbox' ).fill( 'Accessibility test banner' );
@@ -17,9 +17,9 @@ test.describe( 'Notification Banner', () => {
         const banner = page.locator( '#dswp-notification-banner' );
         await expect( banner ).toBeVisible();
 
-        const { violations } = await axe
-            .include( '#dswp-notification-banner' )
-            .analyze();
+        const { violations } = await Axe.include(
+            '#dswp-notification-banner'
+        ).analyze();
 
         expect( violations ).toEqual( [] );
     } );

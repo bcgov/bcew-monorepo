@@ -19,7 +19,7 @@ import './style.scss';
  */
 import Edit from './edit';
 import save from './save';
-// eslint-disable-next-line import/no-unresolved
+
 import metadata from './block.json';
 
 /**

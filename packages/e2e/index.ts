@@ -9,11 +9,9 @@ import { expect, Page } from '@playwright/test';
 import { test as baseTest } from '@wordpress/e2e-test-utils-playwright';
 import config from './playwright.config';
 
-const test = baseTest.extend< { axe: AxeBuilder } >( {
-    axe: async ( { page }, use ) => {
-        await use(
-            new AxeBuilder( { page } ).withTags( [ 'wcag2a', 'wcag2aa' ] )
-        );
+const test = baseTest.extend< { Axe: AxeBuilder } >( {
+    Axe: ( { page }, use ) => {
+        use( new AxeBuilder( { page } ).withTags( [ 'wcag2a', 'wcag2aa' ] ) );
     },
 } );
 
@@ -360,7 +358,7 @@ const renderBlocksGrid = async ( blocks: any ): Promise< void > => {
                     timeout: 15000,
                 }
             );
-        } catch ( error ) {
+        } catch {
             errorCount.push(
                 `***** Screenshot failed for block style-book-${ formattedName }`
             );

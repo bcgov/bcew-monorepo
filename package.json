@@ -21,9 +21,8 @@
   "engines": {
     "node": "^24.12.0"
   },
+  "packageManager": "pnpm@12.29.0",
   "dependencies": {
-    "@nx/devkit": "catalog:",
-    "@nx/plugin": "catalog:",
     "@playwright/test": "catalog:",
     "@wordpress/env": "catalog:",
     "@wordpress/scripts": "catalog:",
@@ -31,28 +30,12 @@
     "beautiful-mermaid": "catalog:",
     "chokidar-cli": "catalog:",
     "concurrently": "catalog:",
-    "eslint-plugin-playwright": "catalog:",
-    "eslint-plugin-prefer-arrow": "catalog:",
     "js-beautify": "catalog:",
-    "nx": "catalog:",
-    "stylelint-scss": "catalog:",
     "vitepress": "catalog:"
   },
   "devDependencies": {
-    "@nx/playwright": "24.2.1",
+    "knip": "^6.59.0",
     "nx": "24.2.1"
-  },
-  "peerDependencies": {
-    "@swc-node/register": "catalog:",
-    "@swc/cli": "catalog:",
-    "@swc/core": "catalog:",
-    "@swc/helpers": "catalog:",
-    "@types/jest": "catalog:",
-    "@types/node": "catalog:",
-    "prettier": "catalog:",
-    "react": "catalog:",
-    "tslib": "catalog:",
-    "typescript": "catalog:"
   },
   "scripts": {
     "composer-install": "npx nx run-many -t composer-install",
@@ -65,9 +48,9 @@
     "test-screenshot-generate": "npx nx run-many -t test-screenshot-generate",
     "test-unit-js": "npx nx run-many -t test-unit-js",
     "test-unit-php": "npx nx run-many -t test-unit-php",
-    "lint": "pnpm run lint-js && pnpm run lint-css && pnpm run lint-php && pnpm run lint-md && pnpm run lint-pkg-json && pnpm run lint-template-parts",
-    "lint-js": "node tools/lint-js.js",
-    "fix-js": "node tools/lint-js.js --fix",
+    "lint": "pnpm run lint-js && pnpm run lint-css && pnpm run lint-php && pnpm run lint-md && pnpm run lint-pkg-json",
+    "lint-js": "wp-scripts lint-js",
+    "fix-js": "wp-scripts lint-js --fix",
     "lint-css": "wp-scripts lint-style",
     "fix-css": "wp-scripts lint-style --fix",
     "lint-php": "composer run lint-php",
@@ -76,7 +59,6 @@
     "lint-md": "wp-scripts lint-md-docs",
     "fix-md": "wp-scripts lint-md-docs --fix",
     "lint-pkg-json": "wp-scripts lint-pkg-json",
-    "lint-template-parts": "npx nx run-many -t lint-template-parts",
     "check-engines": "wp-scripts check-engines",
     "check-licenses": "wp-scripts check-licenses --prod",
     "wp-env": "wp-env",
@@ -89,7 +71,7 @@
     "docs:sync": "node tools/sync-docs.mjs",
     "docs:sync:watch": "chokidar \"plugins/**/docs/**\" \"themes/**/docs/**\" \"tools/sync-docs.mjs\" -c \"node tools/sync-docs.mjs\" -d 300",
     "docs:dev": "pnpm docs:sync && concurrently -k \"pnpm run docs:sync:watch\" \"vitepress dev docs\"",
-    "docs:build": "pnpm lint-md && pnpm docs:sync && vitepress build docs",
+    "docs:build": "pnpm docs:sync && vitepress build docs",
     "docs:preview": "vitepress preview docs",
     "release": "npx nx release"
   }

@@ -5,7 +5,7 @@ import { closeChoosePatternModal } from '../e2e/helpers';
 test( 'In-Page Navigation has no Axe violations', async ( {
     admin,
     editor,
-    axe,
+    Axe,
 } ) => {
     await admin.createNewPost( {
         postType: 'page',
@@ -50,6 +50,6 @@ test( 'In-Page Navigation has no Axe violations', async ( {
     ).toBeVisible();
 
     await editor.page.goto( preview.url() );
-    const { violations } = await axe.analyze();
+    const { violations } = await Axe.analyze();
     expect( violations ).toEqual( [] );
 } );
