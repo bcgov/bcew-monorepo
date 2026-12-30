@@ -1,8 +1,6 @@
 {
-	"core": "WordPress/WordPress#6.7.2",
-	"phpVersion": "7.4",
-	"themes": ["WordPress/twentytwentyfive"],
 	"plugins": ["."],
+    "themes": ["WordPress/twentytwentyfive"],
 	"config": {"WP_AUTO_UPDATE_CORE": false},
 	"testsEnvironment": false,
 	"port": 9012,
