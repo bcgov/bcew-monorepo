@@ -16,8 +16,8 @@ test.describe( 'Skip Navigation', () => {
         ).toHaveText( linkNames );
     } );
 
-    test( 'has no Axe violations in its default state', async ( { axe } ) => {
-        const { violations } = await axe
+    test( 'has no Axe violations in its default state', async ( { Axe } ) => {
+        const { violations } = await Axe
             .include( '.dswp-skip-nav-list' )
             .analyze();
 
@@ -27,7 +27,7 @@ test.describe( 'Skip Navigation', () => {
     for ( const name of linkNames ) {
         test( `has no Axe violations with "${ name }" focused`, async ( {
             page,
-            axe,
+            Axe,
         } ) => {
             const link = page
                 .locator( '.dswp-skip-nav-list' )
@@ -41,7 +41,7 @@ test.describe( 'Skip Navigation', () => {
                 .toBe( 0 );
             await expect( link ).toBeInViewport( { ratio: 1 } );
 
-            const { violations } = await axe
+            const { violations } = await Axe
                 .include( '.dswp-skip-nav-list' )
                 .analyze();
 

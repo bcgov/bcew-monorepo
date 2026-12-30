@@ -11,7 +11,7 @@ test.describe( 'Breadcrumb', () => {
     test( 'has no Axe accessibility violations on the frontend', async ( {
         page,
         requestUtils,
-        axe,
+        Axe,
     } ) => {
         const parentPage = await requestUtils.rest( {
             method: 'POST',
@@ -38,7 +38,7 @@ test.describe( 'Breadcrumb', () => {
         );
         await expect( breadcrumb ).toBeVisible();
 
-        const { violations } = await axe
+        const { violations } = await Axe
             .include( '.wp-block-design-system-wordpress-plugin-breadcrumb' )
             .analyze();
 
