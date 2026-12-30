@@ -1,10 +1,12 @@
 <?php
 namespace Bcew\Theme\Test;
 
+use WP_UnitTestCase;
+
 /**
  * Tests Copyright Template class
  */
-class CopyrightTemplatePartTest extends \WP_UnitTestCase {
+class CopyrightTemplatePartTest extends WP_UnitTestCase {
 
 	/**
 	 * Tests copyright shortcode usage.

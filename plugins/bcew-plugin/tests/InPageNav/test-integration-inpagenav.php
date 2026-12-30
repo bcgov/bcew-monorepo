@@ -15,12 +15,14 @@
 
 namespace Bcew\Plugin\Tests\InPageNav;
 
+use WP_UnitTestCase;
+
 /**
  * InPageNav Test Class
  *
  * @package Bcew\Plugin\Tests\InPageNav
  */
-class InPageNavTest extends \WP_UnitTestCase {
+class InPageNavTest extends WP_UnitTestCase {
 
 	/**
 	 * Test: Meta field is registered for pages
@@ -99,8 +101,6 @@ class InPageNavTest extends \WP_UnitTestCase {
 		// Ensure meta is false (default).
 		update_post_meta( $page_id, 'show_inpage_nav', false );
 
-		// Set up global post and query to simulate page view.
-		global $post, $wp_query;
 		$post = get_post( $page_id );
 		setup_postdata( $post );
 		$this->go_to( get_permalink( $page_id ) );
@@ -142,8 +142,7 @@ class InPageNavTest extends \WP_UnitTestCase {
 		// Enable the feature on the page.
 		update_post_meta( $page_id, 'show_inpage_nav', true );
 
-		// Set up global post and query to simulate page view.
-		global $post, $wp_query;
+		global $wp_query;
 		$post = get_post( $page_id );
 		setup_postdata( $post );
 		$this->go_to( get_permalink( $page_id ) );
@@ -215,8 +214,7 @@ class InPageNavTest extends \WP_UnitTestCase {
 			)
 		);
 
-		// Set up global post and query to simulate post view (not a page).
-		global $post, $wp_query;
+		global $wp_query;
 		$post = get_post( $post_id );
 		setup_postdata( $post );
 		$this->go_to( get_permalink( $post_id ) );
@@ -259,8 +257,6 @@ class InPageNavTest extends \WP_UnitTestCase {
 		// Enable the feature.
 		update_post_meta( $page_id, 'show_inpage_nav', true );
 
-		// Set up global post and query to simulate page view.
-		global $post;
 		$post = get_post( $page_id );
 		setup_postdata( $post );
 		$this->go_to( get_permalink( $page_id ) );
@@ -338,8 +334,6 @@ class InPageNavTest extends \WP_UnitTestCase {
 		// Enable the feature.
 		update_post_meta( $page_id, 'show_inpage_nav', true );
 
-		// Set up global post and query to simulate page view.
-		global $post;
 		$post = get_post( $page_id );
 		setup_postdata( $post );
 		$this->go_to( get_permalink( $page_id ) );
@@ -401,8 +395,6 @@ class InPageNavTest extends \WP_UnitTestCase {
 		// Enable the feature.
 		update_post_meta( $page_id, 'show_inpage_nav', true );
 
-		// Set up global post and query to simulate page view.
-		global $post;
 		$post = get_post( $page_id );
 		setup_postdata( $post );
 		$this->go_to( get_permalink( $page_id ) );
@@ -452,8 +444,6 @@ class InPageNavTest extends \WP_UnitTestCase {
 		// Ensure feature is disabled.
 		update_post_meta( $page_id, 'show_inpage_nav', false );
 
-		// Set up global post and query to simulate page view.
-		global $post;
 		$post = get_post( $page_id );
 		setup_postdata( $post );
 		$this->go_to( get_permalink( $page_id ) );

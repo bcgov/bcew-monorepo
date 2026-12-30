@@ -79,7 +79,7 @@ if ( $selected_meta_field && ! empty( $meta_sort_param ) && empty( $sort_param )
 }
 
 // Generate unique ID for this block instance.
-$block_id = 'search-results-sort-' . \wp_generate_uuid4();
+$block_id = 'search-results-sort-' . wp_generate_uuid4();
 
 // Build the current URL without the sort parameters.
 $current_url = remove_query_arg( [ 'sort', 'meta_sort', 'meta_field' ] );

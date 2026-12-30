@@ -57,6 +57,7 @@
   "scripts": {
     "composer-install": "npx nx run-many -t composer-install",
     "composer-update": "npx nx run-many -t composer-update",
+    "composer-analyse": "npx nx run-many -t composer-analyse",
     "build": "npx nx run-many -t build",
     "start": "npx nx run-many -t start",
     "test-e2e": "npx nx run-many -t test-e2e",

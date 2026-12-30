@@ -15,15 +15,21 @@
             }
         }
     ],
+    "require": {
+        "ext-filter": "*"
+    },
     "require-dev": {
         "bcew-monorepo/phpunit-config": "@dev",
         "phpunit/phpunit": "^9.5",
+        "php-stubs/wordpress-stubs": "^7.1",
+        "php-stubs/wordpress-tests-stubs": "^7.1",
+        "shipmonk/composer-dependency-analyser": "^1.8",
         "yoast/phpunit-polyfills": "^4.0"
     },
     "autoload": {
         "psr-4": {
             "Bcew\\Search\\": "src/",
-            "Bcew\\Search\\Test\\": "tests/php/"
+            "Bcew\\Search\\Test\\": ["tests/", "tests/php/"]
         }
     },
     "config": {

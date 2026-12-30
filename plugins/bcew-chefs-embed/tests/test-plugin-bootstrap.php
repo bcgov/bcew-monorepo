@@ -7,12 +7,13 @@
 
 namespace Bcew\ChefsEmbed\Test;
 
+use WP_Block_Type_Registry;
+use WP_UnitTestCase;
+
 /**
  * CHEFS plugin bootstrap behavior.
  */
-class PluginBootstrapTest extends \WP_UnitTestCase {
-
-
+class PluginBootstrapTest extends WP_UnitTestCase {
 
 	/**
 	 * The plugin no longer registers a saved-form REST route.
@@ -33,7 +34,7 @@ class PluginBootstrapTest extends \WP_UnitTestCase {
 	 * @return void
 	 */
 	public function test_block_renders_saved_markup_without_token() {
-		$block_type = \WP_Block_Type_Registry::get_instance()->get_registered( 'bcew-chefs-embed/chefs-form' );
+		$block_type = WP_Block_Type_Registry::get_instance()->get_registered( 'bcew-chefs-embed/chefs-form' );
 
 		$this->assertNotNull( $block_type );
 		$this->assertNull( $block_type->render_callback );

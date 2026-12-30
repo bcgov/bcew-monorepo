@@ -17,6 +17,15 @@
                 "cwd": "{projectRoot}"
             }
         },
+        "composer-analyse": {
+            "executor": "nx:run-commands",
+            "options": {
+                "command": "vendor/bin/composer-dependency-analyser",
+                "cwd": "{projectRoot}",
+                "config": "vendor/bcew-monorepo/phpunit-config/composer-dependency-analyser.php"
+            },
+            "dependsOn": ["composer-install"]
+        },
         "build": {
             "executor": "nx:run-commands",
             "options": {
