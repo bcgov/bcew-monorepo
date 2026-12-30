@@ -17,9 +17,9 @@ test.describe( 'Notification Banner', () => {
         const banner = page.locator( '#dswp-notification-banner' );
         await expect( banner ).toBeVisible();
 
-        const { violations } = await Axe
-            .include( '#dswp-notification-banner' )
-            .analyze();
+        const { violations } = await Axe.include(
+            '#dswp-notification-banner'
+        ).analyze();
 
         expect( violations ).toEqual( [] );
     } );

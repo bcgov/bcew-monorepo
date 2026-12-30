@@ -38,9 +38,9 @@ test.describe( 'Breadcrumb', () => {
         );
         await expect( breadcrumb ).toBeVisible();
 
-        const { violations } = await Axe
-            .include( '.wp-block-design-system-wordpress-plugin-breadcrumb' )
-            .analyze();
+        const { violations } = await Axe.include(
+            '.wp-block-design-system-wordpress-plugin-breadcrumb'
+        ).analyze();
 
         expect( violations ).toEqual( [] );
     } );

@@ -17,9 +17,9 @@ test.describe( 'Skip Navigation', () => {
     } );
 
     test( 'has no Axe violations in its default state', async ( { Axe } ) => {
-        const { violations } = await Axe
-            .include( '.dswp-skip-nav-list' )
-            .analyze();
+        const { violations } = await Axe.include(
+            '.dswp-skip-nav-list'
+        ).analyze();
 
         expect( violations ).toEqual( [] );
     } );
@@ -41,9 +41,9 @@ test.describe( 'Skip Navigation', () => {
                 .toBe( 0 );
             await expect( link ).toBeInViewport( { ratio: 1 } );
 
-            const { violations } = await Axe
-                .include( '.dswp-skip-nav-list' )
-                .analyze();
+            const { violations } = await Axe.include(
+                '.dswp-skip-nav-list'
+            ).analyze();
 
             expect( violations ).toEqual( [] );
         } );

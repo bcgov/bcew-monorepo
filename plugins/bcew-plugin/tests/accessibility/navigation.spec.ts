@@ -39,9 +39,9 @@ test( 'Navigation has no Axe violations', async ( {
         );
         await expect( navigationBlock ).toBeVisible();
 
-        const { violations } = await Axe
-            .include( '.wp-block-design-system-wordpress-plugin-navigation' )
-            .analyze();
+        const { violations } = await Axe.include(
+            '.wp-block-design-system-wordpress-plugin-navigation'
+        ).analyze();
 
         expect( violations ).toEqual( [] );
     } finally {
