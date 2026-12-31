@@ -8,12 +8,14 @@
         ],
         "fix-php": [
             "vendor/bin/phpcbf -ps ."
+        ],
+        "sync-composer-platform": [
+            "bash tools/sync-composer-platform.sh"
         ]
     },
     "require-dev": {
         "wp-coding-standards/wpcs": "^3.3",
-        "phpcompatibility/phpcompatibility-wp": "^2.1",
-        "php-stubs/wordpress-stubs": "^7.1"
+        "phpcompatibility/phpcompatibility-wp": "^2.1"
     },
     "config": {
         "allow-plugins": {

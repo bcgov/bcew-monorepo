@@ -54,6 +54,22 @@ Do not merge a dependency update when:
 - The dependency requires a newer WordPress version than production.
 - The update otherwise introduces an identified compatibility issue.
 
+### Composer PHP platform
+
+Composer package manifests in `plugins/*`, `themes/*`, and `packages/*` use a shared PHP platform version for dependency resolution. The target version is defined in `.env`:
+
+```dotenv
+COMPOSER_PLATFORM_PHP_VERSION=7.4.33
+```
+
+To change the shared platform version:
+
+1. Update `COMPOSER_PLATFORM_PHP_VERSION` in `.env`.
+2. Run `composer sync-composer-platform`.
+3. Review the changed `composer.json` files and run the relevant Composer update or validation commands.
+
+The sync command runs `tools/sync-composer-platform.sh`, which updates the `config.platform.php` value for each top-level plugin, theme, and package manifest beneath those directories. Keep `.env` and all synchronized manifests at the same PHP platform version.
+
 ### Reviewing Dependabot updates
 
 For each Dependabot pull request:
