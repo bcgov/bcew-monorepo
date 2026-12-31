@@ -19,6 +19,7 @@ updates:
   - package-ecosystem: composer
     directories:
       - /
+      - /packages/*
       - /plugins/*
       - /themes/*
     commit-message:
@@ -28,6 +29,10 @@ updates:
     schedule:
       interval: weekly
       day: monday
+    groups:
+      shared-dependencies:
+        applies-to: version-updates
+        group-by: dependency-name
     open-pull-requests-limit: 5
     reviewers:
       - bcgov/digital-engagement-solutions-custom-web

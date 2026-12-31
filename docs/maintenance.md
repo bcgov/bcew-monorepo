@@ -40,7 +40,9 @@ Current schedules are:
 - npm: daily
 - Composer: weekly on Monday
 
-Dependabot allows up to three open pull requests per ecosystem. Reviews are assigned to `@bcgov/digital-engagement-solutions-custom-web`.
+Dependabot allows up to five open pull requests per ecosystem. Reviews are assigned to `@bcgov/digital-engagement-solutions-custom-web`.
+
+Composer version updates are grouped by dependency name across the root, packages, plugins, and themes. A shared dependency update therefore changes all monitored Composer manifests in one pull request. Security updates remain separate from these version-update groups.
 
 ### WordPress dependencies
 
