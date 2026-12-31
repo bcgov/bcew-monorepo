@@ -7,5 +7,10 @@
             "email": "Michael.Haswell@gov.bc.ca"
         }
     ],
-    "require": {}
+    "require": {},
+    "config": {
+        "platform": {
+            "php": "7.4.33"
+        }
+    }
 }
